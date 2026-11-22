@@ -2166,8 +2166,331 @@ html[data-theme="obsidian"] .exec-adr-body strong {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  #neonFluidWebGLCanvas,
   #neonFluidAmbientCanvas,
   .fluid-bg-mesh {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   v9.0.0 FULL-SPECTRUM WEBGL FLUID DYNAMICS & EXECUTIVE SHOWCASE LAYER
+   ========================================================================== */
+
+/* 1. Multi-layer fixed fluid backdrop stack (Fallback -> WebGL -> 2D Streamlines) */
+.rsi-fluid-fallback-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 54% at 18% 22%, rgba(232, 117, 36, 0.20) 0%, transparent 65%),
+    radial-gradient(56% 52% at 84% 78%, rgba(217, 119, 6, 0.16) 0%, transparent 64%),
+    linear-gradient(135deg, #FAF7F2 0%, #F5EFE6 52%, #F1E5D3 100%);
+  transition: opacity 0.45s ease;
+}
+
+html[data-theme="obsidian"] .rsi-fluid-fallback-bg {
+  background:
+    radial-gradient(62% 54% at 18% 22%, rgba(232, 117, 36, 0.24) 0%, transparent 65%),
+    radial-gradient(56% 52% at 84% 78%, rgba(56, 189, 248, 0.14) 0%, transparent 64%),
+    linear-gradient(135deg, #0C0B0A 0%, #14110E 55%, #1A1410 100%);
+}
+
+#neonFluidWebGLCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+  opacity: 0.96;
+  transition: opacity 0.45s ease;
+}
+
+html.rsi-webgl-fallback #neonFluidWebGLCanvas {
+  display: none !important;
+}
+
+html[data-fluid="calm"] #neonFluidWebGLCanvas {
+  opacity: 0.35;
+}
+
+/* Keep 2D hydrodynamic streamline overlay cleanly above WebGL liquid layer */
+#neonFluidAmbientCanvas {
+  z-index: 0;
+  opacity: 0.92;
+}
+
+/* 2. Frosted Glass Surface Translucency so Full-Viewport Fluid Shines Through */
+html:not([data-fluid="calm"]) body.neon-home-v8 {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:not([data-fluid="calm"]) .milan-masthead {
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.46) 0%, rgba(250, 247, 242, 0.62) 100%) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .milan-masthead {
+  background: linear-gradient(180deg, rgba(14, 13, 12, 0.50) 0%, rgba(14, 13, 12, 0.68) 100%) !important;
+}
+
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .milan-masthead p,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .milan-masthead .hero-subtitle {
+  color: rgba(248, 244, 238, 0.90) !important;
+}
+
+html:not([data-fluid="calm"]) .hero-bento-grid .bento-card,
+html:not([data-fluid="calm"]) .pillar-card,
+html:not([data-fluid="calm"]) .chart-card,
+html:not([data-fluid="calm"]) .doc-card,
+html:not([data-fluid="calm"]) .rec-card,
+html:not([data-fluid="calm"]) .author-dossier-card,
+html:not([data-fluid="calm"]) .finops-kpi-card,
+html:not([data-fluid="calm"]) .wbs-container,
+html:not([data-fluid="calm"]) .dynamic-simulator-box {
+  background: rgba(255, 255, 255, 0.80) !important;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border-color: rgba(194, 65, 12, 0.16);
+}
+
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .hero-bento-grid .bento-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .pillar-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .chart-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .doc-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .rec-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .author-dossier-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .finops-kpi-card,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .wbs-container,
+html[data-theme="obsidian"]:not([data-fluid="calm"]) .dynamic-simulator-box {
+  background: rgba(26, 23, 20, 0.76) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-color: rgba(245, 158, 11, 0.20);
+}
+
+/* 3. Bottom-Left Executive Fluid Control Dock */
+.rsi-fluid-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.86);
+  border: 1px solid rgba(194, 65, 12, 0.22);
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+html[data-theme="obsidian"] .rsi-fluid-dock {
+  background: rgba(22, 19, 17, 0.84);
+  border-color: rgba(245, 158, 11, 0.28);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.rfd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(194, 65, 12, 0.08);
+  color: var(--text-charcoal, #1C1917);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rfd-btn:hover {
+  background: rgba(232, 117, 36, 0.18);
+  border-color: rgba(232, 117, 36, 0.35);
+  transform: translateY(-1px);
+}
+
+.rfd-btn-accent {
+  background: linear-gradient(135deg, #C2410C 0%, #E87524 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.28);
+}
+
+.rfd-btn-accent:hover {
+  background: linear-gradient(135deg, #9A3412 0%, #D97706 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html[data-theme="obsidian"] .rfd-btn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F5F2EC;
+}
+
+html[data-theme="obsidian"] .rfd-btn:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+/* 4. Pure Fullscreen Interactive Fluid Showcase Mode */
+.rsi-fluid-showcase-hud {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(92vw, 860px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255, 252, 247, 0.86);
+  border: 1px solid rgba(194, 65, 12, 0.25);
+  box-shadow: 0 18px 46px rgba(28, 25, 23, 0.18);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+html[data-theme="obsidian"] .rsi-fluid-showcase-hud {
+  background: rgba(18, 16, 14, 0.84);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: #FAF7F2;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55);
+}
+
+.rfh-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.rfh-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E87524;
+  box-shadow: 0 0 12px rgba(232, 117, 36, 0.85);
+}
+
+.rfh-hint {
+  font-size: 0.78rem;
+  opacity: 0.72;
+}
+
+.rfh-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rfh-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 65, 12, 0.24);
+  background: rgba(194, 65, 12, 0.08);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rfh-btn:hover {
+  background: rgba(232, 117, 36, 0.22);
+  transform: translateY(-1px);
+}
+
+.rfh-exit {
+  background: linear-gradient(135deg, #C2410C 0%, #E87524 100%);
+  color: #FFFFFF !important;
+  border-color: transparent;
+}
+
+body.rsi-fluid-showcase {
+  overflow: hidden !important;
+}
+
+body.rsi-fluid-showcase .milan-masthead,
+body.rsi-fluid-showcase main,
+body.rsi-fluid-showcase .container,
+body.rsi-fluid-showcase .milan-footer,
+body.rsi-fluid-showcase .neon-fab-group,
+body.rsi-fluid-showcase .rsi-fluid-dock,
+body.rsi-fluid-showcase .neon-topbar,
+body.rsi-fluid-showcase .neon-read-progress,
+body.rsi-fluid-showcase .neon-section-rail,
+body.rsi-fluid-showcase .neon-sticky-bar,
+body.rsi-fluid-showcase .rsi-search-fab,
+body.rsi-fluid-showcase .mobile-bottom-nav,
+body.rsi-fluid-showcase .neon-mobile-nav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.35s ease;
+}
+
+body.rsi-fluid-showcase #neonFluidWebGLCanvas,
+body.rsi-fluid-showcase #neonFluidAmbientCanvas {
+  opacity: 1 !important;
+}
+
+body.rsi-fluid-showcase .rsi-fluid-showcase-hud {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Responsive Guardrails (390px zero-collision with mobile bottom bar & FAB) */
+@media (max-width: 768px) {
+  .rsi-fluid-dock {
+    left: 12px;
+    bottom: 78px;
+    padding: 4px;
+    gap: 4px;
+    max-width: calc(100vw - 84px);
+  }
+  .rfd-btn {
+    padding: 7px 9px;
+    font-size: 0.72rem;
+  }
+  .rsi-fluid-showcase-hud {
+    top: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .rfh-hint {
+    display: none;
+  }
+}
+
+@media print {
+  #neonFluidWebGLCanvas,
+  .rsi-fluid-fallback-bg,
+  .rsi-fluid-dock,
+  .rsi-fluid-showcase-hud {
     display: none !important;
   }
 }

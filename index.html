@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="assets/rsi-core.css?v=8.6.0">
   <!-- rsi-site -->
   <link rel="stylesheet" href="assets/rsi-site.css?v=d8c3ab7bca">
-  <link rel="stylesheet" href="assets/rsi-neon-milan.css?v=8.7.0">
+  <link rel="stylesheet" href="assets/rsi-neon-milan.css?v=9.0.0">
 </head>
 <body class="neon-home-v8">
   <div class="watermark-overlay"></div>
@@ -4555,8 +4555,16 @@
 
 
   // =========================================================================
-  // EXECUTIVE PDF PREVIEW CONTROLLER (PREVIEW ONLY)
+  // EXECUTIVE DOCUMENT PREVIEW CONTROLLER (NDA-COMPLIANT WEB VIEWER)
   // =========================================================================
+  const WEB_EDITION_MAP = {
+    'RSI_2027_IT營運計畫_周文津副總_HowardLiao.pdf': 'pptx_rendered_deck.html',
+    'RSI_2027_CEO戰略藍圖白皮書_周文津副總_HowardLiao.pdf': 'ceo_strategic_plan.html',
+    'RSI_2027_全專案WBS與實施甘特圖_周文津副總_HowardLiao.pdf': 'gantt_chart_2027.html',
+    'RSI_2027_組織職能與資源配置手冊_周文津副總_HowardLiao.pdf': 'organization_resources.html',
+    'RSI_2027_職能與設備盤點實施手冊_周文津副總_HowardLiao.pdf': 'Hive/index.html',
+    'Hive/RSI_資料整合架構_第一階段_米蘭風格.pdf': 'Hive/index.html'
+  };
 
   function openPdfPreview(pdfUrl, docTitle) {
     const modal = document.getElementById('pdfPreviewModal');
@@ -4566,10 +4574,25 @@
 
     if (!modal || !iframe) return;
 
-    if (titleEl) titleEl.textContent = docTitle || '文檔預覽';
+    const safeTitle = String(docTitle || '企業架構文檔預覽').replace(/[<>&"]/g, '');
+    if (titleEl) titleEl.textContent = safeTitle;
 
-    // Suppress browser PDF toolbar download options via #toolbar=0
-    iframe.src = `${pdfUrl}#toolbar=0&navpanes=1&scrollbar=1`;
+    const webEdition = WEB_EDITION_MAP[pdfUrl];
+    if (webEdition) {
+      iframe.removeAttribute('srcdoc');
+      iframe.src = webEdition;
+    } else {
+      const mailtoHref = 'mailto:liao.howard@gmail.com?subject=' + encodeURIComponent('[NDA 文件審閱申請] ' + safeTitle);
+      iframe.src = 'about:blank';
+      iframe.srcdoc = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+        body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7F5F0;color:#1C1917;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;padding:24px;box-sizing:border-box;}
+        .box{max-width:560px;background:#FFF;border:1px solid #E2D9CE;border-radius:14px;padding:28px 32px;box-shadow:0 12px 32px rgba(28,25,23,0.08);}
+        .tag{display:inline-block;font-size:12px;font-weight:700;color:#A83212;background:rgba(168,50,18,0.08);border:1px solid rgba(168,50,18,0.25);padding:4px 10px;border-radius:999px;margin-bottom:12px;}
+        h2{margin:0 0 10px;font-size:20px;line-height:1.35;}
+        p{margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#57534E;}
+        .btn{display:inline-block;background:#A83212;color:#FFF;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;}
+      </style></head><body><div class="box"><span class="tag">NDA GOVERNANCE · 資安合規保護</span><h2>${safeTitle}</h2><p>為遵循企業資訊安全與保密（NDA）治理原則，原始可下載 PDF 檔案已自公開儲存庫移除並移至受控離線歸檔。如需完整審閱或高階技術對談，請透過下方連結聯繫 Howard Liao Ph.D.。</p><a class="btn" href="${mailtoHref}" target="_top">申請 NDA 審閱（liao.howard@gmail.com）</a></div></body></html>`;
+    }
 
     modal.style.display = 'flex';
     backdrop.style.display = 'block';
@@ -4584,7 +4607,10 @@
 
     if (modal) modal.style.display = 'none';
     if (backdrop) backdrop.style.display = 'none';
-    if (iframe) iframe.src = 'about:blank';
+    if (iframe) {
+      iframe.removeAttribute('srcdoc');
+      iframe.src = 'about:blank';
+    }
 
     document.body.style.overflow = '';
   }
@@ -5691,10 +5717,10 @@
   </script>
 
   <script src="assets/rsi-neon-refine.js?v=8.6.1" defer></script>
-  <!-- v8.7.0 Interactive Fluid Engine (Drawer, Scroll-Spy & A11y Focus Management) -->
-  <script src="assets/rsi-fluid-engine.js?v=8.7.0" defer></script>
+  <!-- v9.0.0 Full-Spectrum WebGL + 2D Fluid Dynamics Engine (Interactive Dock, Showcase & Drawer) -->
+  <script src="assets/rsi-fluid-engine.js?v=9.0.0" defer></script>
   <script src="assets/rsi-site.js?v=52cc3a28d3" defer></script>
   <!-- RSI Site Analytics & Navigation Tracker -->
-  <script src="assets/rsi-gatekeeper.js?v=2.2"></script>
+  <script src="assets/rsi-gatekeeper.js?v=3.0"></script>
 </body>
 </html>
