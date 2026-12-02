@@ -141,6 +141,9 @@
           <a href="#doc-center" class="hero-cta-btn">
             <span>📑</span><span>官方文檔預覽中心</span>
           </a>
+          <a href="#ai-protection" class="hero-cta-btn">
+            <span>🛡️</span><span>AI 資料防護機制</span>
+          </a>
           <a href="#executive-architect" class="hero-cta-btn">
             <span>👤</span><span>執行負責人與高階對接</span>
           </a>
@@ -231,6 +234,22 @@
             <a href="ai_governance.html" target="_blank" rel="noopener noreferrer"><span>⚖️ AI 治理手冊</span><span class="menu-ext">↗</span></a>
             <a href="ai_implementation_spec.html" target="_blank" rel="noopener noreferrer"><span>🤖 AI 落地實施細則</span><span class="menu-ext">↗</span></a>
             <a href="Hive/download_center.html" target="_blank" rel="noopener noreferrer"><span>📥 官方文檔中心</span><span class="menu-ext">↗</span></a>
+          </div>
+        </div>
+
+        <div class="neon-nav-group">
+          <button type="button" class="neon-nav-trigger ai-shield-cluster" aria-expanded="false">
+            <span>🛡️ AI 防護</span>
+            <span class="neon-nav-caret">▾</span>
+          </button>
+          <div class="neon-nav-menu">
+            <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(0)"><span>📋 四級資料分級與安全紅線</span><span class="menu-ext">頁內</span></a>
+            <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(1)"><span>🔐 Howard Route 主權 DLP 模擬器</span><span class="menu-ext">頁內</span></a>
+            <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(2)"><span>🛑 5 階供應鏈防禦 (KOI) &amp; NHI 審計</span><span class="menu-ext">頁內</span></a>
+            <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(3)"><span>⚛️ 後量子密碼 (PQC) 敏捷閉環</span><span class="menu-ext">頁內</span></a>
+            <div class="neon-nav-divider"></div>
+            <a href="ai_data_protection.html" target="_blank" rel="noopener noreferrer"><span>📘 AI 資料防護工程白皮書 (5大圖)</span><span class="menu-ext">↗</span></a>
+            <a href="ai_governance.html" target="_blank" rel="noopener noreferrer"><span>⚖️ AI 治理架構手冊</span><span class="menu-ext">↗</span></a>
           </div>
         </div>
       </nav>
@@ -2115,6 +2134,570 @@
       </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- SECTION: AI DATA PROTECTION MECHANISM      -->
+    <!-- RSI 信源全球 · AI 資料防護機制專區 (AI 防護)  -->
+    <!-- ========================================== -->
+    <style>
+      .neon-nav-trigger.ai-shield-cluster {
+        border-color: #0F766E;
+        background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      }
+      .neon-nav-trigger.ai-shield-cluster:hover,
+      .neon-nav-group.open .neon-nav-trigger.ai-shield-cluster {
+        background: linear-gradient(135deg, #115E59 0%, #0F766E 100%);
+        border-color: #115E59;
+        color: #FFFFFF;
+      }
+      .aip-shell {
+        background: #FFFFFF;
+        border: 1.5px solid var(--border-subtle, #E7E5E4);
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 44px;
+        box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      }
+      .aip-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-bottom: 1.5px solid var(--border-subtle, #E7E5E4);
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+      }
+      .aip-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: 9999px;
+        border: 1.5px solid var(--border-subtle, #E7E5E4);
+        background: #FAFAF9;
+        color: #44403C;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .aip-tab-btn:hover {
+        border-color: #0D9488;
+        color: #0F766E;
+        background: #F0FDFA;
+      }
+      .aip-tab-btn.active {
+        background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+        border-color: #0F766E;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+      }
+      .aip-panel { display: none; }
+      .aip-panel.active { display: block; animation: aipFade 0.22s ease; }
+      @keyframes aipFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      .aip-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+      .aip-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+      .aip-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+      .aip-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+      .aip-card {
+        background: #FAFAF9;
+        border: 1px solid #E7E5E4;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .aip-card h4 { margin: 0; font-size: 0.94rem; font-weight: 800; color: #1C1917; }
+      .aip-card p { margin: 0; font-size: 0.82rem; color: #57534E; line-height: 1.6; }
+      .aip-badge {
+        display: inline-block;
+        width: fit-content;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        letter-spacing: 0.03em;
+      }
+      .aip-badge.teal { background: #CCFBF1; color: #115E59; }
+      .aip-badge.amber { background: #FEF3C7; color: #92400E; }
+      .aip-badge.rose { background: #FFE4E6; color: #9F1239; }
+      .aip-badge.slate { background: #E2E8F0; color: #334155; }
+      .aip-table-wrap { overflow-x: auto; border: 1px solid #E7E5E4; border-radius: 12px; margin-bottom: 16px; }
+      .aip-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+      .aip-table th { background: #F5F5F4; color: #1C1917; font-weight: 800; text-align: left; padding: 10px 12px; border-bottom: 1.5px solid #E7E5E4; }
+      .aip-table td { padding: 10px 12px; border-bottom: 1px solid #F5F5F4; color: #44403C; vertical-align: top; line-height: 1.55; }
+      .aip-table td.lb { font-weight: 800; color: #1C1917; white-space: nowrap; }
+      .aip-redline {
+        background: #FFF1F2;
+        border: 1.5px solid #FDA4AF;
+        border-left: 5px solid #E11D48;
+        border-radius: 10px;
+        padding: 14px 16px;
+        color: #881337;
+        font-size: 0.85rem;
+        line-height: 1.65;
+      }
+      .aip-sim-box {
+        background: #F8FAFC;
+        border: 1.5px solid #CBD5E1;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      .aip-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px 0; }
+      .aip-pill-btn {
+        padding: 7px 13px;
+        border-radius: 8px;
+        border: 1.5px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #334155;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .aip-pill-btn:hover { border-color: #0D9488; color: #0F766E; }
+      .aip-pill-btn.active { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
+      .aip-sim-out {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .aip-kpi {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+      .aip-kpi-lbl { font-size: 0.72rem; color: #64748B; font-weight: 700; margin-bottom: 3px; }
+      .aip-kpi-val { font-size: 0.9rem; color: #0F172A; font-weight: 800; }
+      .aip-dlp-banner {
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 0.83rem;
+        font-weight: 700;
+        line-height: 1.6;
+        border: 1.5px solid #6EE7B7;
+        background: #ECFDF5;
+        color: #065F46;
+      }
+      .aip-dlp-banner.warn {
+        border-color: #FCD34D;
+        background: #FFFBEB;
+        color: #92400E;
+      }
+      .aip-dlp-banner.danger {
+        border-color: #FDA4AF;
+        background: #FFF1F2;
+        color: #9F1239;
+      }
+      .aip-cta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #115E59 0%, #0F766E 55%, #C2410C 100%);
+        color: #FFFFFF;
+        margin-top: 16px;
+      }
+      .aip-cta-bar a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #FFFFFF;
+        color: #0F766E;
+        font-weight: 800;
+        font-size: 0.84rem;
+        padding: 10px 16px;
+        border-radius: 9999px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      }
+      .aip-cta-bar a:hover { transform: translateY(-1px); }
+
+      /* Deep Obsidian Theme Support */
+      html[data-theme="obsidian"] .aip-shell { background: #0F172A; border-color: #1E3A5F; }
+      html[data-theme="obsidian"] .aip-tabs { border-bottom-color: #1E3A5F; }
+      html[data-theme="obsidian"] .aip-tab-btn { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+      html[data-theme="obsidian"] .aip-tab-btn:hover { background: #134E4A; color: #5EEAD4; border-color: #14B8A6; }
+      html[data-theme="obsidian"] .aip-card { background: #1E293B; border-color: #334155; }
+      html[data-theme="obsidian"] .aip-card h4 { color: #F8FAFC; }
+      html[data-theme="obsidian"] .aip-card p { color: #94A3B8; }
+      html[data-theme="obsidian"] .aip-table-wrap { border-color: #334155; }
+      html[data-theme="obsidian"] .aip-table th { background: #1E293B; color: #F8FAFC; border-bottom-color: #334155; }
+      html[data-theme="obsidian"] .aip-table td { color: #CBD5E1; border-bottom-color: #1E293B; }
+      html[data-theme="obsidian"] .aip-table td.lb { color: #F8FAFC; }
+      html[data-theme="obsidian"] .aip-sim-box { background: #1E293B; border-color: #334155; }
+      html[data-theme="obsidian"] .aip-pill-btn { background: #0F172A; border-color: #334155; color: #CBD5E1; }
+      html[data-theme="obsidian"] .aip-kpi { background: #0F172A; border-color: #334155; }
+      html[data-theme="obsidian"] .aip-kpi-lbl { color: #94A3B8; }
+      html[data-theme="obsidian"] .aip-kpi-val { color: #F8FAFC; }
+      html[data-theme="obsidian"] .aip-redline { background: rgba(225, 29, 72, 0.14); border-color: rgba(251, 113, 133, 0.45); color: #FECDD3; }
+      html[data-theme="obsidian"] .aip-dlp-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
+      html[data-theme="obsidian"] .aip-dlp-banner.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #FDE68A; }
+      html[data-theme="obsidian"] .aip-dlp-banner.danger { background: rgba(225, 29, 72, 0.14); border-color: rgba(251, 113, 133, 0.45); color: #FECDD3; }
+
+      @media (max-width: 960px) {
+        .aip-grid-4, .aip-grid-5, .aip-sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .aip-grid-3, .aip-grid-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .aip-shell { padding: 16px; }
+        .aip-grid-4, .aip-grid-5, .aip-sim-out { grid-template-columns: 1fr; }
+      }
+    </style>
+
+    <section id="ai-protection" class="section-header" style="margin-top: 56px; margin-bottom: 20px;">
+      <div class="section-eyebrow">AI Data Protection &amp; Sovereign Security · ISO 27001 / ISO 42001 / NIST PQC</div>
+      <h2 class="section-title">🛡️ RSI 信源全球 · AI 資料防護機制與主權安全防線</h2>
+      <p class="section-subtitle">
+        以「品牌客戶智財物理不出廠、海外產區合規在地留存、Agent 執行意圖全鏈可稽核」為最高準則，由 <strong>IS / ITS / ERP Team / 各廠 IT</strong> 協同落實四級資料分級、Howard Route 三層主權 DLP、Howard AIRS 運行防護、KOI 5 階供應鏈防禦鏈與後量子密碼學（PQC）敏捷閉環。
+      </p>
+    </section>
+
+    <div class="aip-shell" id="aiProtectionShell">
+      <div class="aip-tabs" role="tablist" aria-label="RSI AI 資料防護機制頁簽">
+        <button type="button" class="aip-tab-btn active" role="tab" aria-selected="true" onclick="switchAiProtectTab(0)">📋 1. 四級資料分級與治理紅線</button>
+        <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(1)">🔐 2. Howard Route 主權 DLP 模擬器</button>
+        <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(2)">🛑 3. AIRS / KOI 5 階防禦與 NHI 審計</button>
+        <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(3)">⚛️ 4. 後量子密碼 (PQC) 與工程白皮書</button>
+      </div>
+
+      <!-- TAB 0: 四級資料分級與治理紅線 -->
+      <div class="aip-panel active" id="aip-panel-0" role="tabpanel">
+        <div class="aip-grid-4">
+          <div class="aip-card">
+            <span class="aip-badge slate">L1 · 公開資料 Public</span>
+            <h4>公開資訊與一般法規</h4>
+            <p>ESG 公開報告、成衣產業標準、公開關稅與海運資訊。允許使用企業核准之雲端與地端模型。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge teal">L2 · 內部資料 Internal</span>
+            <h4>一般 SOP 與多國語教材</h4>
+            <p>內部表單、一般車縫作業標準、非機密系統操作手冊。經企業 AI 閘道統一驗證與紀錄後可進行 RAG 檢索。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge amber">L3 · 企業機密 Confidential</span>
+            <h4>成本 BOM、D365 財務與 IE 工時</h4>
+            <p>布料採購單價、單線 SAM 效率、各廠缺料與排程數據。強制經 <strong>Tier 2 DLP 脫敏遮罩</strong>後方可呼叫企業零留存 (ZDR) 雲端端點。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge rose">L4 · 品牌客戶機密 / 法規個資</span>
+            <h4>3D CAD 版型、Tech Pack 與員工個資</h4>
+            <p>Nike / Lululemon / Under Armour 版型與報價，及越南 Decree 53／印尼 PDP 薪資個資。<strong>100% 物理不出廠（僅走地端私有模型）</strong>。</p>
+          </div>
+        </div>
+
+        <div class="aip-grid-2">
+          <div class="aip-table-wrap">
+            <table class="aip-table">
+              <thead>
+                <tr><th>治理面向</th><th>RSI 資料防護機制</th><th>合規依據</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="lb">資料分級</td><td>公開／內部／機密／品牌客戶機密四級；決定可上雲與可進模型的邊界</td><td>ISO 27001、越南 Decree 53、印尼 PDP</td></tr>
+                <tr><td class="lb">模型風險</td><td>上線前評測正確率、幻覺率與偏差；RAG 回答強制附文件版本來源；高風險用例需人工複核</td><td>ISO 42001、NIST AI RMF</td></tr>
+                <tr><td class="lb">電子紀錄</td><td>AI 產出的建議與人員核可皆留存不可篡改稽核軌跡；湖倉 Bronze 層只增不改</td><td>品牌驗廠、ALCOA+、內控準則</td></tr>
+                <tr><td class="lb">OT 安全</td><td>AI 不直接控制自動裁床或貼合設備；參數建議經 MES 與現場主管核可後執行</td><td>IEC 62443、Purdue 模型</td></tr>
+                <tr><td class="lb">權限稽核</td><td>Entra ID + ABAC 屬性隔離品牌無菌室；AI 閘道統一身分驗證、遮罩與完整日誌</td><td>零信任 (NIST SP 800-207)</td></tr>
+                <tr><td class="lb">供應商合約</td><td>明訂企業資料不得用於模型訓練、資料留存區域與刪除時限 (ZDR)</td><td>ISO 27036</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aip-table-wrap">
+            <table class="aip-table">
+              <thead>
+                <tr><th>主要風險</th><th>RSI 跨組織緩解措施（IS / ITS / ERP Team / 各廠 IT）</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="lb">品牌客戶 IP 外洩</td><td>建立品牌無菌室（ABAC 實體隔離），版型與報價強制鎖定地端推論，嚴禁上公有雲</td></tr>
+                <tr><td class="lb">海外法規觸法</td><td>員工個資與薪資由各廠 IT 保留於當地邊緣節點（ASUS Ascent GX10），僅傳去機敏彙總指標</td></tr>
+                <tr><td class="lb">影子 AI (Shadow AI)</td><td>由 IS 與 ITS 提供好用、合規的官方 AI 平台與閘道，以「疏導取代單純禁止」</td></tr>
+                <tr><td class="lb">跨廠資料口徑不一</td><td>先完成蜂巢計畫 API 平台、Data Lakehouse 與 MDM 主數據品質門禁，再推進預測模型</td></tr>
+                <tr><td class="lb">算力與 Token 失控</td><td>Howard Route 70% 地端消化常規查詢，並按部門配額、限流與月度 FinOps 看板控管</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="aip-redline">
+          <strong>🚨 不可逾越之安全紅線：</strong>AI 不得在無人核可（Human-in-the-Loop）下自動寫回 D365 ERP 過帳、變更採購單或下達車間機台指令；品牌客戶 3D CAD 圖面、Tech Pack 工藝包與商業報價嚴禁送往未經核准之外部模型。
+        </div>
+      </div>
+
+      <!-- TAB 1: Howard Route 三層主權架構 & DLP 模擬器 -->
+      <div class="aip-panel" id="aip-panel-1" role="tabpanel">
+        <div class="aip-grid-3">
+          <div class="aip-card">
+            <span class="aip-badge teal">Tier 1 · 地端私有算力 (70%)</span>
+            <h4>總部 GPU / 廠區邊緣 SLM (vLLM)</h4>
+            <p>70% 常規任務與 L4 品牌機密／個資 100% 在台北總部或海外產區 ASUS Ascent GX10 地端完成推論，<strong>原始資料物理不出廠、邊際 Token 費用為 0</strong>，海纜斷網仍可離線自治。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge amber">Tier 2 · 閘道 DLP 自動化脫敏引擎</span>
+            <h4>單向正則遮蔽與語意去識別化</h4>
+            <p>當複雜推理需升級雲端旗艦模型時，強制經過 Tier 2 DLP 脫敏引擎：自動遮蔽品牌客戶代號、款號、布料成本、員工姓名與憑證金鑰，出廠僅留抽象邏輯特徵。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge slate">Tier 3 · 跨雲旗艦推理升級 (30%)</span>
+            <h4>多雲負載平衡與零留存 (ZDR)</h4>
+            <p>針對超高難度跨廠排程優化與根因分析，經脫敏後依即時報價動態路由至具 ZDR 合約之商業模型端點，兼顧極致推理智商與 70%+ TCO 降本。</p>
+          </div>
+        </div>
+
+        <div class="aip-sim-box">
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">⚡ 互動式 RSI AI 路由與 DLP 脫敏防護實機模擬器</div>
+          <div style="font-size:0.8rem; color:var(--text-muted, #64748B); margin-bottom:10px;">點選成衣製造情境與路由架構，即時檢驗資料主權邊界、DLP 遮蔽行為與成本差異：</div>
+
+          <div style="font-size:0.78rem; font-weight:800;">① 選擇 RSI 業務情境：</div>
+          <div class="aip-pill-row" id="aipScenarioRow">
+            <button type="button" class="aip-pill-btn active" onclick="setAipScenario(0, this)">👕 品牌客戶 3D CAD 版型與報價</button>
+            <button type="button" class="aip-pill-btn" onclick="setAipScenario(1, this)">📘 多國語 Tech Pack 工藝翻譯</button>
+            <button type="button" class="aip-pill-btn" onclick="setAipScenario(2, this)">📊 跨廠缺料與排程根因分析 (RCA)</button>
+            <button type="button" class="aip-pill-btn" onclick="setAipScenario(3, this)">🧾 越南／印尼廠員工薪資個資查詢</button>
+          </div>
+
+          <div style="font-size:0.78rem; font-weight:800;">② 選擇路由與防護架構：</div>
+          <div class="aip-pill-row" id="aipModeRow">
+            <button type="button" class="aip-pill-btn active" onclick="setAipMode('howard', this)">★ Howard 主權混合 (RSI 推薦)</button>
+            <button type="button" class="aip-pill-btn" onclick="setAipMode('cloud', this)">☁️ 純公有雲閉環</button>
+            <button type="button" class="aip-pill-btn" onclick="setAipMode('proxy', this)">🔀 第三方代管 Proxy</button>
+          </div>
+
+          <div class="aip-sim-out">
+            <div class="aip-kpi"><div class="aip-kpi-lbl">實際推論節點</div><div class="aip-kpi-val" id="aipOutNode">地端私有算力 (vLLM)</div></div>
+            <div class="aip-kpi"><div class="aip-kpi-lbl">資料主權狀態</div><div class="aip-kpi-val" id="aipOutSov">🛡️ 100% 物理不出廠</div></div>
+            <div class="aip-kpi"><div class="aip-kpi-lbl">預估回應延遲</div><div class="aip-kpi-val" id="aipOutLat">~42 ms (內網)</div></div>
+            <div class="aip-kpi"><div class="aip-kpi-lbl">邊際推論成本</div><div class="aip-kpi-val" id="aipOutCost">$0 / 1K Tokens</div></div>
+          </div>
+          <div class="aip-dlp-banner" id="aipOutDlp">
+            ✅ 【Howard Route 主權防護】偵測到 L4 品牌客戶機密（3D CAD／報價），強制鎖定 RSI 地端私有 GPU 叢集消化，零雲端傳輸、零外洩風險。
+          </div>
+        </div>
+
+        <div class="aip-sim-box" style="margin-bottom:0;">
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">🌲 RSI 任務路由互動決策樹</div>
+          <div class="aip-grid-2" style="margin-bottom:10px;">
+            <div>
+              <div style="font-size:0.8rem; font-weight:800; margin-bottom:6px;">Q1：資料是否含品牌機密（版型/報價）或各國法規個資？</div>
+              <div class="aip-pill-row" style="margin:0;">
+                <button type="button" class="aip-pill-btn active" id="aipTreeQ1Yes" onclick="setAipTree(1, true)">是（敏感／合規資料）</button>
+                <button type="button" class="aip-pill-btn" id="aipTreeQ1No" onclick="setAipTree(1, false)">否（一般／公開資料）</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem; font-weight:800; margin-bottom:6px;">Q2：是否要求海外車間 48–72h 斷網可用或毫秒低延遲？</div>
+              <div class="aip-pill-row" style="margin:0;">
+                <button type="button" class="aip-pill-btn active" id="aipTreeQ2Yes" onclick="setAipTree(2, true)">是（現場離線／即時）</button>
+                <button type="button" class="aip-pill-btn" id="aipTreeQ2No" onclick="setAipTree(2, false)">否（允許跨雲深度推理）</button>
+              </div>
+            </div>
+          </div>
+          <div class="aip-dlp-banner" id="aipTreeVerdict">
+            🧭 <strong>判定結果：Tier 1 廠區／總部地端私有推論（嚴禁出雲）</strong> — 資料涉及核心機密且要求車間離線韌性，自動指派內部 GPU／GX10 邊緣節點處理，100% 原始資料不落地、合規越南 Decree 53 與品牌驗廠。
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Howard AIRS、5 階供應鏈防禦鏈 (KOI) & NHI 意圖審計 -->
+      <div class="aip-panel" id="aip-panel-2" role="tabpanel">
+        <div class="aip-grid-2">
+          <div class="aip-card">
+            <span class="aip-badge teal">Layer 2 · AI Runtime Security</span>
+            <h4>🛡️ Howard AIRS 核心安全閘門</h4>
+            <p>部署於 AI 閘道入口之即時語意防線：攔截提示詞注入（Prompt Injection）、越獄攻擊（Jailbreak）與敏感資料回傳外洩；內建 PII 與品牌款號自動去識別化。<strong>語意過濾耗時 &lt; 8ms、遮罩精確率 99.8%</strong>，全面符合 OWASP Top 10 for LLM（LLM01 / LLM02）。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge amber">Layer 3 · Identity &amp; Intent Control</span>
+            <h4>🔑 Howard NHI 非人類身分與 Agent 意圖審計</h4>
+            <p>為每個 AI Agent 與 MCP 工具配發 SPIFFE/SPIRE 短期動態憑證（TTL &lt; 15 分鐘），以「控制通道與資料通道雙通道解耦」防禦<strong>混淆代理人（Confused Deputy）</strong>與<strong>間接提示詞注入（Indirect Prompt Injection）</strong>，確保每一次跨系統呼叫皆具完整意圖審計軌跡。</p>
+          </div>
+        </div>
+
+        <div style="font-weight:800; font-size:0.94rem; margin-bottom:10px;">🛑 現代軟體周界：以 KOI 為第 1 階核心之 5 階供應鏈防禦鏈</div>
+        <div class="aip-grid-5">
+          <div class="aip-card">
+            <span class="aip-badge rose">第 1 階 · 進入點核心</span>
+            <h4>KOI 內嵌安全閘道</h4>
+            <p>在套件、瀏覽器外掛、IDE 擴充或 MCP 工具下載觸及裝置前，於入口端 Shift-Left 即時攔截封鎖。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge amber">第 2 階 · 執行防護</span>
+            <h4>執行階段防護 (Runtime)</h4>
+            <p>即時監控端點行為，阻止惡意腳本、開發工具擴充功能異常提權或未授權外連。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge teal">第 3 階 · 憑證防線</span>
+            <h4>憑證與管道防護</h4>
+            <p>防範開發環境遭竊聽與 API Key／Token 外洩，將靜態密鑰全面收攏至受控 NHI 短期憑證。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge slate">第 4 階 · 變更冷卻</span>
+            <h4>版本更新冷卻緩衝</h4>
+            <p>CI/CD 管道強制實施 72 小時新套件冷卻期與主管雙簽機制，阻斷供應鏈投毒即刻擴散。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge rose">第 5 階 · 自動處置</span>
+            <h4>持續補救與硬隔離</h4>
+            <p>偵測異常立即隔離遭入侵裝置、秒級撤銷受影響之 NHI 憑證與 API Key，確保零橫向移動。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 後量子密碼 (PQC) 與工程白皮書 -->
+      <div class="aip-panel" id="aip-panel-3" role="tabpanel">
+        <div class="aip-grid-4">
+          <div class="aip-card">
+            <span class="aip-badge teal">Step 1 · 持續發現</span>
+            <h4>Howard Dynamic CBOM</h4>
+            <p>自動盤點台北總部與海外產區全網加密套件、TLS 憑證與金鑰長度，AI 評估老舊產線設備 PQC 就緒度。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge amber">Step 2 · 風險評估</span>
+            <h4>防禦先截獲後解密 (HNDL)</h4>
+            <p>優先標記具 10 年以上保密價值之品牌客戶版型、研發工藝與跨廠財務傳輸通道，排定後量子升級序位。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge slate">Step 3 · 中繼防護</span>
+            <h4>邊緣密碼轉譯中繼 (Proxy)</h4>
+            <p>針對無法直接升級加密演算法之車間老舊工控設備，於邊緣閘道提供透明密碼轉譯中繼防護，不影響產線運作。</p>
+          </div>
+          <div class="aip-card">
+            <span class="aip-badge teal">Step 4 · 持續合規</span>
+            <h4>NIST FIPS 203 / 204 / 205</h4>
+            <p>導入混合雙模金鑰交換（ML-KEM / ML-DSA），產出持續可稽核之國際後量子密碼合規報告。</p>
+          </div>
+        </div>
+
+        <div class="aip-cta-bar">
+          <div>
+            <div style="font-size:1.02rem; font-weight:800; margin-bottom:4px;">📘 檢視完整《RSI AI 資料防護與資安前瞻戰略全域工程白皮書》</div>
+            <div style="font-size:0.82rem; opacity:0.92;">收錄 5 大高解析可點擊互動 SVG 工程架構圖、節點參數字典、合規矩陣與標準維運 SOP。</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="ai_data_protection.html" target="_blank" rel="noopener noreferrer">🛡️ 開啟 5 大互動架構白皮書 ↗</a>
+            <a href="ai_governance.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45);">⚖️ AI 治理手冊 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const scenarios = [
+          {
+            name: '品牌客戶 3D CAD 版型與報價',
+            hasSecret: true,
+            howard: { node: 'RSI 總部地端 GPU (vLLM)', sov: '🛡️ 100% 物理不出廠', lat: '~42 ms (內網)', cost: '$0 / 1K Tokens', cls: '', msg: '✅ 【Howard Route 主權防護】偵測到 L4 品牌客戶機密（3D CAD／報價），強制鎖定 RSI 地端私有 GPU 叢集消化，零雲端傳輸、100% 通過品牌驗廠。' },
+            cloud:  { node: '公有雲商業模型端點', sov: '⚠️ 機密原稿已出廠', lat: '~980 ms (跨海)', cost: '$0.015 / 1K Tokens', cls: 'danger', msg: '🚨 【純公有雲高風險】未經地端阻絕即把品牌客戶版型與報價送出海外公有雲，存在品牌 NDA 違約與智財外洩風險。' },
+            proxy:  { node: '第三方代管 Proxy 轉發', sov: '⚠️ 穿透外部中繼節點', lat: '~1,250 ms (中繼)', cost: '$0.011 / 1K Tokens', cls: 'warn', msg: '⚠️ 【第三方 Proxy 風險】資料須穿透外部代管伺服器，難以滿足國際品牌客戶對版型無菌室與 ISO 27001 實體隔離之稽核要求。' }
+          },
+          {
+            name: '多國語 Tech Pack 工藝翻譯',
+            hasSecret: false,
+            howard: { node: '產區 GX10 / 總部 SLM', sov: '🛡️ 廠區內網自治', lat: '~55 ms (本地)', cost: '$0 / 1K Tokens', cls: '', msg: '✅ 【Howard Route 主權防護】70% 日常多國語（英/中/越/高棉/印尼）工藝手冊檢索由地端開源模型消化，斷網仍可使用且邊際費用為 0。' },
+            cloud:  { node: '公有雲輕量模型', sov: '⚠️ 依賴跨國海纜', lat: '~620 ms (跨海)', cost: '$0.004 / 1K Tokens', cls: 'warn', msg: '⚠️ 【純公有雲限制】一般 SOP 雖風險較低，但海外產區若遇海纜波動即無法檢索工藝手冊，且長期累積高額 Token 費用。' },
+            proxy:  { node: '第三方代管 Proxy', sov: '⚠️ 外部中繼轉發', lat: '~790 ms (中繼)', cost: '$0.003 / 1K Tokens', cls: 'warn', msg: '⚠️ 【第三方 Proxy 限制】需維持外部連線，不具備海外車間 48～72h 斷網離線自治能力。' }
+          },
+          {
+            name: '跨廠缺料與排程根因分析 (RCA)',
+            hasSecret: true,
+            howard: { node: 'Tier 2 DLP 脫敏 ➔ 雲端旗艦 ZDR', sov: '🛡️ 脫敏後 ZDR 推理', lat: '~780 ms (混合)', cost: '省 68% Token 費', cls: '', msg: '✅ 【Howard Route 脫敏升級】複雜跨廠排程推理經 Tier 2 DLP 引擎自動遮蔽客戶名稱與真實單價後，再發送至具零留存 (ZDR) 合約之雲端旗艦模型。' },
+            cloud:  { node: '公有雲旗艦模型 (未脫敏)', sov: '⚠️ 原始 BOM 單價外送', lat: '~1,120 ms (跨海)', cost: '$0.030 / 1K Tokens', cls: 'danger', msg: '🚨 【純公有雲風險】完整 BOM 成本與客戶交期未經遮蔽即全量上傳，且缺乏多雲比價路由導致帳單居高不下。' },
+            proxy:  { node: '第三方代管 Proxy', sov: '⚠️ 未在地端去識別化', lat: '~1,340 ms (中繼)', cost: '$0.022 / 1K Tokens', cls: 'warn', msg: '⚠️ 【第三方 Proxy 風險】雖可多模型路由省費，但原始機密數據仍須先離開 RSI 內網才進入第三方節點。' }
+          },
+          {
+            name: '越南／印尼廠員工薪資個資查詢',
+            hasSecret: true,
+            howard: { node: '海外廠區 GX10 在地邊緣節點', sov: '🛡️ 合規在地留存', lat: '~28 ms (廠內)', cost: '$0 / 1K Tokens', cls: '', msg: '✅ 【在地法規合規】嚴格遵守越南 Decree 53 與印尼 PDP：員工個資與薪資數據 100% 留存於當地邊緣節點處理，絕不跨境傳輸。' },
+            cloud:  { node: '海外公有雲端點', sov: '🚨 違反跨境個資法', lat: '~890 ms (跨境)', cost: '$0.008 / 1K Tokens', cls: 'danger', msg: '🚨 【法規觸法警告】直接將海外廠區員工個資跨境送往境外公有雲，違反越南 Decree 53 與印尼 PDP 在地留存規範。' },
+            proxy:  { node: '境外第三方 Proxy', sov: '🚨 違反跨境個資法', lat: '~1,050 ms (跨境)', cost: '$0.006 / 1K Tokens', cls: 'danger', msg: '🚨 【法規觸法警告】經境外代管 Proxy 轉發員工個資仍構成跨境傳輸，存在重大法遵罰款風險。' }
+          }
+        ];
+        let curScen = 0;
+        let curMode = 'howard';
+        let treeQ1 = true;
+        let treeQ2 = true;
+
+        function renderSim() {
+          const d = scenarios[curScen][curMode];
+          const n = document.getElementById('aipOutNode');
+          if (!n) return;
+          n.textContent = d.node;
+          document.getElementById('aipOutSov').textContent = d.sov;
+          document.getElementById('aipOutLat').textContent = d.lat;
+          document.getElementById('aipOutCost').textContent = d.cost;
+          const b = document.getElementById('aipOutDlp');
+          b.textContent = d.msg;
+          b.className = 'aip-dlp-banner' + (d.cls ? ' ' + d.cls : '');
+        }
+
+        function renderTree() {
+          const el = document.getElementById('aipTreeVerdict');
+          if (!el) return;
+          document.getElementById('aipTreeQ1Yes').classList.toggle('active', treeQ1);
+          document.getElementById('aipTreeQ1No').classList.toggle('active', !treeQ1);
+          document.getElementById('aipTreeQ2Yes').classList.toggle('active', treeQ2);
+          document.getElementById('aipTreeQ2No').classList.toggle('active', !treeQ2);
+          if (treeQ1 && treeQ2) {
+            el.className = 'aip-dlp-banner';
+            el.innerHTML = '🧭 <strong>判定結果：Tier 1 廠區／總部地端私有推論（嚴禁出雲）</strong> — 資料涉及核心機密且要求車間離線韌性，自動指派內部 GPU／GX10 邊緣節點處理，100% 原始資料不落地、合規越南 Decree 53 與品牌驗廠。';
+          } else if (treeQ1 && !treeQ2) {
+            el.className = 'aip-dlp-banner warn';
+            el.innerHTML = '🧭 <strong>判定結果：Tier 2 閘道 DLP 單向脫敏 ➔ Tier 3 企業零留存 (ZDR) 雲端端點</strong> — 需高難度推理但含機密資訊，強制經 Howard Route DLP 引擎遮蔽品牌代號、單價與個資後，始可呼叫具 ZDR 合約之雲端旗艦模型。';
+          } else if (!treeQ1 && treeQ2) {
+            el.className = 'aip-dlp-banner';
+            el.innerHTML = '🧭 <strong>判定結果：Tier 1 邊緣地端開源 SLM 優先消化</strong> — 雖為一般資料但要求車間 48–72h 斷網可用與低延遲，由廠區 GX10 邊緣節點即時回應，邊際成本為 0。';
+          } else {
+            el.className = 'aip-dlp-banner';
+            el.innerHTML = '🧭 <strong>判定結果：Tier 3 多雲成本最優動態路由</strong> — 資料無機密風險且無離線限制，由 Howard Route 依即時報價與 SLA 選擇性價比最高之商業雲端通道，兼顧品質與 FinOps 控費。';
+          }
+        }
+
+        window.switchAiProtectTab = function (idx) {
+          const btns = document.querySelectorAll('#aiProtectionShell .aip-tab-btn');
+          const panels = document.querySelectorAll('#aiProtectionShell .aip-panel');
+          btns.forEach(function (b, i) {
+            const on = i === idx;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach(function (p, i) {
+            p.classList.toggle('active', i === idx);
+          });
+        };
+
+        window.setAipScenario = function (idx, btn) {
+          curScen = idx;
+          document.querySelectorAll('#aipScenarioRow .aip-pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          if (btn) btn.classList.add('active');
+          renderSim();
+        };
+
+        window.setAipMode = function (mode, btn) {
+          curMode = mode;
+          document.querySelectorAll('#aipModeRow .aip-pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          if (btn) btn.classList.add('active');
+          renderSim();
+        };
+
+        window.setAipTree = function (q, val) {
+          if (q === 1) treeQ1 = val;
+          if (q === 2) treeQ2 = val;
+          renderTree();
+        };
+
+        renderSim();
+        renderTree();
+      })();
+    </script>
+
     <!-- Executive Leadership & Direct Contact Section (v8.7 REFINED) -->
     <section id="executive-architect" class="exec-architect-section" aria-labelledby="exec-architect-heading">
       <div class="section-header" style="margin-top: 0; margin-bottom: 12px;">
@@ -3837,6 +4420,9 @@
       </a>
       <a href="#recommendations" onclick="handleDrawerClick(event, 'recommendations')" style="display:flex; align-items:center; gap:10px; padding:12px 14px; background:#FAFAF9; border-radius:10px; border:1px solid #E7E5E4; text-decoration:none; color:#1C1917; font-weight:700; font-size:0.88rem;">
         <span style="color:#C2410C;">玖、</span><span>國際 IT 主管 6 大關鍵升級節點</span>
+      </a>
+      <a href="#ai-protection" onclick="handleDrawerClick(event, 'ai-protection')" style="display:flex; align-items:center; gap:10px; padding:12px 14px; background:#FFF7ED; border-radius:10px; border:1.5px solid #F97316; text-decoration:none; color:#9A3412; font-weight:800; font-size:0.88rem;">
+        <span style="color:#C2410C;">拾、</span><span>🛡️ AI 資料防護機制 (DLP / AIRS / KOI / PQC)</span>
       </a>
     </div>
   </div>

@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="robots" content="noindex, nofollow">
+<title>RSI 信源全球｜AI 資料防護機制與資安前瞻戰略全域工程白皮書 · Howard Liao Ph.D.</title>
+<meta name="description" content="信源全球 (RSI Group) AI 資料防護機制與資安前瞻戰略全域工程白皮書：涵蓋 Howard AIRS 核心安全防護、5 階供應鏈防禦鏈 (KOI)、NHI 非人類身分意圖審計、Howard Route 三層主權 DLP 與後量子密碼學 (PQC) 敏捷閉環。">
+<meta name="theme-color" content="#C2410C">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --alt: #F2EEE8;
+    --label: #E8E2D9;
+    --line: #B8AFA3;
+    --ink: #2B2B2B;
+    --mute: #6B6459;
+    --green: #2F4538;
+    --green2: #3E5A4A;
+    --gold: #C8A96A;
+    --brick: #9C5B4A;
+    --white: #FFFFFF;
+    --card: #FFFFFF;
+    --card-inner: #F8F5EE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1C211E;
+      --alt: #232A26;
+      --label: #2C342F;
+      --line: #4A524C;
+      --ink: #ECE7DF;
+      --mute: #B3AC9F;
+      --green: #A9C2B1;
+      --green2: #8FAE9A;
+      --gold: #D4B87C;
+      --brick: #D08E7C;
+      --card: #242B27;
+      --card-inner: #1C211E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1C211E;
+    --alt: #232A26;
+    --label: #2C342F;
+    --line: #4A524C;
+    --ink: #ECE7DF;
+    --mute: #B3AC9F;
+    --green: #A9C2B1;
+    --green2: #8FAE9A;
+    --gold: #D4B87C;
+    --brick: #D08E7C;
+    --card: #242B27;
+    --card-inner: #1C211E;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+    position: relative;
+  }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Repeating Watermark matching index.html */
+  body::before {
+    content: "Howard Liao Ph.D.  ";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    color: var(--gold);
+    opacity: 0.055;
+    line-height: 150px;
+    letter-spacing: 25px;
+    transform: rotate(-22deg);
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow: hidden;
+  }
+
+  /* Sticky Header Navigation matching index.html */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .in {
+    max-width: 1280px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 16px;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .brand small {
+    color: var(--gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    margin-left: 6px;
+    letter-spacing: .06em;
+  }
+
+  .links {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    overflow: visible;
+  }
+  .nav-item { position: relative; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--mute);
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: all .2s ease;
+    font-weight: 500;
+  }
+  .nav-link .arr { font-size: 10px; opacity: .6; transition: transform .2s ease; }
+  .nav-item:hover .nav-link .arr { transform: rotate(180deg); }
+  .nav-link.on, .nav-link:hover {
+    background: var(--label);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .nav-drop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 170px;
+    z-index: 100;
+    flex-direction: column;
+  }
+  .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop {
+    display: flex;
+    animation: dropFade .2s ease;
+  }
+  @keyframes dropFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nav-drop a {
+    padding: 8px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    display: block;
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav-drop a:hover {
+    background: var(--label);
+    color: var(--green);
+  }
+
+  .langs {
+    display: flex;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .langs a {
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--mute);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langs a.on {
+    background: var(--green);
+    color: var(--bg);
+  }
+  .tbtn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  /* Page Layout */
+  main {
+    max-width: 1280px;
+    margin: auto;
+    padding: 30px 16px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Milan Warm Amber Header Card */
+  .header-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 32px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(43,43,43,0.05);
+  }
+  .eyebrow {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--gold);
+    letter-spacing: .18em;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(24px, 3.8vw, 36px);
+    line-height: 1.25;
+    color: var(--green);
+    margin: 4px 0 14px;
+    font-weight: 800;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--mute);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--label);
+  }
+  .meta-bar b { color: var(--green); font-weight: 700; }
+
+  .download-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-action {
+    background: var(--green);
+    color: var(--bg) !important;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    min-height: 44px;
+  }
+  .btn-action:hover {
+    background: var(--green2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(47,69,56,0.25);
+  }
+  .btn-outline {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  /* Interactive Top Section Grid */
+  .interactive-deck-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  .interactive-deck-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(43,43,43,0.04);
+    display: flex;
+    flex-direction: column;
+  }
+  .deck-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--label);
+  }
+  .deck-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .deck-hint {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Clickable Pills & Stack Layer List */
+  .interactive-layers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .layer-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--card-inner);
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+  .layer-btn b {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    color: var(--gold);
+  }
+  .layer-btn:hover {
+    background: var(--label);
+    color: var(--green);
+  }
+  .layer-btn.on {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green2);
+  }
+  .layer-btn.on b {
+    color: var(--gold);
+  }
+
+  /* Dynamic Detail Box */
+  .detail-box {
+    background: var(--card-inner);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--gold);
+    animation: fadeIn 0.25s ease;
+    flex: 1;
+  }
+  .detail-box .eyebrow {
+    margin-bottom: 4px;
+  }
+  .detail-box h4 {
+    margin: 0 0 10px 0;
+    color: var(--green);
+    font-size: 16px;
+  }
+  .detail-box p {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Interactive Tab System with Mobile Ergonomics */
+  .tab-system-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    margin-top: 24px;
+    box-shadow: 0 8px 25px rgba(43,43,43,0.05);
+  }
+  .tab-nav-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .tab-nav {
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid var(--label);
+    padding-bottom: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  
+  .tab-btn {
+    background: var(--alt);
+    border: 1px solid var(--line);
+    color: var(--mute);
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    scroll-snap-align: start;
+    font-family: inherit;
+  }
+  .tab-btn:hover {
+    background: var(--label);
+    color: var(--green);
+  }
+  .tab-btn.active {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green2);
+    box-shadow: 0 4px 12px rgba(47,69,56,0.3);
+  }
+  .tab-text-mobile { display: none; }
+
+  /* Diagram Blueprint Console - MILAN WARM AMBER STYLE (NO BLACK) */
+  .diagram-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--alt);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .view-mode-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .mode-btn {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+  }
+  .mode-btn:hover { background: var(--label); color: var(--green); }
+  .mode-btn.active {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green2);
+  }
+  .diagram-hint {
+    font-size: 12.5px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* Milan Styled Diagram Container (Warm Card White, NO Black box) */
+  .diagram-scroll-container {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 4px 16px rgba(43,43,43,0.04);
+  }
+  .diagram-scroll-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: min-width 0.25s ease;
+  }
+  .diagram-scroll-container.mode-scroll svg {
+    min-width: 1280px;
+    width: 1280px;
+  }
+
+  /* Interactive Milan SVG Cards */
+  .milan-card {
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .milan-card:hover rect.card-bg {
+    stroke: var(--gold) !important;
+    stroke-width: 2.5px !important;
+    filter: drop-shadow(0 4px 8px rgba(200, 169, 106, 0.35));
+  }
+  .milan-card.selected rect.card-bg {
+    stroke: var(--gold) !important;
+    stroke-width: 3px !important;
+    fill: #FFFDF9 !important;
+    filter: drop-shadow(0 0 12px rgba(200, 169, 106, 0.5)) !important;
+  }
+
+  /* Interactive Component Inspector Panel */
+  .inspector-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0 26px 0;
+    box-shadow: 0 6px 20px rgba(43,43,43,0.06);
+    animation: fadeIn 0.25s ease;
+  }
+  .ins-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--label);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ins-header-main { flex: 1; }
+  .ins-layer-badge {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+  }
+  .ins-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .ins-tag {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--label);
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .ins-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .ins-col {
+    background: var(--card-inner);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .ins-col h4 {
+    margin: 0 0 6px 0;
+    font-size: 13.5px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  .ins-col p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .ins-config-code {
+    font-family: monospace;
+    font-size: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: var(--green);
+    display: block;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .ins-full-sop {
+    background: var(--card-inner);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .ins-full-sop h4 {
+    margin: 0 0 6px 0;
+    font-size: 13.5px;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .ins-full-sop p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Mobile Floating Dock */
+  .mobile-dock {
+    display: none;
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 1000;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 8px 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    justify-content: space-around;
+    align-items: center;
+  }
+  .dock-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    min-height: 40px;
+    text-decoration: none;
+  }
+  .dock-btn.highlight {
+    background: var(--green);
+    color: var(--bg);
+  }
+
+  footer {
+    padding: 50px 16px 40px;
+    text-align: center;
+    color: var(--mute);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile Responsive Media Queries */
+  @media (max-width: 768px) {
+    main {
+      padding: 16px 10px 85px;
+    }
+    .header-card {
+      padding: 22px 16px;
+      margin-bottom: 16px;
+    }
+    .interactive-deck-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .ins-grid {
+      grid-template-columns: 1fr;
+    }
+    .tab-system-card {
+      padding: 18px 12px;
+    }
+    .tab-text-full { display: none; }
+    .tab-text-mobile { display: inline; }
+    .tab-btn {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .download-bar {
+      flex-direction: column;
+    }
+    .btn-action, .btn-outline {
+      width: 100%;
+      justify-content: center;
+    }
+    .mobile-dock {
+      display: flex;
+    }
+  }
+</style>
+<script>
+  // Theme sync with index.html
+  try {
+    const t = localStorage.getItem('t');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch(e) {}
+
+  function toggleTheme() {
+    const d = document.documentElement;
+    const cur = d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    d.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('t', d.dataset.theme); } catch(e) {}
+  }
+
+  function selectTab(idx) {
+    const btns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    btns.forEach((b, i) => {
+      if (i === idx) {
+        b.classList.add('active');
+        b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      } else {
+        b.classList.remove('active');
+      }
+    });
+    panes.forEach((p, i) => {
+      if (i === idx) {
+        p.style.display = 'block';
+      } else {
+        p.style.display = 'none';
+      }
+    });
+  }
+
+  function toggleDiagramMode(mode, btn) {
+    const container = btn.closest('.tab-pane').querySelector('.diagram-scroll-container');
+    const btns = btn.parentElement.querySelectorAll('.mode-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (mode === 'scroll') {
+      container.classList.add('mode-scroll');
+    } else {
+      container.classList.remove('mode-scroll');
+    }
+  }
+
+  function cycleNextTab() {
+    const btns = document.querySelectorAll('.tab-btn');
+    let activeIdx = 0;
+    btns.forEach((b, i) => { if (b.classList.contains('active')) activeIdx = i; });
+    const nextIdx = (activeIdx + 1) % btns.length;
+    selectTab(nextIdx);
+    document.querySelector('.tab-system-card').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Interactive Top Deck 1: 7 Duties Data
+  const DUTIES = [
+    {
+      id: "01",
+      title: "1. AI 平台架構與核心中樞",
+      tag: "Platform Core",
+      desc: "設計並持續演進企業級 AI Agent Platform。抽離 LLM Gateway、動態語意路由、全鏈路可觀測性、即時安全防護與配額限額治理，橫跨 GCP/AWS 混合雲與地端機房，讓新用例照範本在數週內上線。",
+      metric: "新用例上線週期由「月」縮短為「週」｜LLM 呼叫延遲 &lt; 20ms",
+      spec: "支援 LiteLLM/Portkey 閘道架構，整合 Redis 語意快取，單月降低重複 Token 支出達 38.5% 以上。"
+    },
+    {
+      id: "02",
+      title: "2. 地端 AIDC 機房建置與維運",
+      tag: "AIDC & Infra",
+      desc: "評估 GPU 機型（NVIDIA H100/H200 SXM5 與 AMD MI300X）與容量規劃。在 K8s 叢集導入 Volcano 智慧排程器，實施 NVIDIA MIG 資源切片、多租戶配額隔離與部門用量計費。",
+      metric: "GPU 綜合利用率提升至 85% 以上｜資料 100% 地端留存符合法規",
+      spec: "配置 400Gbps RoCE v2 無損網路拓撲與 GPUDirect RDMA，推論吞吐量達 80+ tokens/sec。"
+    },
+    {
+      id: "03",
+      title: "3. 模型選型、推論與微調",
+      tag: "LLM & vLLM",
+      desc: "評估商用與開源大語言模型（DeepSeek-R1、Llama-3.3-70B、Qwen-2.5）。主導推論服務（vLLM / Triton）部署、連續批處理調優與領域微調（LoRA / SFT）架構規劃。",
+      metric: "首字生成延遲 (TTFT) &lt; 300ms｜長文本推論吞吐量提升 3.2 倍",
+      spec: "生產環境最佳化參數：--gpu-memory-utilization 0.92, --kv-cache-dtype fp8, --max-num-seqs 256。"
+    },
+    {
+      id: "04",
+      title: "4. Agent 流程設計與工具串接",
+      tag: "Agentic Workflow",
+      desc: "與人資、財務、電商營運、智慧製造等各事業群釐清真實業務痛點，設計 Agent Workflow（ReAct 狀態機）、Hybrid RAG（向量+關鍵字混合檢索）與 MCP 工具標準串接。",
+      metric: "核心營運流程自動化效率提升 +55%｜RAG 召回準確率 &gt; 92%",
+      spec: "遵循 Model Context Protocol (MCP) 標準，所有外部 API 工具調用皆經隔離沙箱執行。"
+    },
+    {
+      id: "05",
+      title: "5. 雲地 Infra 與自動化維運",
+      tag: "GitOps & SRE",
+      desc: "操盤混合雲網路、CI/CD 自動化發布流水線、GitOps（ArgoCD）與跨雲跨機房 DR 災難復原架構。實踐 AIOps 告警智慧降噪分流與突發事件自動調查處置。",
+      metric: "平台可用度 99.99% (Zero Outage)｜目標 RTO &lt; 1hr, RPO ≈ 0",
+      spec: "全基礎設施採用 Terraform IaC 宣告式版本受控，CI/CD 流水線強制嵌入安全弱點掃描關卡。"
+    },
+    {
+      id: "06",
+      title: "6. AI 成本治理 (FinOps)",
+      tag: "FinOps",
+      desc: "建立即時 Token、GPU 算力與模型用量之可視化 Chargeback 儀表板。落實部門配額管理、動態降級優化與語意快取，精確測算每一筆算力投資的財務回報率。",
+      metric: "3 年多雲與算力 TCO 降低 42.8%｜財務長定期審核確認效益",
+      spec: "自動化用量標籤（Cost Allocation Tags）全覆蓋，高相似度 Prompt 直接秒級輸出快取結果。"
+    },
+    {
+      id: "07",
+      title: "7. 架構標準與技術領導",
+      tag: "Leadership",
+      desc: "制定企業 AI 開發規範與架構標準，帶領 AI Developer 與技術主管落地實戰。擔任各事業單位提出 AI 需求的第一技術窗口，建立內部 Champions 種子網絡與 PO 學院。",
+      metric: "第一年培養 30 位內部認證 PO｜每位技術主管皆有接班梯隊",
+      spec: "符合 ISO 42001（AIMS）人工智慧管理體系與 ISO 27001 資安規範，平衡創新速度與治理紅線。"
+    }
+  ];
+
+  function showDuty(idx) {
+    document.querySelectorAll('#duty-layers .layer-btn').forEach((b, i) => {
+      b.classList.toggle('on', i === idx);
+    });
+    const d = DUTIES[idx];
+    document.getElementById('duty-box').innerHTML = `
+      <span class="eyebrow">${d.id} · MANDATE SPECIFICATION</span>
+      <h4>${d.title}</h4>
+      <p><b>工程任務：</b>${d.desc}</p>
+      <p><b>量化指標：</b><span style="color:var(--green);font-weight:700;">${d.metric}</span></p>
+      <p><b>架構規格：</b>${d.spec}</p>
+    `;
+  }
+
+  // Interactive Top Deck 2: 4 Security Pillars Data
+  const PILLARS = [
+    {
+      id: "P1",
+      title: "1. 現代周界入口：Howard Enterprise Browser",
+      tag: "Enterprise Browser",
+      desc: "從傳統防禦作業系統二進制檔案（PE/ELF），跨越至治理「現代軟體周界」（瀏覽器外掛、IDE 擴充套件、MCP 工具、開源套件）。第一時間在端點掐斷影子工具投毒。",
+      threat: "惡意 VS Code 外掛、影子 MCP 工具竊取記憶體中的 API Key 與原始碼。",
+      defense: "內嵌 Wings AI Risk Engine，實施端點擴充套件白名單管控與記憶體行為微隔離。"
+    },
+    {
+      id: "P2",
+      title: "2. 防禦鏈：Howard 5 階軟體供應鏈防禦鏈",
+      tag: "5-Stage Defense",
+      desc: "阻斷類似 Shai-Hulud 模式的供應鏈投毒滲透。包含：1. KOI 內嵌安全閘道（Shift-Left 攔截）➔ 2. Runtime 執行保護 ➔ 3. 憑證與管道防護 ➔ 4. 72 小時冷卻期與主管雙簽 ➔ 5. 秒級硬隔離。",
+      threat: "開源依賴套件遭惡意覆蓋、CI/CD 構建自動拉取投毒版本。",
+      defense: "嚴格 SHA-256 Lockfile 鎖定、私有 Harbor 鏡像倉儲、72 小時版本發布強制冷卻緩衝。"
+    },
+    {
+      id: "P3",
+      title: "3. 控制面：Howard NHI 身分與 Agent 意圖審計",
+      tag: "Intent Audit",
+      desc: "管理非人類身分（NHI）生命週期。解決「混淆代理人（Confused Deputy）」與間接提示詞注入（Indirect Prompt Injection）；落實推論鏈意圖審計（Intent Auditability）。",
+      threat: "外部檢索資料潛藏越獄指令，誘騙高權限 Agent 濫用工具外傳營業機密。",
+      defense: "雙通道控制與資料嚴格解耦（Dual-Channel Isolation）、WORM 不可竄改推論鏈存證、HITL 四眼原則主管簽核。"
+    },
+    {
+      id: "P4",
+      title: "4. 資料底座：Howard 後量子安全 (PQC) 敏捷閉環",
+      tag: "Crypto Agility",
+      desc: "防禦駭客「先截獲、後解密（HNDL）」攻擊。建置 Howard Dynamic CBOM（動態密碼技術清冊），推進 4 階閉環：持續發現 ➔ 多維風險評估 ➔ 密碼轉譯中繼處置 ➔ NIST PQC 持續合規。",
+      threat: "長生命週期機密資料（顧客金融、專利研發）遭長期錄製監聽並等待量子破譯。",
+      defense: "部署 NIST FIPS 203/204/205 標準（ML-KEM / ML-DSA），對老舊設備提供邊緣密碼轉譯中繼防護。"
+    }
+  ];
+
+  function showPillar(idx) {
+    document.querySelectorAll('#pillar-layers .layer-btn').forEach((b, i) => {
+      b.classList.toggle('on', i === idx);
+    });
+    const p = PILLARS[idx];
+    document.getElementById('pillar-box').innerHTML = `
+      <span class="eyebrow">${p.id} · SECURITY PILLAR</span>
+      <h4>${p.title}</h4>
+      <p><b>架構對策：</b>${p.desc}</p>
+      <p><b>威脅模型：</b><span style="color:var(--brick);font-weight:600;">${p.threat}</span></p>
+      <p><b>落地防線：</b>${p.defense}</p>
+    `;
+  }
+
+  // COMPREHENSIVE CARD INSPECTOR DATABASE FOR ALL 5 TABS (點圖時才出現說明)
+  const CARD_DATA = {
+    // Tab 1: Blueprint Nodes
+    "p1_l1_web": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "全通路數位入口 (Digital Portal)",
+      tag: "Consumer AI Entry",
+      spec: "承載全通路消費者端 Web / iOS / Android 查詢請求，提供智慧搜尋對話式購物助手與個人化推薦。",
+      sla: "HTTPS / HTTP/2 ｜ QPS &gt; 15,000 ｜ 邊緣 DNS 解析延遲 &lt; 15ms",
+      config: "NGINX Ingress Controller + Cloudflare Enterprise WAF 智慧防爬蟲與流量清洗。",
+      compliance: "符合 ISO 27001 存取控制政策、GDPR / 台灣個資法隱私授權規範。",
+      sop: "1. 請求抵達 ➔ 2. 進行 WAF 流量清洗 ➔ 3. 注入 X-Trace-ID ➔ 4. 路由至 Howard AIRS 安全層。"
+    },
+    "p1_l1_erp": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "企業內部營運場景 (Internal ERP)",
+      tag: "Enterprise Ops",
+      spec: "企業日常運作核心中樞：HR 人資行政合規自動審核 Agent、財務請款報銷智慧驗證 Agent 與內部公文助手。",
+      sla: "gRPC-Web / SSO OIDC ｜ 單據解析平均延遲 &lt; 1.5s ｜ 併發吞吐 &gt; 2,000 單/分",
+      config: "整合 Azure AD / Okta SSO，配置 OAuth 2.0 PKCE 流程與角色權限存取控制 (RBAC)。",
+      compliance: "內部會計稽核法規規範、敏感薪酬隱私實體隔離。",
+      sop: "1. 接收 ERP 單據 ➔ 2. 欄位合法性校驗 ➔ 3. 呼叫 RAG 知識庫比對規章 ➔ 4. 產出審批建議草案。"
+    },
+    "p1_l1_scm": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "電商營運與智慧物流 (Supply Chain)",
+      tag: "Logistics Agent",
+      spec: "智慧庫存水位動態預測、雙 11 大促補貨決策 Agent、全台物流派件即時調度排程運算。",
+      sla: "Kafka Event Stream ｜ 事件處理延遲 &lt; 50ms ｜ 日均處理訊息 &gt; 80,000,000 則",
+      config: "Apache Flink 即時流處理運算叢集 + Redis 7.0 記憶體快取特徵池。",
+      compliance: "ISO 22301 業務連續性管理體系、供應鏈韌性法規規範。",
+      sop: "1. 監聽銷售事件 ➔ 2. 觸發補貨預警模型 ➔ 3. 驗證在庫庫存 ➔ 4. 發起 WMS 自動調撥工單。"
+    },
+    "p1_l1_cs": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "智慧客服中心 (Customer Ops)",
+      tag: "7x24 Customer Agent",
+      spec: "7x24 全時段對話客服、退換貨智慧引導、售後投訴情緒識別與金牌話術輔助分流處理。",
+      sla: "WebSocket 全雙工串流 ｜ 首字回應延遲 (TTFT) &lt; 350ms ｜ 客服滿意度 &gt; 94%",
+      config: "--stream-chunk-size 4 --sentiment-analysis-active true --auto-escalate-threshold 0.85",
+      compliance: "通訊保障與監察法、錄音文字紀錄符合金融消費評議合規要求。",
+      sop: "1. 建立對話串流 ➔ 2. 情緒評估 ➔ 3. 檢索知識庫 ➔ 4. 回應生成 (若情緒低落則轉接真人金牌客服)。"
+    },
+    "p1_l1_dev": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "研發團隊與 AI Developer (Developers)",
+      tag: "Dev Tooling",
+      spec: "Cursor / VS Code IDE 擴充套件、代碼輔助補全、自動化測試腳本生成與 CLI 工具標準呼叫。",
+      sla: "gRPC TLS 1.3 ｜ IDE 代碼補全延遲 &lt; 180ms ｜ 程式碼安全掃描命中率 100%",
+      config: "透過 Howard Enterprise Browser 統一代理端點出站連線，嚴禁未授權影子外掛。",
+      compliance: "智慧財產權保護法、嚴禁未經審計之開源程式碼無污染注入商業軟體。",
+      sop: "1. 開發者發起補全 ➔ 2. 機密掃描引擎過濾 ➔ 3. 呼叫企業專屬 Code-LLM ➔ 4. 回傳安全代碼。"
+    },
+    "p1_l1_nhi": {
+      tab: 0,
+      layer: "Layer 1 · 全通路業務場景層",
+      name: "非人類身分 (NHI Identity)",
+      tag: "Autonomous Agent",
+      spec: "自主 Agentic Worker、夜間批次資料同步排程作業、跨系統 RPA 機器人特權身分管轄。",
+      sla: "SPIFFE/SPIRE SVID ｜ 憑證存活期 &lt; 15 分鐘 ｜ 意圖審計記錄 100% 留存",
+      config: "HashiCorp Vault 動態簽發短期憑證，配置嚴格最小權限 Service Account 角色。",
+      compliance: "NIST SP 800-207 零信任架構、NHI 身分安全生命週期治理規範。",
+      sop: "1. 註冊 NHI 實體 ➔ 2. 取得短期 STS Token ➔ 3. 申報執行意圖 ➔ 4. 存證於審計日誌並執行。"
+    },
+    "p1_l2_airs": {
+      tab: 0,
+      layer: "Layer 2 · Howard AI 安全入口與治理層",
+      name: "Howard AIRS 核心安全閘門 (Runtime Sec)",
+      tag: "AI Runtime Security",
+      spec: "AI Runtime Security 全生命週期防護：即時提示詞注入（Prompt Injection）攔截、越獄偵測與客戶隱私個資（PII）自動遮蔽去識別化。",
+      sla: "gRPC / TLS 1.3 ｜ AIRS 語意過濾耗時 &lt; 8ms ｜ PII 去識別化精確率 99.8%",
+      config: "--airs-mode strict --pii-mask-phone true --pii-mask-id true --prompt-guard-threshold 0.88",
+      compliance: "OWASP Top 10 for LLM (LLM01 / LLM02) 注入防禦、ISO 42001 安全邊界控制。",
+      sop: "1. 原始 Prompt 語意過濾 ➔ 2. 個資去識別遮蔽 ➔ 3. 語意快取命中判斷 ➔ 4. 放行路由至模型。"
+    },
+    "p1_l2_gateway": {
+      tab: 0,
+      layer: "Layer 2 · Howard AI 安全入口與治理層",
+      name: "Howard AI Gateway 多模型閘道 (LLM Gateway)",
+      tag: "Dynamic Routing",
+      spec: "多模型動態路由調度、多租戶隔離、智慧語意快取（Semantic Cache）與負載平衡自動降級。",
+      sla: "Redis Cluster ｜ 快取命中延遲 &lt; 12ms ｜ 跨模型自動降級故障轉移 &lt; 200ms",
+      config: "--cache-backend redis-cluster --similarity-threshold 0.94 --timeout-fallback gpt-4o-mini",
+      compliance: "FinOps 成本治理規範、SLA 業務高可用連續性承諾。",
+      sop: "1. 提取 Prompt 語意嵌入 ➔ 2. 查詢快取池 ➔ 3. 命中直接返回 ➔ 4. 未命中則依權重分流各模型。"
+    },
+    "p1_l2_finops": {
+      tab: 0,
+      layer: "Layer 2 · Howard AI 安全入口與治理層",
+      name: "Howard FinOps 治理中樞 (Cost Control)",
+      tag: "FinOps Chargeback",
+      spec: "Token / GPU 算力即時用量計費（Chargeback）、部門配額設限（Resource Quota）與成本效益可視化看板。",
+      sla: "Prometheus Metric ｜ 耗量數據延遲 &lt; 5s ｜ 配額超額即刻自動告警熔斷",
+      config: "--enable-chargeback true --quota-enforcement hard --alert-webhook ms-teams-cfo",
+      compliance: "企業財務管理準則、各事業群算力資本支出（CapEx/OpEx）精確核算。",
+      sop: "1. 每次呼叫記錄 Token 數 ➔ 2. 扣減部門配額 ➔ 3. 達 90% 觸發警告 ➔ 4. 達 100% 啟動降級限速。"
+    },
+    "p1_l2_intent": {
+      tab: 0,
+      layer: "Layer 2 · Howard AI 安全入口與治理層",
+      name: "Howard NHI 身分與意圖審計 (Identity Auth)",
+      tag: "Intent Auditability",
+      spec: "機器身分生命週期管理、防混淆代理人（Anti-Confused Deputy）與推論鏈 Intent Auditability 法律存證。",
+      sla: "SHA-256 數位簽章 ｜ 審計寫入延遲 &lt; 10ms ｜ WORM 防竄改紀錄保存 7 年",
+      config: "--intent-verification true --audit-channel isolated --dual-approval-threshold 50000",
+      compliance: "歐盟 AI Act 第 14 條人類監督條款、ISO 27001 存證完整性規範。",
+      sop: "1. 捕捉 Agent 決策意圖 ➔ 2. 驗證調用權限 ➔ 3. 高風險操作觸發主管雙簽 ➔ 4. 寫入 WORM 稽核日誌。"
+    },
+    "p1_l2_obs": {
+      tab: 0,
+      layer: "Layer 2 · Howard AI 安全入口與治理層",
+      name: "Howard 全鏈路可觀測中樞 (Observability)",
+      tag: "Langfuse & OTel",
+      spec: "Langfuse + OpenTelemetry 深度整合：Latency、Error、Token 全方位追蹤，異常調用即時警報與分流。",
+      sla: "OTLP / gRPC ｜ Trace 取樣率 100% ｜ 異常告警響應時間 &lt; 15s",
+      config: "--otel-exporter otlp --langfuse-public-key pk-enterprise-main --trace-batch-size 512",
+      compliance: "SRE Site Reliability Engineering 監控標準、資安事件鑑識分析依據。",
+      sop: "1. 跨元件傳遞 Trace Context ➔ 2. 記錄 Span 歷程 ➔ 3. 即時統計 P99 延遲 ➔ 4. 異常自動派工。"
+    },
+    "p1_l3_gpt": {
+      tab: 0,
+      layer: "Layer 3 · 企業級 AI 核心平台",
+      name: "Enterprise GPT 企業大腦平台 (Core Brain)",
+      tag: "Platform Core",
+      spec: "企業內部專屬 LLM 互動平台：內部法規規章 FAQ、公文合約自動起草與跨部門知識問答檢索助手。",
+      sla: "WebSocket ｜ 系統可用度 99.99% ｜ 內部員工日活躍 (DAU) &gt; 5,000 人",
+      config: "--system-prompt-strict true --context-window 128k --temperature 0.2",
+      compliance: "企業營業秘密保護規範、內部公文分級保密制度。",
+      sop: "1. 接收同仁提問 ➔ 2. 檢索法規知識庫 ➔ 3. 生成具備標註引用來源之答覆 ➔ 4. 記錄查詢審計日誌。"
+    },
+    "p1_l3_agent": {
+      tab: 0,
+      layer: "Layer 3 · 企業級 AI 核心平台",
+      name: "AI Agent Workflow 引擎 (Agent Engine)",
+      tag: "ReAct State Machine",
+      spec: "多代理協同架構、任務拆解與排程：Stateful ReAct / Plan-and-Solve 循環，自動上下文維護與狀態轉移。",
+      sla: "LangGraph / Temporal ｜ 狀態恢復延遲 &lt; 100ms ｜ 任務執行成功率 &gt; 99.2%",
+      config: "--max-react-steps 8 --state-store postgres-pgvector --checkpoint-freq step",
+      compliance: "系統可解釋性與除錯追溯規範、防止死迴圈自耗 Token 保護。",
+      sop: "1. 拆解業務目標 ➔ 2. 擬定步驟清單 ➔ 3. 逐步呼叫工具 ➔ 4. 聚合結果並驗證真實性。"
+    },
+    "p1_l3_rag": {
+      tab: 0,
+      layer: "Layer 3 · 企業級 AI 核心平台",
+      name: "全鏈路 RAG 檢索增強系統 (Hybrid RAG)",
+      tag: "Multi-Route Recall",
+      spec: "多路召回（語意向量 + 關鍵字重排）：企業級文件智慧解析切片、商品目錄與製造規範知識庫。",
+      sla: "Milvus + BGE-Reranker ｜ 檢索耗時 &lt; 85ms ｜ 召回準確率 (Recall@5) &gt; 93.5%",
+      config: "--chunk-size 500 --chunk-overlap 50 --hybrid-alpha 0.65 --rerank-top-k 5",
+      compliance: "ISO 27001 文件生命週期管理、敏感切片行級權限（RLS）保護。",
+      sop: "1. 檔案解析與 OCR ➔ 2. 語意向量化存庫 ➔ 3. 混合式兩階段檢索 ➔ 4. 組合最優上下文注入 Prompt。"
+    },
+    "p1_l3_mcp": {
+      tab: 0,
+      layer: "Layer 3 · 企業級 AI 核心平台",
+      name: "MCP 工具整合中樞 (MCP Tool Hub)",
+      tag: "Model Context Protocol",
+      spec: "標準化外部工具動態調用協定：ERP / WMS / CRM / 訂單資料庫介接、權限隔離沙箱與參數校驗。",
+      sla: "JSON-RPC 2.0 (MCP) ｜ 工具調用回應延遲 &lt; 250ms ｜ 隔離沙箱啟動 &lt; 50ms",
+      config: "--mcp-auth mTLS --sandbox-driver gVisor --enforce-json-schema true",
+      compliance: "防止遠端代碼執行 (RCE)、嚴格輸入參數白名單校驗。",
+      sop: "1. 接收 Tool Call 請求 ➔ 2. JSON Schema 校驗 ➔ 3. 在 gVisor 沙箱發起執行 ➔ 4. 回傳消毒後結果。"
+    },
+    "p1_l3_fine": {
+      tab: 0,
+      layer: "Layer 3 · 企業級 AI 核心平台",
+      name: "模型選型與微調 Pipeline (Fine-Tuning)",
+      tag: "Domain Adaptation",
+      spec: "領域專有語意微調（LoRA / QLoRA / SFT）：開源大模型領域適配、效能基準測試與自動化評估管線。",
+      sla: "PyTorch FSDP ｜ 訓練吞吐 &gt; 3,500 tokens/sec/GPU ｜ 評估基準得分提升 &gt; 22%",
+      config: "--lora-r 16 --lora-alpha 32 --target-modules q_proj,v_proj --learning-rate 2e-4",
+      compliance: "訓練資料去個資淨化標準、模型權重資產版本版權受控。",
+      sop: "1. 收集高質量對話資料 ➔ 2. 執行 PII 脫敏過濾 ➔ 3. 分散式 LoRA 訓練 ➔ 4. 基準評估達標後發布。"
+    },
+    "p1_l4_cloud": {
+      tab: 0,
+      layer: "Layer 4 · 混合算力與模型推論調度層",
+      name: "公有雲商用模型 API (Public Cloud)",
+      tag: "Multi-Cloud Burst",
+      spec: "Google Gemini 2.5 Pro (Vertex AI) 與 Anthropic Claude 3.7 Sonnet (Bedrock)，支援大促高峰突增算力彈性擴容。",
+      sla: "專用雲端專線 (Direct Connect) ｜ 雲端 API 延遲 &lt; 400ms ｜ 彈性擴容能力無限",
+      config: "--cloud-provider multi --vertex-location asia-east1 --bedrock-region us-west-2",
+      compliance: "各大雲端商業無資料留存與無訓練承諾協議 (Zero Data Retention)。",
+      sop: "1. 監測地端 GPU 飽和度 ➔ 2. 逾 80% 警戒線觸發溢出 ➔ 3. 脫敏後調用雲端 API ➔ 4. 聚合結果返回。"
+    },
+    "p1_l4_sched": {
+      tab: 0,
+      layer: "Layer 4 · 混合算力與模型推論調度層",
+      name: "Kubernetes GPU 調度中樞 (K8s Scheduling)",
+      tag: "Volcano & MIG",
+      spec: "Volcano 智慧排程器（Priority Queue）、NVIDIA MIG 資源切片硬體虛擬化、多租戶隔離與基於佇列深度的自動擴縮 (HPA)。",
+      sla: "Pod 調度冷啟動 &lt; 2s ｜ GPU 資源分配利用率 &gt; 85% ｜ 多租戶隔離率 100%",
+      config: "--scheduler volcano --gpu-slicing 1g.10gb --hpa-metric queue_depth_threshold_10",
+      compliance: "K8s CIS Benchmark 安全合規基線、資源配額公平調度準則。",
+      sop: "1. 監聽任務排程佇列 ➔ 2. 拓撲感知就近分配 GPU ➔ 3. 資源動態切片 ➔ 4. 任務完成立即回收顯存。"
+    },
+    "p1_l4_vllm": {
+      tab: 0,
+      layer: "Layer 4 · 混合算力與模型推論調度層",
+      name: "高效能推論服務叢集 (vLLM Cluster)",
+      tag: "PagedAttention",
+      spec: "開源模型推論引擎（Llama 3.3 / Qwen / DeepSeek）：PagedAttention 記憶體最佳化、Continuous Batching 並行處理與 FP8 量化加速。",
+      sla: "首字生成延遲 (TTFT) &lt; 250ms ｜ 吞吐量 &gt; 85 tokens/sec ｜ 顯存浪費率 &lt; 4%",
+      config: "--gpu-memory-utilization 0.92 --kv-cache-dtype fp8 --max-num-seqs 256 --tensor-parallel-size 8",
+      compliance: "開源授權合法性遵循、高可用故障轉移機制。",
+      sop: "1. 模型權重預載入顯存 ➔ 2. 連續動態組批請求 ➔ 3. PagedAttention 管理 KV Cache ➔ 4. 串流生成回傳。"
+    },
+    "p1_l4_aidc": {
+      tab: 0,
+      layer: "Layer 4 · 混合算力與模型推論調度層",
+      name: "地端 AIDC GPU 硬體基礎設施 (AIDC Infra)",
+      tag: "NVIDIA H100/H200",
+      spec: "NVIDIA H100/H200 SXM5 / AMD MI300X 機櫃叢集、400G RoCE v2 GPUDirect RDMA 無損網路、全浸沒式液冷散熱系統（PUE &lt; 1.25）。",
+      sla: "400Gbps RoCE v2 ｜ PFC + ECN 零封包遺失 ｜ 網路傳輸延遲 &lt; 2μs ｜ 綠能 PUE &lt; 1.25",
+      config: "RDMA over Converged Ethernet v2 with Global Pause Flow Control, Mellanox ConnectX-7 NIC",
+      compliance: "企業資料 100% 地端自主留存、綠色運算節能標準。",
+      sop: "1. 硬體常態監控巡檢 ➔ 2. 液冷散熱循環調控 ➔ 3. RDMA 無損拓撲負載監控 ➔ 4. 備援電源雙迴路切換。"
+    },
+    "p1_l4_storage": {
+      tab: 0,
+      layer: "Layer 4 · 混合算力與模型推論調度層",
+      name: "企業資料中樞與向量儲存 (Storage & DB)",
+      tag: "Milvus & NVMe-oF",
+      spec: "Milvus / Qdrant 高效向量索引、Enterprise Lakehouse、行層級安全（RLS）與 NVMe-oF 高速分散式平行檔案系統。",
+      sla: "NVMe-oF ｜ 讀寫 IOPS &gt; 1,500,000 ｜ 向量 1000 萬筆檢索 &lt; 15ms ｜ 跨機房同步 RPO ≈ 0",
+      config: "--index-type HNSW --metric-type COSINE --ef-construction 200 --m 16",
+      compliance: "ISO 27001 資料靜態加密 (AES-256)、備份容災審計標準。",
+      sop: "1. 向量特徵寫入 ➔ 2. HNSW 圖索引構建 ➔ 3. 異地即時日誌抄寫 ➔ 4. 定期快照異地容災備份。"
+    },
+    "p1_l5_browser": {
+      tab: 0,
+      layer: "Layer 5 · 現代周界與後量子安全底座",
+      name: "Howard Enterprise Browser 安全瀏覽器 (Modern Edge)",
+      tag: "Enterprise Browser",
+      spec: "安全企業瀏覽器底座 + Wings AI Risk Engine：保護瀏覽器外掛、IDE 擴充套件與 MCP 外部工具現代軟體周界，端點下載前即刻完成封鎖隔離。",
+      sla: "外掛與套件下載秒級攔截 ｜ 誤報率 &lt; 0.01% ｜ 記憶體探針開銷 &lt; 1.5% CPU",
+      config: "--wings-engine active --extension-policy strict-whitelist --inspect-shadow-mcp true",
+      compliance: "零信任端點安全基線、防止內部員工外洩機密程式碼。",
+      sop: "1. 攔截下載外掛請求 ➔ 2. Wings AI 雲端信譽檢測 ➔ 3. 比對私有白名單 ➔ 4. 未授權者直接拒絕安裝。"
+    },
+    "p1_l5_supply": {
+      tab: 0,
+      layer: "Layer 5 · 現代周界與後量子安全底座",
+      name: "Howard 5 階供應鏈防禦鏈 (Supply Chain)",
+      tag: "Zero Trust Defense",
+      spec: "阻斷類似 Shai-Hulud 自動化供應鏈投毒：1. 入口攔截 ➔ 2. Runtime 行為防護 ➔ 3. 憑證保護 ➔ 4. CI/CD 72h 冷卻期 ➔ 5. 持續硬隔離收容爆炸半徑。",
+      sla: "72 小時版本發布冷卻期 ｜ 投毒攔截率 100% ｜ 秒級 Pod 硬隔離",
+      config: "--ci-cooldown 72h --lockfile-hash-verify true --sbom-export cyclonedx-json",
+      compliance: "SLSA Level 4 軟體供應鏈安全標準、Executive Order 14028 合規。",
+      sop: "1. 監控依賴更新 ➔ 2. 凍結冷卻 72 小時 ➔ 3. 沙箱自動回歸測試 ➔ 4. 主管雙簽放行合規版本。"
+    },
+    "p1_l5_cbom": {
+      tab: 0,
+      layer: "Layer 5 · 現代周界與後量子安全底座",
+      name: "Howard Dynamic CBOM 清冊 (CBOM Inventory)",
+      tag: "Crypto Inventory",
+      spec: "全企業密碼技術資產動態清冊：自動盤點加密套件、憑證與金鑰長度，AI 評估老舊設備與印表機 PQC 就緒度，動態輸出持續可稽核地圖。",
+      sla: "全網資產掃描覆蓋率 100% ｜ 弱加密通訊偵測延遲 &lt; 30s ｜ 自動盤點週報",
+      config: "--cbom-auto-discovery true --scan-tls-handshake true --flag-legacy-rsa true",
+      compliance: "NIST SP 800-57 密碼金鑰管理標準、金融機構加密安全要求。",
+      sop: "1. 流量特徵嗅探 ➔ 2. 解析 TLS ClientHello ➔ 3. 標記弱密鑰與演算法 ➔ 4. 寫入企業 CBOM 清冊。"
+    },
+    "p1_l5_crypto": {
+      tab: 0,
+      layer: "Layer 5 · 現代周界與後量子安全底座",
+      name: "Howard Crypto Agility 四階閉環 (Crypto Agility)",
+      tag: "Dynamic Lifecycle",
+      spec: "密碼學敏捷性完整治理落地：1. Howard NGFW 發現 ➔ 2. 多維風險評估 ➔ 3. 政策自動下發 / 密碼轉譯中繼防護 ➔ 4. NIST PQC 國際標準合規報告。",
+      sla: "政策一鍵自動下發 &lt; 60s ｜ 邊緣轉譯中繼延遲開銷 &lt; 5ms ｜ 合規報表自動產出",
+      config: "--crypto-agility-engine active --proxy-mode dual-mode --auto-remediation enabled",
+      compliance: "國家級後量子資通安全法規、NIST PQC 演算法標準指引。",
+      sop: "1. 評估資料壽命半衰期 ➔ 2. 計算 HNDL 風險分 ➔ 3. 下發中繼代理政策 ➔ 4. 驗證終端通訊安全。"
+    },
+    "p1_l5_pqc": {
+      tab: 0,
+      layer: "Layer 5 · 現代周界與後量子安全底座",
+      name: "後量子防禦 (Quantum-Safe Readiness)",
+      tag: "NIST FIPS 203/204",
+      spec: "防範「先截獲、後解密」(HNDL) 長期危機：符合 NIST FIPS 203/204/205 標準，支援 ML-KEM / ML-DSA 後量子演算法，確保商業機密與個資 10+ 年抗破譯能力。",
+      sla: "NIST FIPS 203 (ML-KEM) ｜ FIPS 204 (ML-DSA) ｜ 量子威脅防護指數 100%",
+      config: "--tls-cipher-pqc ML-KEM-768:ML-DSA-65:X25519Kyber768Draft00",
+      compliance: "CNS 後量子密碼標準規範、美國白宮 NSM-10 備忘錄國家安全標準。",
+      sop: "1. 部署混合雙模金鑰交換 ➔ 2. 更新信任根憑證 ➔ 3. 封裝後量子密鑰 ➔ 4. 實現無縫平滑過渡。"
+    },
+    "p1_l6_gitops": {
+      tab: 0,
+      layer: "Layer 6 · 平台工程與維運體系",
+      name: "GitOps ＆ 宣告式交付 (GitOps)",
+      tag: "ArgoCD & IaC",
+      spec: "ArgoCD + Terraform 雲地 IaC 部署：基礎設施全版本受控、宣告式同步與即時漂移偵測回滾。",
+      sla: "Git Commit 到部署完成 &lt; 3 分鐘 ｜ 配置漂移自動修復 &lt; 30s ｜ 變更失敗率 &lt; 0.1%",
+      config: "ArgoCD Application Controller with Automated Sync, Prune, Self-Heal enabled",
+      compliance: "ISO 27001 變更管理控制流程、SOC 2 Type II 審計可追蹤性。",
+      sop: "1. 開發者提交 Git PR ➔ 2. 自動化審批合流 ➔ 3. ArgoCD 偵測變更 ➔ 4. 自動同步叢集至期望狀態。"
+    },
+    "p1_l6_cicd": {
+      tab: 0,
+      layer: "Layer 6 · 平台工程與維運體系",
+      name: "自動化安全 CI/CD 流水線 (DevSecOps)",
+      tag: "Automated Pipeline",
+      spec: "整合靜態代碼分析 (SAST)、容器映像依賴掃描 (Trivy) 與漏洞門檻強制阻斷發布機制。",
+      sla: "流水線平均建置時間 &lt; 8 分鐘 ｜ 高危漏洞 (Critical) 攔截率 100%",
+      config: "GitHub Actions Enterprise Runner + SonarQube + Trivy Container Security Scanner",
+      compliance: "DevSecOps 安全開發生命週期 (SSDLC)、OWASP SAMM 成熟度要求。",
+      sop: "1. 代碼提交觸發構建 ➔ 2. 執行單元測試 ➔ 3. SAST 與依賴掃描 ➔ 4. 門檻達標方可打包映像。"
+    },
+    "p1_l6_sre": {
+      tab: 0,
+      layer: "Layer 6 · 平台工程與維運體系",
+      name: "SRE 智慧維運與告警分流 (AIOps / SRE)",
+      tag: "Reliability & AIOps",
+      spec: "AIOps 根因分析、異常自我修復、智慧降噪分流與突發事件自動調查處置，確保平台極致穩定。",
+      sla: "平均故障偵測時間 (MTTD) &lt; 1 分鐘 ｜ 平均修復時間 (MTTR) &lt; 15 分鐘 ｜ 降噪比 &gt; 85%",
+      config: "Prometheus Alertmanager + PagerDuty + Langfuse Observability Stream",
+      compliance: "SRE 服務水準協議 (SLA 99.99%)、企業關鍵業務持續運作要求。",
+      sop: "1. 監控指標異常 ➔ 2. AIOps 關聯分析根因 ➔ 3. 自動執行修復腳本 ➔ 4. 產出事故覆盤報告。"
+    },
+    "p1_l6_bcp": {
+      tab: 0,
+      layer: "Layer 6 · 平台工程與維運體系",
+      name: "業務連續性與災難復原 (BCP / DR)",
+      tag: "Resilience & DR",
+      spec: "跨雲跨機房資料非同步抄寫、地端雙機房主備切換架構，落實目標 RTO &lt; 1hr, RPO ≈ 0 營運韌性。",
+      sla: "目標復原時間 (RTO) &lt; 1 小時 ｜ 目標復原點 (RPO) ≈ 0 ｜ 每年 2 次無預警容災演練",
+      config: "Cross-Region S3 Replication + PostgreSQL Bi-Directional Logical Replication",
+      compliance: "ISO 22301 業務連續性管理系統、金管會金融機構資安韌性基準。",
+      sop: "1. 偵測主節點連線中斷 ➔ 2. 確認心跳停止 ➔ 3. 自動晉升備援節點為 Master ➔ 4. 切換 DNS 流量。"
+    },
+    "p1_l6_gov": {
+      tab: 0,
+      layer: "Layer 6 · 平台工程與維運體系",
+      name: "雙員工治理與規範手冊 (Governance)",
+      tag: "ISO 27001 & 42001",
+      spec: "人類員工與數位員工（AI Agent）規則分流管轄，建立健全 AI 開發規範手冊，落實國際雙認證架構。",
+      sla: "數位員工權限定期盤點率 100% ｜ 合規覆核達成率 100% ｜ 雙認證稽核通過",
+      config: "AI Employee Code of Conduct + Automated Access Review Quarterly Workflow",
+      compliance: "ISO 27001:2022 ISMS ＋ ISO/IEC 42001:2023 AIMS 雙架構標準。",
+      sop: "1. 頒布數位員工操作規範 ➔ 2. 審查各 Agent 工具授權 ➔ 3. 執行季度權限清理 ➔ 4. 提交合規報告。"
+    }
+  };
+
+  // Global Interactive Card Inspector (點圖時才出現說明)
+  function inspectCard(key) {
+    // 1. Remove selected state from all cards and highlight clicked one
+    document.querySelectorAll('.milan-card').forEach(c => {
+      if (c.dataset.key === key) {
+        c.classList.add('selected');
+      } else {
+        c.classList.remove('selected');
+      }
+    });
+
+    // 2. Highlight layer button if matching
+    document.querySelectorAll('.layer-btn').forEach(b => {
+      b.classList.toggle('on', b.dataset.key === key || b.dataset.layer === key);
+    });
+
+    const data = CARD_DATA[key];
+    if (!data) return;
+
+    // 3. Switch to correct tab if specified
+    if (data.tab !== undefined) {
+      selectTab(data.tab);
+    }
+
+    // 4. Update the active tab's inspector panel
+    const ins = document.getElementById('tab0-inspector');
+    if (ins) {
+      ins.querySelector('#tab1-ins-badge').innerText = data.layer;
+      ins.querySelector('#tab1-ins-title').innerText = data.name;
+      ins.querySelector('#tab1-ins-tag').innerText = data.tag;
+      ins.querySelector('#tab1-ins-spec').innerText = data.spec;
+      ins.querySelector('#tab1-ins-sla').innerText = data.sla;
+      ins.querySelector('#tab1-ins-config').innerText = data.config;
+      ins.querySelector('#tab1-ins-comp').innerText = data.compliance;
+      ins.querySelector('#tab1-ins-sop').innerText = data.sop;
+      ins.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function inspectLayer(layerKey) {
+    const layerMap = {
+      'l1': 'p1_l1_web',
+      'l2': 'p1_l2_airs',
+      'l3': 'p1_l3_gpt',
+      'l4': 'p1_l4_sched',
+      'l5': 'p1_l5_browser',
+      'l6': 'p1_l6_gitops'
+    };
+    const targetKey = layerMap[layerKey] || 'p1_l2_airs';
+    inspectCard(targetKey);
+  }
+</script>
+</head>
+<body>
+
+<!-- Harmonized Sticky Header for RSI Group -->
+<header class="nav">
+  <div class="in">
+    <a href="index.html" class="brand">RSI Group<small>× AI 資料防護</small></a>
+    <nav class="links" id="links">
+      <div class="nav-item">
+        <a href="index.html" class="nav-link">🏠 RSI 藍圖首頁</a>
+      </div>
+      <div class="nav-item">
+        <a href="index.html#ai-protection" class="nav-link">🛡️ AI 防護頁簽總覽</a>
+      </div>
+      <div class="nav-item">
+        <a href="ai_data_protection.html" class="nav-link on">📘 AI 資料防護工程白皮書</a>
+      </div>
+      <div class="nav-item">
+        <a href="ai_governance.html" class="nav-link">⚖️ AI 治理手冊</a>
+      </div>
+      <div class="nav-item">
+        <a href="ai_implementation_spec.html" class="nav-link">🤖 AI 落地實施細則</a>
+      </div>
+      <div class="nav-item">
+        <a href="Hive/index.html" class="nav-link">🐝 蜂巢實施藍圖</a>
+      </div>
+    </nav>
+    <div class="langs">
+      <a href="index.html#ai-protection" hreflang="zh">返回 RSI 主頁</a>
+    </div>
+    <button class="tbtn" id="theme" aria-label="切換深淺主題" onclick="toggleTheme()">◐</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Header Card in Milan Warm Amber style -->
+  <div class="header-card">
+    <div class="eyebrow">RSI Group · Enterprise AI Data Protection &amp; Security Whitepaper</div>
+    <h1>RSI 信源全球｜AI 資料防護機制與資安前瞻戰略全域工程白皮書</h1>
+    <div class="meta-bar">
+      <span>專案歸屬：<b>RSI 信源全球 2027 蜂巢計畫 (Project Hive)</b></span>
+      <span>計劃主持人：<b>周文津 副總</b></span>
+      <span>執行負責人：<b>Howard Liao Ph.D.</b></span>
+    </div>
+    <p style="margin:0; font-size:15px; color:var(--mute); line-height:1.75;">
+      本白皮書針對 <b>RSI 信源全球跨國高階機能成衣製造版圖</b>（台北總部暨越南、柬埔寨、印尼、孟加拉廠區，IS / ITS / ERP Team / 各廠 IT 四組協同）量身打造，整併 <b>企業自主 AI 資料防護機制</b>（Howard Route 三層主權 DLP、品牌客戶 3D CAD／Tech Pack 智財無菌室、越南 Decree 53 與印尼 PDP 在地化邊界）與 <b>Howard 前瞻資安戰略三位一體閉環</b>，提供 5 階軟體供應鏈攔截（KOI）、非人類身分（NHI）意圖審計與後量子密碼學敏捷性（PQC Crypto Agility）完整工程規範、參數字典與 SOP。
+    </p>
+    <div class="download-bar">
+      <a href="index.html#ai-protection" class="btn-action" style="background:#C2410C; border-color:#C2410C; color:#FFF;">
+        🛡️ 返回 RSI 主頁「AI 防護」互動模擬器
+      </a>
+      <a href="ai_governance.html" target="_blank" rel="noopener noreferrer" class="btn-action">
+        ⚖️ AI 治理架構手冊 ↗
+      </a>
+      <a href="ai_implementation_spec.html" target="_blank" rel="noopener noreferrer" class="btn-action">
+        🤖 AI 落地實施細則 ↗
+      </a>
+      <span class="btn-outline">
+        📊 5 大深層資安與防護架構互動分頁
+      </span>
+      <span class="btn-outline">
+        🛡️ 符合 ISO 27001 / ISO 42001 / NIST PQC / 越南 Decree 53
+      </span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE TOP SECTION: Replacing static text cards with interactive Milan-style stacks -->
+  <div class="interactive-deck-grid">
+    
+    <!-- Interactive Card 1: 7 Core Mandates -->
+    <div class="interactive-deck-card">
+      <div class="deck-header">
+        <h3>企業級 AI 架構師七大工程職責</h3>
+        <span class="deck-hint">👉 點選各項看工程規格</span>
+      </div>
+      <div class="interactive-layers" id="duty-layers">
+        <button class="layer-btn on" onclick="showDuty(0)"><b>01</b><span>平台架構</span></button>
+        <button class="layer-btn" onclick="showDuty(1)"><b>02</b><span>地端 AIDC</span></button>
+        <button class="layer-btn" onclick="showDuty(2)"><b>03</b><span>模型微調</span></button>
+        <button class="layer-btn" onclick="showDuty(3)"><b>04</b><span>Agent 流程</span></button>
+        <button class="layer-btn" onclick="showDuty(4)"><b>05</b><span>雲地維運</span></button>
+        <button class="layer-btn" onclick="showDuty(5)"><b>06</b><span>FinOps 成本</span></button>
+        <button class="layer-btn" onclick="showDuty(6)"><b>07</b><span>架構標準</span></button>
+      </div>
+      <div class="detail-box" id="duty-box">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Interactive Card 2: Howard Security 4 Pillars -->
+    <div class="interactive-deck-card">
+      <div class="deck-header">
+        <h3>Howard 前瞻資安戰略三位一體閉環</h3>
+        <span class="deck-hint">👉 點選各支柱看防禦對策</span>
+      </div>
+      <div class="interactive-layers" id="pillar-layers">
+        <button class="layer-btn on" onclick="showPillar(0)"><b>P1</b><span>周界入口</span></button>
+        <button class="layer-btn" onclick="showPillar(1)"><b>P2</b><span>5階防禦鏈</span></button>
+        <button class="layer-btn" onclick="showPillar(2)"><b>P3</b><span>NHI 意圖審計</span></button>
+        <button class="layer-btn" onclick="showPillar(3)"><b>P4</b><span>後量子 PQC</span></button>
+      </div>
+      <div class="detail-box" id="pillar-box">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Exhaustive Tabbed System -->
+  <div class="tab-system-card">
+    <div class="tab-nav-wrapper">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="selectTab(0)">
+          <span>🌐</span>
+          <span class="tab-text-full">1. 全域平台總體架構圖 (Blueprint)</span>
+          <span class="tab-text-mobile">1. 全域架構</span>
+        </button>
+        <button class="tab-btn" onclick="selectTab(1)">
+          <span>🛡️</span>
+          <span class="tab-text-full">2. Howard Agent 意圖審計流程</span>
+          <span class="tab-text-mobile">2. 意圖審計</span>
+        </button>
+        <button class="tab-btn" onclick="selectTab(2)">
+          <span>🛑</span>
+          <span class="tab-text-full">3. Howard 5 階供應鏈防禦鏈</span>
+          <span class="tab-text-mobile">3. 供應鏈防禦</span>
+        </button>
+        <button class="tab-btn" onclick="selectTab(3)">
+          <span>⚡</span>
+          <span class="tab-text-full">4. 混合雲與 AIDC GPU 調度拓撲</span>
+          <span class="tab-text-mobile">4. 混合雲 GPU</span>
+        </button>
+        <button class="tab-btn" onclick="selectTab(4)">
+          <span>⚛️</span>
+          <span class="tab-text-full">5. Howard 後量子密碼學敏捷性閉環</span>
+          <span class="tab-text-mobile">5. 後量子 PQC</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 1: 全域平台總體架構圖 (100% INTERACTIVE MILAN STYLE)
+         ========================================================================= -->
+    <div class="tab-pane" id="tab0" style="display:block;">
+      <div class="diagram-toolbar">
+        <div class="view-mode-group">
+          <button class="mode-btn active" onclick="toggleDiagramMode('fit', this)">📱 適應螢幕</button>
+          <button class="mode-btn" onclick="toggleDiagramMode('scroll', this)">🔍 100% 高解析 (橫向滑動)</button>
+        </div>
+        <span class="diagram-hint">💡 互動藍圖：點選任一卡片或上方層級，即時展開深度規格與 SOP</span>
+      </div>
+
+      <!-- Interactive Layer Selector matching Milan style -->
+      <div class="interactive-layers" id="tab1-selector" style="margin: 14px 0 10px 0;">
+        <button class="layer-btn" data-layer="l1" onclick="inspectLayer('l1')"><b>L1</b><span>業務場景層</span></button>
+        <button class="layer-btn on" data-layer="l2" onclick="inspectLayer('l2')"><b>L2</b><span>安全入口層</span></button>
+        <button class="layer-btn" data-layer="l3" onclick="inspectLayer('l3')"><b>L3</b><span>核心平台層</span></button>
+        <button class="layer-btn" data-layer="l4" onclick="inspectLayer('l4')"><b>L4</b><span>混合算力層</span></button>
+        <button class="layer-btn" data-layer="l5" onclick="inspectLayer('l5')"><b>L5</b><span>周界安全底座</span></button>
+        <button class="layer-btn" data-layer="l6" onclick="inspectLayer('l6')"><b>L6</b><span>平台工程維運</span></button>
+      </div>
+
+      <div class="diagram-scroll-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1240" width="100%" height="100%" style="background:#FAF7F2; border-radius:10px;">
+    <defs>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2F4538"/>
+      </marker>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C8A96A"/>
+      </marker>
+      <marker id="arr-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9C5B4A"/>
+      </marker>
+      <filter id="milan-hover-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#C8A96A" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <rect x="20" y="15" width="1400" height="58" rx="8" fill="#FFFFFF" stroke="#C8A96A" stroke-width="2"/>
+    <text x="720" y="38" font-size="16" font-weight="800" fill="#2F4538" text-anchor="middle" font-family="sans-serif">企業級 AI 平台 ＆ Howard 資安防禦全域架構圖 (Blueprint)</text>
+    <text x="720" y="58" font-size="11.5" fill="#6B6459" text-anchor="middle" font-family="sans-serif">Enterprise GPT・AI Agent Platform・地端 AIDC・Howard AIRS 核心防護・後量子密碼防線 ｜ 架構總設計：Howard Liao Ph.D.</text>
+    
+    <g transform="translate(20,90)">
+      <rect width="1400" height="165" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【使用者與全通路上層業務場景】Consumers, Corporate Operations &amp; Agents</text>
+    </g>
+    <g class="milan-card" data-key="p1_l1_web" onclick="inspectCard('p1_l1_web')" cursor="pointer" transform="translate(35,132)">
+<rect width="215" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Digital Portal</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">全通路數位入口</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">消費者端 AI 購物助手</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">智慧搜尋與個人化推薦</text>
+</g><g class="milan-card" data-key="p1_l1_erp" onclick="inspectCard('p1_l1_erp')" cursor="pointer" transform="translate(268,132)">
+<rect width="215" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Internal ERP</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">企業內部營運場景</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">HR 人資行政審核 Agent</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">財務報銷自動化 Agent</text>
+</g><g class="milan-card" data-key="p1_l1_scm" onclick="inspectCard('p1_l1_scm')" cursor="pointer" transform="translate(501,132)">
+<rect width="215" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Supply Chain</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">電商營運與智慧物流</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">庫存水位智慧預測</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">智慧物流派件調度</text>
+</g><g class="milan-card" data-key="p1_l1_cs" onclick="inspectCard('p1_l1_cs')" cursor="pointer" transform="translate(734,132)">
+<rect width="215" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Customer Ops</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">智慧客服中心</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">7x24 全時段對話客服</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">售後投訴智慧分流處理</text>
+</g><g class="milan-card" data-key="p1_l1_dev" onclick="inspectCard('p1_l1_dev')" cursor="pointer" transform="translate(967,132)">
+<rect width="215" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Developers</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">研發團隊與 AI Developer</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">Cursor / IDE 擴充套件</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">自動化腳本與工具呼叫</text>
+</g><g class="milan-card" data-key="p1_l1_nhi" onclick="inspectCard('p1_l1_nhi')" cursor="pointer" transform="translate(1200,132)">
+<rect width="205" height="105" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">NHI Identity</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">非人類身分 (NHI)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">自主 Agentic Worker</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">背景定時批次排程作業</text>
+</g>
+    <g transform="translate(20,270)">
+      <rect width="1400" height="175" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【Howard AI 安全入口與治理層】Howard AIRS 核心閘門 &amp; AI Gateway Hub</text>
+    </g>
+    <g class="milan-card" data-key="p1_l2_airs" onclick="inspectCard('p1_l2_airs')" cursor="pointer" transform="translate(35,312)">
+<rect width="265" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#C8A96A"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Runtime Sec</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard AIRS 核心防護</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">AI Runtime Security 全生命週期防護</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">提示詞注入攔截・越獄防禦</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">客戶隱私個資 (PII) 自動遮蔽去識別</text>
+</g><g class="milan-card" data-key="p1_l2_gateway" onclick="inspectCard('p1_l2_gateway')" cursor="pointer" transform="translate(318,312)">
+<rect width="265" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">LLM Gateway</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard AI Gateway</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">多模型動態路由・多租戶隔離</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">智慧語意快取 (Semantic Cache)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">負載平衡與防抖自動降級</text>
+</g><g class="milan-card" data-key="p1_l2_finops" onclick="inspectCard('p1_l2_finops')" cursor="pointer" transform="translate(601,312)">
+<rect width="265" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Cost Control</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard FinOps 治理中樞</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">Token / GPU 即時用量計費 (Chargeback)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">部門配額設限 (Resource Quota)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">成本效益可視化分析儀表板</text>
+</g><g class="milan-card" data-key="p1_l2_intent" onclick="inspectCard('p1_l2_intent')" cursor="pointer" transform="translate(884,312)">
+<rect width="265" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="159" height="18" rx="4" fill="#E8E2D9"/>
+<text x="91.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Identity Auth</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard NHI 身分與意圖審計</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">機器身分生命週期憑證管理</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">防代理混淆 (Confused Deputy)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">推論鏈 Intent Auditability 存證</text>
+</g><g class="milan-card" data-key="p1_l2_obs" onclick="inspectCard('p1_l2_obs')" cursor="pointer" transform="translate(1167,312)">
+<rect width="238" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="159" height="18" rx="4" fill="#E8E2D9"/>
+<text x="91.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Observability</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 全鏈路可觀測中樞</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">Langfuse + OpenTelemetry 深度整合</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">Latency・Error・Token 全方位追蹤</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">異常調用即時警報與分流</text>
+</g>
+    <g transform="translate(20,460)">
+      <rect width="1400" height="180" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【企業級 AI 核心平台】Enterprise GPT &amp; Agent Platform Ecosystem</text>
+    </g>
+    <g class="milan-card" data-key="p1_l3_gpt" onclick="inspectCard('p1_l3_gpt')" cursor="pointer" transform="translate(35,502)">
+<rect width="265" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#C8A96A"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Core Brain</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Enterprise GPT 企業大腦平台</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">企業內部專屬 LLM 互動平台</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">內部法規 FAQ 與公文自動起草</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">跨部門知識問答檢索助手</text>
+</g><g class="milan-card" data-key="p1_l3_agent" onclick="inspectCard('p1_l3_agent')" cursor="pointer" transform="translate(318,502)">
+<rect width="265" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Agent Engine</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">AI Agent Workflow 引擎</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">多代理協同架構・任務拆解排程</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">Stateful ReAct / Plan-and-Solve 循環</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">自動上下文維護與狀態轉移</text>
+</g><g class="milan-card" data-key="p1_l3_rag" onclick="inspectCard('p1_l3_rag')" cursor="pointer" transform="translate(601,502)">
+<rect width="265" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Hybrid RAG</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">全鏈路 RAG 檢索增強系統</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">多路召回 (語意向量 + 關鍵字重排)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">企業級文件智慧解析與切片</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">商品目錄與制度規章知識庫</text>
+</g><g class="milan-card" data-key="p1_l3_mcp" onclick="inspectCard('p1_l3_mcp')" cursor="pointer" transform="translate(884,502)">
+<rect width="265" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">MCP Tool Hub</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">MCP 工具整合中樞</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">標準化外部工具動態調用協定</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">ERP / WMS / CRM / 訂單資料庫介接</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">權限隔離沙箱與參數校驗</text>
+</g><g class="milan-card" data-key="p1_l3_fine" onclick="inspectCard('p1_l3_fine')" cursor="pointer" transform="translate(1167,502)">
+<rect width="238" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Fine-Tuning</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">模型選型與微調 Pipeline</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">領域專有語意微調 (LoRA / SFT)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">開源大模型領域適配 (Domain LLM)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">效能評估驗證與基準測試</text>
+</g>
+    <g transform="translate(20,655)">
+      <rect width="1400" height="190" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【混合算力與模型推論調度層】Hybrid Cloud &amp; On-Premises AIDC Computing Center</text>
+    </g>
+    <g class="milan-card" data-key="p1_l4_cloud" onclick="inspectCard('p1_l4_cloud')" cursor="pointer" transform="translate(35,697)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Public Cloud</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">公有雲商用模型 API</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Google Gemini 2.5 Pro (Vertex AI)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Anthropic Claude 3.7 Sonnet (Bedrock)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 支援雙 11 大促突發流量彈性擴容</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 雲端專屬無資料訓練承諾</text>
+</g><g class="milan-card" data-key="p1_l4_sched" onclick="inspectCard('p1_l4_sched')" cursor="pointer" transform="translate(318,697)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#C8A96A"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">K8s Scheduling</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Kubernetes GPU 調度中樞</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Volcano 智慧排程器 (Priority Queue)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVIDIA MIG 資源切片硬體虛擬化</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 多租戶命名空間隔離與配額限制</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 基于 Queue 深度觸發自動擴縮 (HPA)</text>
+</g><g class="milan-card" data-key="p1_l4_vllm" onclick="inspectCard('p1_l4_vllm')" cursor="pointer" transform="translate(601,697)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">vLLM Cluster</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">高效能推論服務叢集</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 開源模型：Llama 3.3 / Qwen / DeepSeek</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• PagedAttention 記憶體快取最佳化</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Continuous Batching 並行處理</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• FP8 / INT4 模型量化降低推論延遲</text>
+</g><g class="milan-card" data-key="p1_l4_aidc" onclick="inspectCard('p1_l4_aidc')" cursor="pointer" transform="translate(884,697)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">AIDC Infra</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">地端 AIDC GPU 硬體基礎設施</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVIDIA H100/H200 / AMD MI300X 叢集</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 400G RoCE v2 GPUDirect RDMA 無損網路</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVMe-oF 高速分散式平行檔案系統</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 資料 100% 地端留存，降低 42.8% TCO</text>
+</g><g class="milan-card" data-key="p1_l4_storage" onclick="inspectCard('p1_l4_storage')" cursor="pointer" transform="translate(1167,697)">
+<rect width="238" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Storage &amp; DB</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">企業資料中樞與向量儲存</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Milvus / Qdrant 高效向量索引</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Enterprise Lakehouse (BigQuery/S3)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 行層級安全 (RLS) 與資料實體隔離</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 機密資料加密防洩漏防護</text>
+</g>
+    <g transform="translate(20,860)">
+      <rect width="1400" height="190" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【Howard 端點現代周界、供應鏈防禦與後量子密碼學底座】Enterprise Browser, Supply Chain &amp; Quantum-Safe</text>
+    </g>
+    <g class="milan-card" data-key="p1_l5_browser" onclick="inspectCard('p1_l5_browser')" cursor="pointer" transform="translate(35,902)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#C8A96A"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Modern Edge</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard Enterprise Browser</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">安全企業瀏覽器底座 + Wings AI Risk Engine</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 保護瀏覽器外掛・IDE 擴充套件安全</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• MCP 外部工具現代軟體周界全面監管</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 在端點下載前即刻完成封鎖隔離</text>
+</g><g class="milan-card" data-key="p1_l5_supply" onclick="inspectCard('p1_l5_supply')" cursor="pointer" transform="translate(318,902)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Supply Chain</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 5 階供應鏈防禦鏈</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">阻斷類似 Shai-Hulud 自動化供應鏈投毒</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 1. 入口攔截 ➔ 2. Runtime 行為防護</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 3. 憑證保護 ➔ 4. CI/CD 冷卻緩衝 (72h)</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 5. 持續硬隔離收容爆炸半徑</text>
+</g><g class="milan-card" data-key="p1_l5_cbom" onclick="inspectCard('p1_l5_cbom')" cursor="pointer" transform="translate(601,902)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">CBOM Inventory</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard Dynamic CBOM 清冊</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">全企業密碼技術資產動態清冊</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 自動盤點加密套件、憑證與金鑰長度</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• AI 評估老舊設備與印表機 PQC 就緒度</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 動態輸出持續可稽核密碼學地圖</text>
+</g><g class="milan-card" data-key="p1_l5_crypto" onclick="inspectCard('p1_l5_crypto')" cursor="pointer" transform="translate(884,902)">
+<rect width="265" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Crypto Agility</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard Crypto Agility 四階閉環</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">密碼學敏捷性完整治理落地</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 1. Howard NGFW 發現 ➔ 2. 多維風險評估</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 3. 政策自動下發 / 密碼轉譯中繼防護</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 4. NIST PQC 國際標準合規報告</text>
+</g><g class="milan-card" data-key="p1_l5_pqc" onclick="inspectCard('p1_l5_pqc')" cursor="pointer" transform="translate(1167,902)">
+<rect width="238" height="134" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Quantum-Safe</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">後量子防禦 (PQC Readiness)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">防範「先截獲、後解密」(HNDL) 長期危機</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 符合 NIST FIPS 203/204/205 標準</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• ML-KEM / ML-DSA 後量子演算法支援</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 確保商業機密與個資 10+ 年抗破譯能力</text>
+</g>
+    <g transform="translate(20,1065)">
+      <rect width="1400" height="155" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="1400" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【Infra 平台工程與維運自動化】Platform Engineering, GitOps &amp; SRE Reliability</text>
+    </g>
+    <g class="milan-card" data-key="p1_l6_gitops" onclick="inspectCard('p1_l6_gitops')" cursor="pointer" transform="translate(35,1107)">
+<rect width="265" height="100" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="82" height="18" rx="4" fill="#E8E2D9"/>
+<text x="53.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">GitOps</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">GitOps &amp; 宣告式交付</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• ArgoCD + Terraform 雲地 IaC 部署</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 基礎設施全版本受控、稽核可追蹤</text>
+</g><g class="milan-card" data-key="p1_l6_cicd" onclick="inspectCard('p1_l6_cicd')" cursor="pointer" transform="translate(318,1107)">
+<rect width="265" height="100" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#E8E2D9"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">DevSecOps</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">自動化安全 CI/CD 流水線</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 整合靜態代碼分析 (SAST) 與依賴掃描</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 漏洞風險門檻強制中斷阻斷機制</text>
+</g><g class="milan-card" data-key="p1_l6_sre" onclick="inspectCard('p1_l6_sre')" cursor="pointer" transform="translate(601,1107)">
+<rect width="265" height="100" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">AIOps / SRE</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">SRE 智慧維運與告警分流</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• AIOps 根因分析・異常自我修復</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 智慧降噪與事件自動調查排除</text>
+</g><g class="milan-card" data-key="p1_l6_bcp" onclick="inspectCard('p1_l6_bcp')" cursor="pointer" transform="translate(884,1107)">
+<rect width="265" height="100" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="104" height="18" rx="4" fill="#E8E2D9"/>
+<text x="64.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">BCP / DR</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">業務連續性與災難復原 (BCP)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 跨雲資料非同步抄寫・地端機房備援</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 目標 RTO &amp;lt; 1hr, RPO ≈ 0 營運韌性</text>
+</g><g class="milan-card" data-key="p1_l6_gov" onclick="inspectCard('p1_l6_gov')" cursor="pointer" transform="translate(1167,1107)">
+<rect width="238" height="100" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Governance</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">雙員工治理與規範手冊</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 人類員工 vs. 數位員工規則分流管轄</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 嚴格落實 ISO 27001 / ISO 42001</text>
+</g></svg>
+      </div>
+
+      <!-- Live Dynamic Component Inspector Panel for Tab 1 -->
+      <div class="inspector-card" id="tab0-inspector">
+        <div class="ins-header">
+          <div class="ins-header-main">
+            <span class="ins-layer-badge" id="tab1-ins-badge">Layer 2 · Howard AI 安全入口與治理層</span>
+            <h3 id="tab1-ins-title">Howard AIRS 核心安全防護 ＆ AI Gateway Hub</h3>
+          </div>
+          <span class="ins-tag" id="tab1-ins-tag">AI Runtime Security</span>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>📋 主要工程職責與架構規格</h4>
+            <p id="tab1-ins-spec">即時攔截提示詞注入（Prompt Injection）、動態個資（PII）遮蔽去識別化、多模型負載均衡路由、語意快取與 Token 限額管制。</p>
+          </div>
+          <div class="ins-col">
+            <h4>⚙️ 通訊協定與關鍵性能 (SLA)</h4>
+            <p id="tab1-ins-sla">gRPC / TLS 1.3 ｜ AIRS 語意過濾耗時 &lt; 8ms ｜ 快取命中延遲 &lt; 15ms</p>
+          </div>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>🔧 生產環境建議配置</h4>
+            <code class="ins-config-code" id="tab1-ins-config">--airs-mode strict --pii-mask-phone true --pii-mask-id true --cache-backend redis-cluster</code>
+          </div>
+          <div class="ins-col">
+            <h4>🛡️ 資安與國際合規對照</h4>
+            <p id="tab1-ins-comp">OWASP Top 10 for LLM (LLM01 / LLM02) 注入防護、ISO 42001 安全邊界控制。</p>
+          </div>
+        </div>
+        <div class="ins-full-sop">
+          <h4>⚡ 標準作業程序 (SOP) 落地要點</h4>
+          <p id="tab1-ins-sop">1. 原始 Prompt 語意過濾 ➔ 2. PII 脫敏 ➔ 3. 語意快取命中直接返回 ➔ 4. 未命中則路由至最適模型。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 2: Howard Agent 意圖審計流程 (100% INTERACTIVE MILAN STYLE)
+         ========================================================================= -->
+    <div class="tab-pane" id="tab1" style="display:none;">
+      <div class="diagram-toolbar">
+        <div class="view-mode-group">
+          <button class="mode-btn active" onclick="toggleDiagramMode('fit', this)">📱 適應螢幕</button>
+          <button class="mode-btn" onclick="toggleDiagramMode('scroll', this)">🔍 100% 高解析 (橫向滑動)</button>
+        </div>
+        <span class="diagram-hint">💡 意圖審計鏈路：點擊圖中任一節點，查看防混淆代理與憑證防線</span>
+      </div>
+      <div class="diagram-scroll-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="100%" height="100%" style="background:#FAF7F2; border-radius:10px;">
+    <defs>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2F4538"/>
+      </marker>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C8A96A"/>
+      </marker>
+      <marker id="arr-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9C5B4A"/>
+      </marker>
+      <filter id="milan-hover-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#C8A96A" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <rect x="20" y="15" width="1400" height="58" rx="8" fill="#FFFFFF" stroke="#C8A96A" stroke-width="2"/>
+    <text x="720" y="38" font-size="16" font-weight="800" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard AI Agent 意圖審計 (Intent Auditability) 與防混淆代理人防護流程</text>
+    <text x="720" y="58" font-size="11.5" fill="#6B6459" text-anchor="middle" font-family="sans-serif">解決間接提示詞注入 (Indirect Prompt Injection)、非人類身分 (NHI) 權限擴大與不可審計痛點 ｜ 架構總設計：Howard Liao Ph.D.</text>
+    
+    <g transform="translate(25,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">1. 請求輸入與上下文載入 (Input &amp; Context)</text>
+    </g>
+    <g class="milan-card" data-key="p2_input_user" onclick="inspectCard('p2_input_user')" cursor="pointer" transform="translate(40,135)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">User Input</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">使用者 Prompt 或業務事件</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 終端消費者前台對話請求</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 內部同仁審批作業指示</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 外部系統 Webhook 觸發事件</text>
+</g><g class="milan-card" data-key="p2_input_untrusted" onclick="inspectCard('p2_input_untrusted')" cursor="pointer" transform="translate(40,275)">
+<rect width="305" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#9C5B4A"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Untrusted</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">外部檢索資料 / 第三方網頁</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 供應商外部 API 回應</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 爬蟲與未受信任外部網頁</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">⚠️ 潛藏間接提示詞注入風險</text>
+</g><g class="milan-card" data-key="p2_input_nhi" onclick="inspectCard('p2_input_nhi')" cursor="pointer" transform="translate(40,425)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">NHI Credential</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">非人類身分 (NHI) 特權憑證</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Agent 專用短期 STS Token</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• MCP Tool 調用授權金鑰</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 最小權限 Service Account 角色</text>
+</g><g class="milan-card" data-key="p2_input_mem" onclick="inspectCard('p2_input_mem')" cursor="pointer" transform="translate(40,565)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Context Memory</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">執行環境記憶 (Session Context)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 短期交談歷程 (Chat History)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Agent 當前狀態與變數槽位</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 任務初始目標約束錨定</text>
+</g>
+    <g transform="translate(380,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">2. Howard 安全中樞 (Security Guardrails)</text>
+    </g>
+    <g class="milan-card" data-key="p2_sec_airs" onclick="inspectCard('p2_sec_airs')" cursor="pointer" transform="translate(395,135)">
+<rect width="305" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#C8A96A"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Runtime Sec</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard AIRS 核心安全閘門</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 語意安全過濾與惡意語法攔截</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 客戶隱私個資 (PII) 自動遮蔽去識別</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 越獄與敏感詞動態偵測即刻阻斷</text>
+</g><g class="milan-card" data-key="p2_sec_deputy" onclick="inspectCard('p2_sec_deputy')" cursor="pointer" transform="translate(395,275)">
+<rect width="305" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Anti-Deputy</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 防混淆代理防護</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 嚴格區隔「指令通道」與「資料通道」</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 標記不可信外部資料，防止誘騙挾持</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 阻斷攻擊者利用 Agent 特權呼叫工具</text>
+</g><g class="milan-card" data-key="p2_sec_verify" onclick="inspectCard('p2_sec_verify')" cursor="pointer" transform="translate(395,425)">
+<rect width="305" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="159" height="18" rx="4" fill="#E8E2D9"/>
+<text x="91.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Intent Verify</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 意圖驗證引擎</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 比對 Agent 工具呼叫是否符合原始目標</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 參數合理性與資料敏感度動態檢驗</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 越權調用即刻熔斷攔截並告警</text>
+</g><g class="milan-card" data-key="p2_sec_wings" onclick="inspectCard('p2_sec_wings')" cursor="pointer" transform="translate(395,565)">
+<rect width="305" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#E8E2D9"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Tool Risk</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard Wings AI Risk Engine</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 即時評估 MCP 工具之安全信譽評等</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 動態監控 API 請求頻率與封包特徵</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 阻斷未經認證之外部 MCP 服務呼叫</text>
+</g><g class="milan-card" data-key="p2_sec_provenance" onclick="inspectCard('p2_sec_provenance')" cursor="pointer" transform="translate(395,705)">
+<rect width="305" height="120" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Provenance</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 推論鏈審計存證</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 完整記錄「Agent 因何推論而決定調用」</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 留存可解釋之思維鏈 (Reasoning Trace)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 具備法律不可否認性之完整稽核日誌</text>
+</g>
+    <g transform="translate(735,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">3. AI Agent 決策推論核心 (Reasoning)</text>
+    </g>
+    <g class="milan-card" data-key="p2_core_model" onclick="inspectCard('p2_core_model')" cursor="pointer" transform="translate(750,135)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="126" height="18" rx="4" fill="#E8E2D9"/>
+<text x="75.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Core Model</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Enterprise GPT / 開源 vLLM 核心</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 接收消毒後之 Prompt 與系統指令</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 任務邏輯拆解與推理 (Reasoning)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 擬定下一步執行方案 (Action Plan)</text>
+</g><g class="milan-card" data-key="p2_core_action" onclick="inspectCard('p2_core_action')" cursor="pointer" transform="translate(750,275)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Action Step</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Action 決定與參數生成</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 指定欲調用之 MCP 工具名稱</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 自動組裝 JSON Schema 調用參數</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 向安全中樞發起調用宣告請求</text>
+</g><g class="milan-card" data-key="p2_core_hitl" onclick="inspectCard('p2_core_hitl')" cursor="pointer" transform="translate(750,415)">
+<rect width="305" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#C8A96A"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">HITL Gate</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">高風險操作人機介入 (HITL Gate)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 金融交易轉帳 / 大額請款</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 資料庫刪除 / 生產組態變更</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 強制啟動主管雙人簽核 (Dual Approval)</text>
+</g><g class="milan-card" data-key="p2_core_synth" onclick="inspectCard('p2_core_synth')" cursor="pointer" transform="translate(750,565)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Result Synth</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">結果聚合與最終輸出生成</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 接收工具執行結果並驗證真實性</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 生成給使用者之高質量專業回覆</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 關閉工作工作階段並釋放 Token</text>
+</g>
+    <g transform="translate(1090,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">4. 工具執行與後端系統 (Execution &amp; Systems)</text>
+    </g>
+    <g class="milan-card" data-key="p2_exec_erp" onclick="inspectCard('p2_exec_erp')" cursor="pointer" transform="translate(1105,135)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="104" height="18" rx="4" fill="#E8E2D9"/>
+<text x="64.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Core ERP</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">WMS / ERP 核心業務系統</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 即時庫存查詢與鎖定</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 訂單出貨排程與狀態更新</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 物流供應鏈派工自動化</text>
+</g><g class="milan-card" data-key="p2_exec_hr" onclick="inspectCard('p2_exec_hr')" cursor="pointer" transform="translate(1105,275)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Finance &amp; HR</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">HR 人資 / 財務系統 API</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 請款單據立案與審批流程</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 員工考勤資料彙總與分析</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 企業差旅預算自動核銷</text>
+</g><g class="milan-card" data-key="p2_exec_search" onclick="inspectCard('p2_exec_search')" cursor="pointer" transform="translate(1105,415)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Search &amp; Rec</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">智慧搜尋與推薦資料庫</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 商品語意嵌入特徵向量庫</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 即時動態比價資料庫</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 個人化推薦偏好快照</text>
+</g><g class="milan-card" data-key="p2_exec_db" onclick="inspectCard('p2_exec_db')" cursor="pointer" transform="translate(1105,555)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#E8E2D9"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Databases</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">雲地混合資料庫 / 向量庫</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• PostgreSQL / BigQuery / Milvus</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 行層級安全 (RLS) 權限隔離</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 零信任存取閘道全面保護</text>
+</g><g class="milan-card" data-key="p2_exec_audit" onclick="inspectCard('p2_exec_audit')" cursor="pointer" transform="translate(1105,695)">
+<rect width="305" height="117" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Audit Ledger</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">不可否認性合規審計日誌</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 符合 ISO 27001 / ISO 42001 標準</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• WORM (一次寫入多次讀取) 防竄改</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 完整保存 Agent 決策法律責任歸屬</text>
+</g>
+    <path d="M 360 190 L 410 190" fill="none" stroke="#C8A96A" stroke-width="2" marker-end="url(#arr-gold)"/>
+    <path d="M 360 330 L 410 330" fill="none" stroke="#9C5B4A" stroke-width="2" marker-end="url(#arr-brick)"/>
+    <path d="M 730 190 L 785 190" fill="none" stroke="#2F4538" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 785 330 L 730 330" fill="none" stroke="#C8A96A" stroke-width="2" marker-end="url(#arr-gold)"/>
+    <path d="M 730 470 L 785 470" fill="none" stroke="#2F4538" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 1105 470 L 1145 470" fill="none" stroke="#2F4538" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 730 760 L 1145 760" fill="none" stroke="#C8A96A" stroke-width="2" marker-end="url(#arr-gold)"/>
+    </svg>
+      </div>
+
+      <div class="inspector-card">
+        <div class="ins-header">
+          <div class="ins-header-main">
+            <span class="ins-layer-badge">Agent Governance · 意圖可審計性閉環</span>
+            <h3>雙通道解耦與非人類身分（NHI）意圖防護體系</h3>
+          </div>
+          <span class="ins-tag">Intent Auditability</span>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>🛡️ 防混淆代理 (Anti-Confused Deputy)</h4>
+            <p>控制通道（系統指令）與資料通道（外部檢索內容）物理拆分，外部 RAG 輸入強制封裝於唯讀沙箱，禁止直接作為可執行指令直譯。</p>
+          </div>
+          <div class="ins-col">
+            <h4>🔑 NHI 身分動態憑證</h4>
+            <p>HashiCorp Vault ＋ SPIFFE/SPIRE 動態發放 X.509 SVID 憑證，強制有效期 &lt; 15 分鐘，徹底根除 API Key 硬編碼外洩風險。</p>
+          </div>
+        </div>
+        <div class="ins-full-sop">
+          <h4>⚡ 高風險操作人機介入 (HITL) 四眼原則 SOP</h4>
+          <p>單筆異動金額 &gt; NT$50,000 或批次修改逾 100 筆時，系統自動熔斷掛起並向主管發送審核 Webhook，人工雙簽後方放行 MCP 代理執行。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 3: Howard 5 階軟體供應鏈防禦鏈 (100% INTERACTIVE MILAN STYLE)
+         ========================================================================= -->
+    <div class="tab-pane" id="tab2" style="display:none;">
+      <div class="diagram-toolbar">
+        <div class="view-mode-group">
+          <button class="mode-btn active" onclick="toggleDiagramMode('fit', this)">📱 適應螢幕</button>
+          <button class="mode-btn" onclick="toggleDiagramMode('scroll', this)">🔍 100% 高解析 (橫向滑動)</button>
+        </div>
+        <span class="diagram-hint">💡 現代軟體周界防護：點選任一防禦階段卡片，查看深入應對 SOP</span>
+      </div>
+      <div class="diagram-scroll-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="100%" height="100%" style="background:#FAF7F2; border-radius:10px;">
+    <defs>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2F4538"/>
+      </marker>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C8A96A"/>
+      </marker>
+      <marker id="arr-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9C5B4A"/>
+      </marker>
+      <filter id="milan-hover-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#C8A96A" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <rect x="20" y="15" width="1400" height="58" rx="8" fill="#FFFFFF" stroke="#C8A96A" stroke-width="2"/>
+    <text x="720" y="38" font-size="16" font-weight="800" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 5 階現代軟體周界與 MCP 供應鏈防禦鏈架構圖</text>
+    <text x="720" y="58" font-size="11.5" fill="#6B6459" text-anchor="middle" font-family="sans-serif">治理範疇：瀏覽器外掛、IDE 擴充套件、MCP Tools、開源套件、模型 Weights 與 CI/CD 管道 ｜ 架構總設計：Howard Liao Ph.D.</text>
+    
+    <g transform="translate(25,90)">
+      <rect width="268" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="268" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 1 階：Shift-Left 入口攔截</text>
+    </g>
+    
+        <rect x="37" y="132" width="244" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="159.0" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard KOI 內嵌安全閘道</text>
+        <g class="milan-card" data-key="p3_stage1_c0" onclick="inspectCard('p3_stage1_c0')" cursor="pointer" transform="translate(37,175)">
+<rect width="244" height="115" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防護核心目標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">在擴充功能與工具下載「觸及端點前」即時封鎖，不給任何落地機會。</text>
+</g><g class="milan-card" data-key="p3_stage1_c1" onclick="inspectCard('p3_stage1_c1')" cursor="pointer" transform="translate(37,306)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防禦主要對象</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• VS Code / Cursor 擴充套件</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 瀏覽器 Chrome/Edge 外掛</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 開源 Python 套件 (PyPI/npm)</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 外部未授權開源 MCP Server</text>
+</g><g class="milan-card" data-key="p3_stage1_c2" onclick="inspectCard('p3_stage1_c2')" cursor="pointer" transform="translate(37,462)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">關鍵技術機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard 內嵌網路閘道攔截</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 套件封包指紋與動態雜湊比對</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 影子擴充套件即時阻斷</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 企業私有套件 Proxy 白名單</text>
+</g><g class="milan-card" data-key="p3_stage1_c3" onclick="inspectCard('p3_stage1_c3')" cursor="pointer" transform="translate(37,618)">
+<rect width="244" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">MCP 工具動態認證</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 強制 MCP Server 具備數位簽名</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 靜態分析 Tool Description 語意</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 阻斷偽冒與被污染之外部工具</text>
+</g>
+            <path d="M 294 450 L 306 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(308,90)">
+      <rect width="268" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="268" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 2 階：Runtime 行為防護</text>
+    </g>
+    
+        <rect x="320" y="132" width="244" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="442.0" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 執行階段防護</text>
+        <g class="milan-card" data-key="p3_stage2_c0" onclick="inspectCard('p3_stage2_c0')" cursor="pointer" transform="translate(320,175)">
+<rect width="244" height="115" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防護核心目標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">阻斷惡意程式碼、權限越權與工具惡意行為，嚴格限縮沙箱與容器邊界。</text>
+</g><g class="milan-card" data-key="p3_stage2_c1" onclick="inspectCard('p3_stage2_c1')" cursor="pointer" transform="translate(320,306)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防禦主要對象</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 容器逃逸 (Container Escape)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 非法外連 C2 中繼站</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 未授權磁碟或記憶體讀寫</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 惡意注入的 Subprocess 行為</text>
+</g><g class="milan-card" data-key="p3_stage2_c2" onclick="inspectCard('p3_stage2_c2')" cursor="pointer" transform="translate(320,462)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">關鍵技術機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard Enterprise Browser 安全探針</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• eBPF 核心級系統呼叫即時監控</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 最小權限 SELinux / AppArmor</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 記憶體動態注入偵測阻斷</text>
+</g><g class="milan-card" data-key="p3_stage2_c3" onclick="inspectCard('p3_stage2_c3')" cursor="pointer" transform="translate(320,618)">
+<rect width="244" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">直譯器權限沙箱</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 限制 Python/Node 直譯器目錄</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 嚴禁讀取本地 ~/.ssh 與金鑰</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 異常行程呼叫秒級 SIGKILL 終止</text>
+</g>
+            <path d="M 577 450 L 589 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(591,90)">
+      <rect width="268" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="268" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 3 階：憑證與管道防護</text>
+    </g>
+    
+        <rect x="603" y="132" width="244" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="725.0" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 憑證與防洩中樞</text>
+        <g class="milan-card" data-key="p3_stage3_c0" onclick="inspectCard('p3_stage3_c0')" cursor="pointer" transform="translate(603,175)">
+<rect width="244" height="115" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防護核心目標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">防禦開發環境遭竊聽、API Key 與 Token 外洩，收攏 NHI 特權憑證。</text>
+</g><g class="milan-card" data-key="p3_stage3_c1" onclick="inspectCard('p3_stage3_c1')" cursor="pointer" transform="translate(603,306)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防禦主要對象</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 本地 .env 與 config 敏感檔</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 記憶體殘留的雲端 Token</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Git Commit 誤提交金鑰</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• CI/CD 變數與 Runner 快取</text>
+</g><g class="milan-card" data-key="p3_stage3_c2" onclick="inspectCard('p3_stage3_c2')" cursor="pointer" transform="translate(603,462)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">關鍵技術機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard 機密掃描引擎 (Pre-Commit)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 記憶體加密防 Memory Dumper</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 短生命週期動態憑證 (STS)</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 特權存取管理 (PAM) 嚴格隔離</text>
+</g><g class="milan-card" data-key="p3_stage3_c3" onclick="inspectCard('p3_stage3_c3')" cursor="pointer" transform="translate(603,618)">
+<rect width="244" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">動態 STS 憑證簽發</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 密鑰由 Vault 動態產生發放</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 強制 15 分鐘生命週期過期</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 徹底根絕長期靜態金鑰外洩</text>
+</g>
+            <path d="M 860 450 L 872 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(874,90)">
+      <rect width="268" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="268" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 4 階：CI/CD 冷卻緩衝</text>
+    </g>
+    
+        <rect x="886" y="132" width="244" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="1008.0" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 版本更新緩衝機制</text>
+        <g class="milan-card" data-key="p3_stage4_c0" onclick="inspectCard('p3_stage4_c0')" cursor="pointer" transform="translate(886,175)">
+<rect width="244" height="115" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防護核心目標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">在自動部署管道設置冷卻期與審查機制，阻止全自動流水線武器化。</text>
+</g><g class="milan-card" data-key="p3_stage4_c1" onclick="inspectCard('p3_stage4_c1')" cursor="pointer" transform="translate(886,306)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防禦主要對象</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 自動更新機制的「即時投毒」</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 上游相依套件的小版本惡意改動</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 開源維護者帳號遭挾持</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Shai-Hulud 模式自動感染</text>
+</g><g class="milan-card" data-key="p3_stage4_c2" onclick="inspectCard('p3_stage4_c2')" cursor="pointer" transform="translate(886,462)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">關鍵技術機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 強制 72 小時版本發布冷卻緩衝期</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 主管雙人簽核 (Dual Approval)</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 隔離沙箱自動回歸測試</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• SBOM 依賴版本鎖定 (Lockfile)</text>
+</g><g class="milan-card" data-key="p3_stage4_c3" onclick="inspectCard('p3_stage4_c3')" cursor="pointer" transform="translate(886,618)">
+<rect width="244" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">自動化沙箱測試</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 在隔離容器執行全量集成測試</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 網路行為探測是否有異常廣播</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 偵測通過後方可由主管批准放行</text>
+</g>
+            <path d="M 1143 450 L 1155 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(1157,90)">
+      <rect width="268" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="268" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 5 階：持續補救與硬隔離</text>
+    </g>
+    
+        <rect x="1169" y="132" width="244" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="1291.0" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 持續微隔離與復原</text>
+        <g class="milan-card" data-key="p3_stage5_c0" onclick="inspectCard('p3_stage5_c0')" cursor="pointer" transform="translate(1169,175)">
+<rect width="244" height="115" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防護核心目標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">第一時間隔離受感染裝置，收容爆炸半徑，自動化快速復原生產。</text>
+</g><g class="milan-card" data-key="p3_stage5_c1" onclick="inspectCard('p3_stage5_c1')" cursor="pointer" transform="translate(1169,306)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">防禦主要對象</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 內部橫向移動 (Lateral Movement)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 跨網路區段非授權探測</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 憑證外洩後的持續駐留</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 機密資料巨量外傳 (Exfiltration)</text>
+</g><g class="milan-card" data-key="p3_stage5_c2" onclick="inspectCard('p3_stage5_c2')" cursor="pointer" transform="translate(1169,462)">
+<rect width="244" height="140" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">關鍵技術機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard 一鍵網路微隔離 (Microseg)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 快速撤銷被駭 NHI 憑證與 Key</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 機器人自動化鑑識 (SOAR)</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 容器與虛擬機無損回滾 Snapshot</text>
+</g><g class="milan-card" data-key="p3_stage5_c3" onclick="inspectCard('p3_stage5_c3')" cursor="pointer" transform="translate(1169,618)">
+<rect width="244" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">黃金鏡像秒級復原</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 宣告式重置 Pod 至安全基準</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 3 秒內自動銷毀受感染容器</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 阻斷橫向滲透並產生鑑識報告</text>
+</g></svg>
+      </div>
+
+      <div class="inspector-card">
+        <div class="ins-header">
+          <div class="ins-header-main">
+            <span class="ins-layer-badge">Supply Chain Defense · 5 階縱深防禦鏈</span>
+            <h3>Howard 現代周界與 CI/CD 72 小時冷卻期機制</h3>
+          </div>
+          <span class="ins-tag">Zero Trust Perimeter</span>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>🛑 第 1 階：KOI 內嵌安全閘道</h4>
+            <p>在擴充功能、腳本與 MCP 工具下載「觸及端點前」即時攔截，比對企業私有套件白名單，未授權者一律阻斷。</p>
+          </div>
+          <div class="ins-col">
+            <h4>⏱️ 第 4 階：CI/CD 72 小時冷卻期</h4>
+            <p>上游開源依賴套件發布時間 &lt; 72 小時，自動禁止流水線構建，杜絕自動升級即時投毒之武器化管道。</p>
+          </div>
+        </div>
+        <div class="ins-full-sop">
+          <h4>⚡ 軟體物料清單（SBOM）與硬隔離 SOP</h4>
+          <p>精確鎖定 SHA-256 雜湊值；偵測異常行為即刻秒級硬隔離 Pod，切斷 VLAN 通訊並重置至黃金鏡像。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 4: 混合雲與地端 AIDC GPU 調度拓撲 (100% INTERACTIVE MILAN STYLE)
+         ========================================================================= -->
+    <div class="tab-pane" id="tab3" style="display:none;">
+      <div class="diagram-toolbar">
+        <div class="view-mode-group">
+          <button class="mode-btn active" onclick="toggleDiagramMode('fit', this)">📱 適應螢幕</button>
+          <button class="mode-btn" onclick="toggleDiagramMode('scroll', this)">🔍 100% 高解析 (橫向滑動)</button>
+        </div>
+        <span class="diagram-hint">💡 混合算力拓撲：點選節點查看 K8s Volcano 智慧排程與 MIG 切片參數</span>
+      </div>
+      <div class="diagram-scroll-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="100%" height="100%" style="background:#FAF7F2; border-radius:10px;">
+    <defs>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2F4538"/>
+      </marker>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C8A96A"/>
+      </marker>
+      <marker id="arr-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9C5B4A"/>
+      </marker>
+      <filter id="milan-hover-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#C8A96A" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <rect x="20" y="15" width="1400" height="58" rx="8" fill="#FFFFFF" stroke="#C8A96A" stroke-width="2"/>
+    <text x="720" y="38" font-size="16" font-weight="800" fill="#2F4538" text-anchor="middle" font-family="sans-serif">企業混合雲 (GCP/AWS) 與地端 AIDC 綠能運算中心 GPU 資源調度拓撲圖</text>
+    <text x="720" y="58" font-size="11.5" fill="#6B6459" text-anchor="middle" font-family="sans-serif">K8s 資源排程・GPU MIG 切片・多租戶隔離・vLLM 推論叢集與 Token 成本計費優化 ｜ 架構總設計：Howard Liao Ph.D.</text>
+    
+    <g transform="translate(25,90)">
+      <rect width="445" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="445" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【公有雲彈性算力層】Public Cloud (GCP Vertex AI / AWS Bedrock)</text>
+    </g>
+    <g class="milan-card" data-key="p4_cloud_gcp" onclick="inspectCard('p4_cloud_gcp')" cursor="pointer" transform="translate(40,135)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#E8E2D9"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">GCP Cloud</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Google Cloud (GCP) 平台</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Vertex AI (Gemini 2.5 Flash / Pro 推論)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Google Cloud Storage 巨量備份湖</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• BigQuery 巨量分析與即時特徵工程</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 專用跨國高速骨幹網路</text>
+</g><g class="milan-card" data-key="p4_cloud_aws" onclick="inspectCard('p4_cloud_aws')" cursor="pointer" transform="translate(40,290)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#E8E2D9"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">AWS Cloud</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Amazon Web Services (AWS) 平台</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• AWS Bedrock (Claude 3.7 Sonnet 推論)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• S3 物件儲存與異地雙向即時抄寫</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 彈性突增流量 GPU 實例 (G5/P5 節點)</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 企業級高可用容錯架構</text>
+</g><g class="milan-card" data-key="p4_cloud_use" onclick="inspectCard('p4_cloud_use')" cursor="pointer" transform="translate(40,445)">
+<rect width="415" height="145" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="181" height="18" rx="4" fill="#E8E2D9"/>
+<text x="102.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Cloud Use Cases</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">公有雲主要適用情境</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 超大長文本 (Long-Context) 深度理解與跨國語意</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 雙 11 / 年終大促高峰突增算力彈性擴容</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 尖端商用前瞻模型能力即時 PoC 驗證</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 降低非尖峰期閒置硬體資本支出</text>
+</g><g class="milan-card" data-key="p4_cloud_vpn" onclick="inspectCard('p4_cloud_vpn')" cursor="pointer" transform="translate(40,610)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Hybrid Connect</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">專用加密傳輸通道</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• AWS Direct Connect / GCP Interconnect 專線</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard NGFW 端點全流量清洗與防護</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• IPSec VPN 後量子加密通道保護</text>
+</g>
+    <g transform="translate(495,90)">
+      <rect width="445" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="445" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【K8s 核心調度中樞】Kubernetes Orchestration &amp; GPU Scheduling</text>
+    </g>
+    <g class="milan-card" data-key="p4_k8s_sched" onclick="inspectCard('p4_k8s_sched')" cursor="pointer" transform="translate(510,135)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#C8A96A"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">Scheduler</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">K8s 智慧排程器 (Volcano / Kube-Scheduler)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 多維度資源感知排程 (GPU Memory / Compute)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Priority &amp; Preemption 高優先權插隊搶佔機制</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 拓撲感知 (NUMA / PCIe / NVLink) 就近親和排程</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 確保 GPU 運算資源高負載均衡</text>
+</g><g class="milan-card" data-key="p4_k8s_mig" onclick="inspectCard('p4_k8s_mig')" cursor="pointer" transform="translate(510,290)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">GPU Slicing</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">GPU 資源切片虛擬化 (MIG / vGPU)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVIDIA Multi-Instance GPU (1g.10gb / 2g.20gb)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 輕量級推論任務高密度混部提升利用率</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 硬體層級嚴格記憶體與算力沙箱隔離</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 靈活支援不同參數量之模型調度</text>
+</g><g class="milan-card" data-key="p4_k8s_finops" onclick="inspectCard('p4_k8s_finops')" cursor="pointer" transform="translate(510,445)">
+<rect width="415" height="145" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">FinOps Quota</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">多租戶配額與計費 (Multi-Tenancy &amp; FinOps)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 部門命名空間隔離 (HR, Finance, Operations)</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• ResourceQuota 與 LimitRange 嚴格限額控管</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Howard FinOps 即時用量計費 (Chargeback) 看板</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 支援自動化降級與限額保護機制</text>
+</g><g class="milan-card" data-key="p4_k8s_vllm" onclick="inspectCard('p4_k8s_vllm')" cursor="pointer" transform="translate(510,610)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="137" height="18" rx="4" fill="#E8E2D9"/>
+<text x="80.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">vLLM Engine</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">推論服務叢集 (vLLM / Triton Pods)</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• HPA (Horizontal Pod Autoscaler) 自動彈性擴縮</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 根據 Queue 深度與 Latency 觸發冷啟動</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 模型權重熱載入快取 (Model Weight Caching)</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• PagedAttention 大幅減少顯存碎片浪費</text>
+</g>
+    <g transform="translate(965,90)">
+      <rect width="445" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="445" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">【地端 AIDC GPU 硬體機房】On-Premises AI Data Center Infrastructure</text>
+    </g>
+    <g class="milan-card" data-key="p4_aidc_nodes" onclick="inspectCard('p4_aidc_nodes')" cursor="pointer" transform="translate(980,135)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="115" height="18" rx="4" fill="#C8A96A"/>
+<text x="69.5" y="21" font-size="10" font-weight="700" fill="#FFF" text-anchor="middle" font-family="sans-serif">GPU Nodes</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">高效能運算伺服器機櫃</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVIDIA H100 / H200 SXM5 節點叢集</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• AMD Instinct MI300X 高性價比替代節點</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 專屬高效能浸沒式/液冷散熱機櫃系統</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 實現綠能 PUE &amp;lt; 1.25 高能效指標</text>
+</g><g class="milan-card" data-key="p4_aidc_net" onclick="inspectCard('p4_aidc_net')" cursor="pointer" transform="translate(980,290)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="148" height="18" rx="4" fill="#E8E2D9"/>
+<text x="86.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">RDMA Network</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">高速低延遲無損網路拓撲</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 400Gbps RoCE v2 / InfiniBand Spine-Leaf 架構</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• GPUDirect RDMA (跨伺服器 GPU 記憶體直通)</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 零封包遺失 (PFC + ECN 壅塞控制)</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 極致加速分散式並行推論與訓練</text>
+</g><g class="milan-card" data-key="p4_aidc_storage" onclick="inspectCard('p4_aidc_storage')" cursor="pointer" transform="translate(980,445)">
+<rect width="415" height="145" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="159" height="18" rx="4" fill="#E8E2D9"/>
+<text x="91.5" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Storage Infra</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">超高速分散式平行儲存架構</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• NVMe-oF 全閃存快顯資料儲存池</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• Lustre / Ceph / Weka 高 IOPS 分散式檔案系統</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 模型權重秒級並行同步與 Checkpoint 快照</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 支援高併發向量搜尋特徵抽取</text>
+</g><g class="milan-card" data-key="p4_aidc_val" onclick="inspectCard('p4_aidc_val')" cursor="pointer" transform="translate(980,610)">
+<rect width="415" height="135" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<rect x="12" y="8" width="170" height="18" rx="4" fill="#E8E2D9"/>
+<text x="97.0" y="21" font-size="10" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Business Value</text>
+<text x="14" y="44" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">地端 AIDC 核心業務效益</text>
+<text x="14" y="62" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 機密資料 100% 不落地公有雲，徹底落實合規</text>
+<text x="14" y="79" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 長期推論大幅降低 42.8% 雲端 Token 租用成本</text>
+<text x="14" y="96" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 毫秒級極致內部系統推論響應延遲</text>
+<text x="14" y="113" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 掌握企業核心自主算力主權</text>
+</g>
+    <path d="M 470 200 L 515 200" fill="none" stroke="#C8A96A" stroke-width="2" marker-end="url(#arr-gold)"/>
+    <path d="M 940 350 L 985 350" fill="none" stroke="#2F4538" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 940 670 L 985 670" fill="none" stroke="#C8A96A" stroke-width="2" marker-end="url(#arr-gold)"/>
+    </svg>
+      </div>
+
+      <div class="inspector-card">
+        <div class="ins-header">
+          <div class="ins-header-main">
+            <span class="ins-layer-badge">Green AIDC &amp; GPU Scheduling · 算力拓撲</span>
+            <h3>混合雲成本邊界與地端綠能 AIDC 算力優化</h3>
+          </div>
+          <span class="ins-tag">FinOps &amp; vLLM</span>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>⚡ Volcano 智慧排程與 MIG 切片</h4>
+            <p>NVIDIA Multi-Instance GPU 切片隔離多租戶；常態負載在地端 H100 運算，大促尖峰動態溢出至公有雲。</p>
+          </div>
+          <div class="ins-col">
+            <h4>🔧 vLLM 生產配置字典</h4>
+            <code class="ins-config-code">--gpu-memory-utilization 0.92 --kv-cache-dtype fp8 --max-num-seqs 256</code>
+          </div>
+        </div>
+        <div class="ins-full-sop">
+          <h4>⚡ 成本效益總結</h4>
+          <p>3 年多雲 TCO 實測降低 42.8%，核心資料留存廠區，滿足企業資料主權與綠能 PUE 指標。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 5: Howard 後量子密碼學敏捷性閉環 (100% INTERACTIVE MILAN STYLE)
+         ========================================================================= -->
+    <div class="tab-pane" id="tab4" style="display:none;">
+      <div class="diagram-toolbar">
+        <div class="view-mode-group">
+          <button class="mode-btn active" onclick="toggleDiagramMode('fit', this)">📱 適應螢幕</button>
+          <button class="mode-btn" onclick="toggleDiagramMode('scroll', this)">🔍 100% 高解析 (橫向滑動)</button>
+        </div>
+        <span class="diagram-hint">💡 後量子閉環：點擊查看 NIST FIPS 203/204 演算法與動態 CBOM 規範</span>
+      </div>
+      <div class="diagram-scroll-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="100%" height="100%" style="background:#FAF7F2; border-radius:10px;">
+    <defs>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2F4538"/>
+      </marker>
+      <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C8A96A"/>
+      </marker>
+      <marker id="arr-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9C5B4A"/>
+      </marker>
+      <filter id="milan-hover-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#C8A96A" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <rect x="20" y="15" width="1400" height="58" rx="8" fill="#FFFFFF" stroke="#C8A96A" stroke-width="2"/>
+    <text x="720" y="38" font-size="16" font-weight="800" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Howard 後量子安全 (Quantum-Safe) 與密碼學敏捷性四階閉環圖</text>
+    <text x="720" y="58" font-size="11.5" fill="#6B6459" text-anchor="middle" font-family="sans-serif">防禦「先截獲、後解密」(Harvest Now, Decrypt Later, HNDL) 威脅，符合 NIST PQC 國家安全標準 ｜ 架構總設計：Howard Liao Ph.D.</text>
+    
+    <g transform="translate(25,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 1 階：持續發現與動態盤點</text>
+    </g>
+    
+        <rect x="37" y="132" width="311" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="192.5" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Continuous Discovery</text>
+        <g class="milan-card" data-key="p5_stage1_c0" onclick="inspectCard('p5_stage1_c0')" cursor="pointer" transform="translate(37,175)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard Dynamic CBOM 引擎</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">建立全企業加密套件、憑證、金鑰長度</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">與硬體演算能力的動態資產清冊</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">實現加密資產即時可視化地圖</text>
+</g><g class="milan-card" data-key="p5_stage1_c1" onclick="inspectCard('p5_stage1_c1')" cursor="pointer" transform="translate(37,316)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard NGFW 流量自動嗅探</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">利用全網防火牆與日誌流量</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">自動擷取所有傳輸中裝置的密碼情境</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">精準識別弱加密與過期 TLS 協議</text>
+</g><g class="milan-card" data-key="p5_stage1_c2" onclick="inspectCard('p5_stage1_c2')" cursor="pointer" transform="translate(37,457)">
+<rect width="311" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">AI 驅動的 PQC 就緒度分析</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">精確識別老舊印表機、產線設備、舊伺服器</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">無法運行 PQC 的弱點，建議硬體汰換</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">產出硬體生命週期升級建議報告</text>
+</g><g class="milan-card" data-key="p5_stage1_c3" onclick="inspectCard('p5_stage1_c3')" cursor="pointer" transform="translate(37,603)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">TLS 1.3 密碼套件深度檢測</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">DPI 深入檢驗 ClientHello 與 ServerHello</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">識別老舊 RSA-1024/2048 弱密鑰</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">掃描全網廢止 SHA-1 憑證分佈</text>
+</g>
+            <path d="M 362 450 L 378 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(380,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 2 階：多維風險評估與優先級</text>
+    </g>
+    
+        <rect x="392" y="132" width="311" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="547.5" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Risk & Prioritization</text>
+        <g class="milan-card" data-key="p5_stage2_c0" onclick="inspectCard('p5_stage2_c0')" cursor="pointer" transform="translate(392,175)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">三維情資關聯矩陣</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">• 傳輸中加密強度 (Cipher Suite)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">• CMDB 資產關鍵性 (Asset Criticality)</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">• SCM 資料機密敏感度 (Data Sensitivity)</text>
+<text x="14" y="93" font-size="10.5" fill="#6B6459" font-family="sans-serif">綜合量化全集團加密資產風險</text>
+</g><g class="milan-card" data-key="p5_stage2_c1" onclick="inspectCard('p5_stage2_c1')" cursor="pointer" transform="translate(392,316)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">HNDL 暴露風險評分模型</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">針對存活期長達 10+ 年之商業機密與個資</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">計算暴露時間窗，標記最高緊急修復等級</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">防範未來量子運算威脅</text>
+</g><g class="milan-card" data-key="p5_stage2_c2" onclick="inspectCard('p5_stage2_c2')" cursor="pointer" transform="translate(392,457)">
+<rect width="311" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">PQC 遷移優先排程與波次</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">依業務影響度自動生成波次 (Waves)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">產出跨部門遷移甘特圖與落地時程建議</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">動態追蹤修復預算與人力資源</text>
+</g><g class="milan-card" data-key="p5_stage2_c3" onclick="inspectCard('p5_stage2_c3')" cursor="pointer" transform="translate(392,603)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">資料壽命半衰期分析模型</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">量化機密商業合約、研發專利與財務資料</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">計算量子威脅時間窗與密碼破譯臨界點</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">強制排定前置防護時程表</text>
+</g>
+            <path d="M 717 450 L 733 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(735,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 3 階：修復、處置與中繼防護</text>
+    </g>
+    
+        <rect x="747" y="132" width="311" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="902.5" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Remediation & Translation</text>
+        <g class="milan-card" data-key="p5_stage3_c0" onclick="inspectCard('p5_stage3_c0')" cursor="pointer" transform="translate(747,175)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 政策一鍵自動下發</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">對 Howard NGFW、Howard ZTNA、Howard Secure Edge</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">一鍵啟用量子安全演算法政策</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">秒級完成全網安全邊界升級</text>
+</g><g class="milan-card" data-key="p5_stage3_c1" onclick="inspectCard('p5_stage3_c1')" cursor="pointer" transform="translate(747,316)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">Howard 密碼轉譯中繼防護</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">針對無法升級演算法的老舊系統與設備</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">由邊緣閘道進行雙向加密轉譯，實現無痛中繼防護</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">延長老舊資產合規服役壽命</text>
+</g><g class="milan-card" data-key="p5_stage3_c2" onclick="inspectCard('p5_stage3_c2')" cursor="pointer" transform="translate(747,457)">
+<rect width="311" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">第三方軟硬體遷移指南</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">為企業生態圈外部合作供應商</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">產出標準 PQC API 介接規範與升級合規指引</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">建立供應鏈量子安全防禦統一戰線</text>
+</g><g class="milan-card" data-key="p5_stage3_c3" onclick="inspectCard('p5_stage3_c3')" cursor="pointer" transform="translate(747,603)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">混合雙模密鑰過渡協議</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">同時封裝傳統 ECDH 與 ML-KEM</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">確保過渡期向下相容與抗量子雙重防線</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">實現平滑無感演算法切換升級</text>
+</g>
+            <path d="M 1072 450 L 1088 450" fill="none" stroke="#C8A96A" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+            
+    <g transform="translate(1090,90)">
+      <rect width="335" height="850" rx="10" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5"/>
+      <rect width="335" height="32" rx="10" fill="#E8E2D9" stroke="#B8AFA3" stroke-width="0.5"/>
+      <text x="16" y="21" font-size="12.5" font-weight="800" fill="#2F4538" font-family="sans-serif">第 4 階：持續治理與動態合規</text>
+    </g>
+    
+        <rect x="1102" y="132" width="311" height="32" rx="6" fill="#F2EEE8" stroke="#B8AFA3"/>
+        <text x="1257.5" y="152" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">Governance & Compliance</text>
+        <g class="milan-card" data-key="p5_stage4_c0" onclick="inspectCard('p5_stage4_c0')" cursor="pointer" transform="translate(1102,175)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">常態化密碼學衛生 (Hygiene)</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">持續追蹤即將過期或已被破解之傳統演算法</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">自動化更新動態停用黑名單</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">確保全網密碼資產常保健康狀態</text>
+</g><g class="milan-card" data-key="p5_stage4_c1" onclick="inspectCard('p5_stage4_c1')" cursor="pointer" transform="translate(1102,316)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">國際標準稽核報告 (Audit-Ready)</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">自動生成符合 NIST PQC (ML-KEM / ML-DSA)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">與國家級資通安全要求的合規審計報告</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">大幅降低外部合規查核成本</text>
+</g><g class="milan-card" data-key="p5_stage4_c2" onclick="inspectCard('p5_stage4_c2')" cursor="pointer" transform="translate(1102,457)">
+<rect width="311" height="130" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">量子抗性持續成熟度指標</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">高管儀表板展示全集團 PQC 覆蓋率 (0%~100%)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">協助決策層掌握企業長期量子存亡韌性</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">量化呈報董事會與資安委員會</text>
+</g><g class="milan-card" data-key="p5_stage4_c3" onclick="inspectCard('p5_stage4_c3')" cursor="pointer" transform="translate(1102,603)">
+<rect width="311" height="125" rx="8" fill="#FFFFFF" stroke="#B8AFA3" stroke-width="1.5" class="card-bg"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#2F4538" font-family="sans-serif">全網弱密碼即時警報機制</text>
+<text x="14" y="42" font-size="10.5" fill="#6B6459" font-family="sans-serif">監控全網未授權之傳統降級連線 (Downgrade)</text>
+<text x="14" y="59" font-size="10.5" fill="#6B6459" font-family="sans-serif">即刻阻斷不安全協商請求</text>
+<text x="14" y="76" font-size="10.5" fill="#6B6459" font-family="sans-serif">定期產出資安防禦態勢週報</text>
+</g>
+    <path d="M 1200 810 L 1200 855 L 190 855 L 190 810" fill="none" stroke="#2F4538" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr-green)"/>
+    <text x="700" y="850" font-size="11.5" font-weight="700" fill="#2F4538" text-anchor="middle" font-family="sans-serif">↺ 反饋至第 1 階常態動態盤點巡檢 (Continuous Crypto Agility Feedback Loop)</text>
+    </svg>
+      </div>
+
+      <div class="inspector-card">
+        <div class="ins-header">
+          <div class="ins-header-main">
+            <span class="ins-layer-badge">Quantum-Safe Resilience · 密碼學敏捷性</span>
+            <h3>Howard Dynamic CBOM 盤點與四階敏捷閉環</h3>
+          </div>
+          <span class="ins-tag">NIST PQC Ready</span>
+        </div>
+        <div class="ins-grid">
+          <div class="ins-col">
+            <h4>⚛️ 核心 NIST PQC 演算法</h4>
+            <p><b>ML-KEM (FIPS 203)</b> 取代傳統 RSA/ECDH 金鑰交換；<b>ML-DSA (FIPS 204)</b> 取代 RSA/ECDSA 數位簽章。</p>
+          </div>
+          <div class="ins-col">
+            <h4>🔄 密碼轉譯中繼防護 (Proxy)</h4>
+            <p>對無法升級的老舊設備導入邊緣中繼轉譯：傳統 RSA/ECC ➔ NIST PQC 封裝轉發，實現零痛點平滑遷移。</p>
+          </div>
+        </div>
+        <div class="ins-full-sop">
+          <h4>⚡ HNDL 威脅多維風險評估算式</h4>
+          <p>評估資產脆弱度、關鍵性與資料半衰期（Risk = Cipher × Criticality × Sensitivity），優先保護半衰期 &gt; 10 年之營業機密。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile Floating Dock -->
+  <div class="mobile-dock">
+    <button class="dock-btn" onclick="cycleNextTab()"><span>📑</span> 下一章節</button>
+    <a href="index.html#ai-protection" class="dock-btn highlight"><span>🛡️</span> 返回主頁</a>
+    <button class="dock-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><span>🔝</span> 頂部</button>
+  </div>
+
+</main>
+
+<footer>© 2026 RSI Group 信源全球 · 計劃主持人：周文津 副總 ｜ 執行負責人：Howard Liao Ph.D. · 僅供內部高階審閱</footer>
+
+<script>
+  // Initial render for top interactive decks
+  showDuty(0);
+  showPillar(0);
+  inspectLayer('l2');
+</script>
+
+</body>
+</html>
