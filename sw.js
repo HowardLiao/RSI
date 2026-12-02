@@ -1,9 +1,11 @@
-/* RSI 2027 Project Hive — Offline-Resilient Service Worker (v9.1.0-ai-protection) */
-const CACHE_NAME = 'rsi-2027-hive-v9-1';
+/* RSI 2027 Project Hive — Offline-Resilient Service Worker (v9.2.0-ai-platform-drawio) */
+const CACHE_NAME = 'rsi-2027-hive-v9-2';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './ai_data_protection.html',
+  './assets/drawio/architecture_preview.html',
+  './assets/drawio/drawio_interactive_viewer.html',
   './manifest.json',
   './rsi_logo_transparent.png',
   './rsi_logo_opt.png',

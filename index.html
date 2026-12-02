@@ -247,7 +247,10 @@
             <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(1)"><span>🔐 Howard Route 主權 DLP 模擬器</span><span class="menu-ext">頁內</span></a>
             <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(2)"><span>🛑 5 階供應鏈防禦 (KOI) &amp; NHI 審計</span><span class="menu-ext">頁內</span></a>
             <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(3)"><span>⚛️ 後量子密碼 (PQC) 敏捷閉環</span><span class="menu-ext">頁內</span></a>
+            <a href="#ai-protection" onclick="window.switchAiProtectTab && window.switchAiProtectTab(4)"><span>🏗️ AI 平台：六層加一條治理主軸</span><span class="menu-ext">頁內</span></a>
             <div class="neon-nav-divider"></div>
+            <a href="assets/drawio/architecture_preview.html" target="_blank" rel="noopener noreferrer"><span>🗺️ 端到端五層系統架構全景拓撲</span><span class="menu-ext">↗</span></a>
+            <a href="assets/drawio/drawio_interactive_viewer.html" target="_blank" rel="noopener noreferrer"><span>📐 Draw.io 官方動態架構檢視器</span><span class="menu-ext">↗</span></a>
             <a href="ai_data_protection.html" target="_blank" rel="noopener noreferrer"><span>📘 AI 資料防護工程白皮書 (5大圖)</span><span class="menu-ext">↗</span></a>
             <a href="ai_governance.html" target="_blank" rel="noopener noreferrer"><span>⚖️ AI 治理架構手冊</span><span class="menu-ext">↗</span></a>
           </div>
@@ -2320,6 +2323,135 @@
       }
       .aip-cta-bar a:hover { transform: translateY(-1px); }
 
+      /* Six-Layer + Governance Spine Interactive Explorer */
+      .aip-la-lay {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 16px;
+        margin-top: 12px;
+        margin-bottom: 22px;
+      }
+      .aip-la-lay > * { min-width: 0; }
+      .aip-la-list { display: flex; flex-direction: column; gap: 7px; }
+      .aip-la-btn {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        text-align: left;
+        border: 1.5px solid #E7E5E4;
+        background: #FAFAF9;
+        color: #1C1917;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+      .aip-la-btn:hover { border-color: #0F766E; background: #F0FDFA; }
+      .aip-la-btn .la-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 900;
+        font-size: 0.92rem;
+        color: #C2410C;
+        min-width: 42px;
+        text-align: center;
+        padding: 3px 6px;
+        border-radius: 6px;
+        background: rgba(194, 65, 12, 0.1);
+      }
+      .aip-la-btn small {
+        display: block;
+        color: #78716C;
+        font-size: 0.74rem;
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .aip-la-btn.gv { border-color: #BE123C; background: #FFF1F2; }
+      .aip-la-btn.gv .la-id { color: #BE123C; background: rgba(190, 18, 60, 0.12); }
+      .aip-la-btn.on {
+        background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+        color: #FFFFFF;
+        border-color: #0F766E;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      }
+      .aip-la-btn.on .la-id { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+      .aip-la-btn.on small { color: rgba(255, 255, 255, 0.85); }
+      .aip-la-det {
+        background: #FAFAF9;
+        border: 1.5px solid #E7E5E4;
+        border-radius: 12px;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .aip-la-det .la-tag {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: #0F766E;
+        background: rgba(15, 118, 110, 0.1);
+        padding: 3px 9px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+      }
+      .aip-la-det h4 {
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: #1C1917;
+        margin: 0 0 12px;
+      }
+      .aip-la-det ul {
+        margin: 0 0 14px;
+        padding-left: 18px;
+        font-size: 0.86rem;
+        line-height: 1.65;
+        color: #44403C;
+      }
+      .aip-la-det li { margin-bottom: 6px; }
+      .aip-la-meta {
+        font-size: 0.82rem;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #FFFFFF;
+        border: 1px solid #E7E5E4;
+        color: #44403C;
+        margin-bottom: 8px;
+      }
+      .aip-la-focus {
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(194, 65, 12, 0.08);
+        border-left: 3.5px solid #C2410C;
+        color: #9A3412;
+      }
+      .aip-hub-card {
+        background: #FAFAF9;
+        border: 1px solid #E7E5E4;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .aip-hub-card h4 { font-size: 0.96rem; font-weight: 800; color: #0F766E; margin: 0 0 10px; }
+      .aip-hub-card ul { margin: 0 0 12px; padding-left: 16px; font-size: 0.8rem; line-height: 1.55; color: #57534E; }
+      .aip-hub-card li { margin-bottom: 5px; }
+      .aip-hub-rule {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #9A3412;
+        background: rgba(234, 88, 12, 0.08);
+        border-left: 3px solid #EA580C;
+        padding: 7px 10px;
+        border-radius: 0 6px 6px 0;
+      }
+
       /* Deep Obsidian Theme Support */
       html[data-theme="obsidian"] .aip-shell { background: #0F172A; border-color: #1E3A5F; }
       html[data-theme="obsidian"] .aip-tabs { border-bottom-color: #1E3A5F; }
@@ -2341,10 +2473,22 @@
       html[data-theme="obsidian"] .aip-dlp-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
       html[data-theme="obsidian"] .aip-dlp-banner.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #FDE68A; }
       html[data-theme="obsidian"] .aip-dlp-banner.danger { background: rgba(225, 29, 72, 0.14); border-color: rgba(251, 113, 133, 0.45); color: #FECDD3; }
+      html[data-theme="obsidian"] .aip-la-btn { background: #1E293B; border-color: #334155; color: #F8FAFC; }
+      html[data-theme="obsidian"] .aip-la-btn small { color: #94A3B8; }
+      html[data-theme="obsidian"] .aip-la-btn.gv { background: rgba(190, 18, 60, 0.15); border-color: rgba(251, 113, 133, 0.45); }
+      html[data-theme="obsidian"] .aip-la-det { background: #1E293B; border-color: #334155; }
+      html[data-theme="obsidian"] .aip-la-det h4 { color: #F8FAFC; }
+      html[data-theme="obsidian"] .aip-la-det ul { color: #CBD5E1; }
+      html[data-theme="obsidian"] .aip-la-meta { background: #0F172A; border-color: #334155; color: #CBD5E1; }
+      html[data-theme="obsidian"] .aip-la-focus { background: rgba(234, 88, 12, 0.15); color: #FDBA74; }
+      html[data-theme="obsidian"] .aip-hub-card { background: #1E293B; border-color: #334155; }
+      html[data-theme="obsidian"] .aip-hub-card h4 { color: #5EEAD4; }
+      html[data-theme="obsidian"] .aip-hub-card ul { color: #CBD5E1; }
+      html[data-theme="obsidian"] .aip-hub-rule { background: rgba(234, 88, 12, 0.15); color: #FDBA74; }
 
       @media (max-width: 960px) {
         .aip-grid-4, .aip-grid-5, .aip-sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .aip-grid-3, .aip-grid-2 { grid-template-columns: 1fr; }
+        .aip-grid-3, .aip-grid-2, .aip-la-lay { grid-template-columns: 1fr; }
       }
       @media (max-width: 560px) {
         .aip-shell { padding: 16px; }
@@ -2366,6 +2510,7 @@
         <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(1)">🔐 2. Howard Route 主權 DLP 模擬器</button>
         <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(2)">🛑 3. AIRS / KOI 5 階防禦與 NHI 審計</button>
         <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(3)">⚛️ 4. 後量子密碼 (PQC) 與工程白皮書</button>
+        <button type="button" class="aip-tab-btn" role="tab" aria-selected="false" onclick="switchAiProtectTab(4)">🏗️ 5. AI 平台：六層加一條治理主軸</button>
       </div>
 
       <!-- TAB 0: 四級資料分級與治理紅線 -->
@@ -2582,7 +2727,93 @@
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="ai_data_protection.html" target="_blank" rel="noopener noreferrer">🛡️ 開啟 5 大互動架構白皮書 ↗</a>
+            <a href="assets/drawio/architecture_preview.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45);">🗺️ 五層系統全景拓撲 ↗</a>
+            <a href="assets/drawio/drawio_interactive_viewer.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45);">📐 Draw.io 動態檢視器 ↗</a>
             <a href="ai_governance.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45);">⚖️ AI 治理手冊 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: RSI AI 平台：六層加一條治理主軸 + 五層全景拓撲 -->
+      <div class="aip-panel" id="aip-panel-4" role="tabpanel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:1.12rem; font-weight:800;">🏗️ RSI AI 平台：六層加一條治理主軸（L5 → L0 ＋ GOV）</h3>
+            <p style="margin:0; font-size:0.84rem; opacity:0.82;">點選左側各層，檢視組件架構、技術選項與 RSI 信源全球（總部＋海外 8 廠）實務落地重點。</p>
+          </div>
+          <span class="badge-pill badge-emerald" style="font-size:0.74rem; padding:4px 10px;">HowardAGent · HowardRoute · HowardAIDC · HowardPro</span>
+        </div>
+
+        <div class="aip-la-lay" id="rsiLaLayout">
+          <div class="aip-la-list" id="rsiLaBtns" role="tablist" aria-label="RSI AI 平台六層與治理主軸">
+            <button type="button" class="aip-la-btn" data-i="0"><span class="la-id">L5</span><span>使用者入口<small>Teams／入口網站／產線看板／行動端</small></span></button>
+            <button type="button" class="aip-la-btn" data-i="1"><span class="la-id">L4</span><span>AI 產品<small>可重複使用的成衣製造與商務用例範本</small></span></button>
+            <button type="button" class="aip-la-btn on" data-i="2"><span class="la-id">L3</span><span>HowardAGent 應用中樞<small>AI Agent：Agentic RAG＋工作流＋MCP Hub</small></span></button>
+            <button type="button" class="aip-la-btn" data-i="3"><span class="la-id">L2</span><span>HowardRoute 企業模型網關<small>LLM 路由＋DLP 審計＋配額控管＋評估</small></span></button>
+            <button type="button" class="aip-la-btn" data-i="4"><span class="la-id">L1</span><span>模型與資料層<small>雲端 API＋私有 vLLM＋Vector／Lakehouse</small></span></button>
+            <button type="button" class="aip-la-btn" data-i="5"><span class="la-id">L0</span><span>HowardAIDC 算力與基礎設施<small>企業總部 GPU＋8 廠邊緣 GX10＋零信任</small></span></button>
+            <button type="button" class="aip-la-btn gv" data-i="6"><span class="la-id">GOV</span><span>安全・合規・可觀測主軸<small>貫穿 L0–L5 全部六層</small></span></button>
+          </div>
+          <div class="aip-la-det" id="rsiLaDet" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin:22px 0 8px; font-size:1.04rem; font-weight:800;">⚙️ 四大核心中樞（RSI 跨國成衣製造 AI 落地引擎）</h3>
+        <p style="margin:0 0 12px; font-size:0.83rem; opacity:0.82;">對齊 RSI 既定 IT 四大組織（IS、ITS、ERP Team、各廠 IT）與 D365 Clean Core 治理紅線，將生成式 AI 與製造預測收斂為四大可控引擎。</p>
+        <div class="aip-grid-4" style="margin-bottom:20px;">
+          <div class="aip-hub-card">
+            <div>
+              <h4>1. HowardAGent 應用中樞</h4>
+              <ul>
+                <li><strong>AI 專案中樞：</strong>整合 Agentic RAG、對話式介面與跨系統工作流編排。</li>
+                <li><strong>MCP 工具註冊庫：</strong>統一封裝 D365 F&amp;O、MES、PLM、QMS 唯讀／寫入工具並做 OAuth 審批。</li>
+                <li><strong>Ready-to-Sew 輔助：</strong>品牌 Tech Pack 解析、輔料 BOM 異常比對與產前 4-Gate 檢核提醒。</li>
+              </ul>
+            </div>
+            <div class="aip-hub-rule">規則：所有內部 AI Agent 皆透過中樞統一部署與權限治理。</div>
+          </div>
+          <div class="aip-hub-card">
+            <div>
+              <h4>2. HowardRoute 企業模型網關</h4>
+              <ul>
+                <li><strong>多模型無縫路由：</strong>按成本、延遲與 L1–L4 機密分級自動分流雲端 API 與私有 vLLM。</li>
+                <li><strong>前置語意 DLP：</strong>攔截 Nike / Lululemon 報價、3D 打版圖與 PII，L4 機密強制 0 外傳。</li>
+                <li><strong>配額與精準歸戶：</strong>按部門（IS / 業務 / 生管 / 各廠）計費限流與異常熔斷。</li>
+              </ul>
+            </div>
+            <div class="aip-hub-rule">規則：任何業務系統與員工禁止繞過網關直連外部商業 LLM。</div>
+          </div>
+          <div class="aip-hub-card">
+            <div>
+              <h4>3. HowardAIDC 算力推論中心</h4>
+              <ul>
+                <li><strong>總部與 8 廠邊緣協同：</strong>內湖核心 GPU 叢集搭配海外 8 廠 ASUS Ascent GX10 邊緣節點。</li>
+                <li><strong>48–72H 斷線自治：</strong>結合本地 DuckDB 與地端輕量模型，專線中斷時產線照常運作。</li>
+                <li><strong>統一遙測監控：</strong>由 ITS 監控 GPU 利用率、P95 延遲、電力與模型版本飄移。</li>
+              </ul>
+            </div>
+            <div class="aip-hub-rule">規則：算力與邊緣節點由 ITS 統一建維，各廠不重複採購孤島硬體。</div>
+          </div>
+          <div class="aip-hub-card">
+            <div>
+              <h4>4. HowardPro 製造預測核心</h4>
+              <ul>
+                <li><strong>布料與齊套預測：</strong>結合 D365 庫存與供應商交期，提前預警缺料與延期風險。</li>
+                <li><strong>裁床／縫製 OEE 與品檢：</strong>串接 MES／QMS 與 AI 驗布視覺模型，降低返工與良率損耗。</li>
+                <li><strong>跨廠基準複用：</strong>越南、印尼、柬埔寨等 8 廠共享標準特徵庫與低程式碼建模。</li>
+              </ul>
+            </div>
+            <div class="aip-hub-rule">規則：結構化時序預測交由 HowardPro 專模，不強用 LLM 替代。</div>
+          </div>
+        </div>
+
+        <div class="aip-cta-bar">
+          <div>
+            <div style="font-size:1.02rem; font-weight:800; margin-bottom:4px;">🗺️ 端到端生命週期與五層系統架構全景拓撲 &amp; Draw.io 原檔檢視器</div>
+            <div style="font-size:0.82rem; opacity:0.92;">互動瀏覽五層系統（入口應用 → Howard Route 路由治理 → 推論算力與邊緣節點 → 監控審計 → 外部供應商），並支援 Draw.io 官方動態縮放與 3 套架構圖自由切換。</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="assets/drawio/architecture_preview.html" target="_blank" rel="noopener noreferrer">🗺️ 開啟五層系統架構全景拓撲 ↗</a>
+            <a href="assets/drawio/drawio_interactive_viewer.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45);">📐 開啟 Draw.io 官方動態檢視器 ↗</a>
           </div>
         </div>
       </div>
@@ -2693,8 +2924,124 @@
           renderTree();
         };
 
+        // Six-Layer + Governance Spine Interactive Switcher (RSI Group Context)
+        var rsiLayers = [
+          {
+            id: 'L5',
+            name: 'L5 使用者入口（Teams／入口網站／產線看板／行動端）',
+            comp: [
+              'Microsoft Teams 企業 AI 助理：免切換視窗查詢 SOP、品牌驗廠規範與訂單狀態',
+              'RSI 企業入口網站：單一登入（Entra ID SSO）整合各部門專用 AI 工作區',
+              '海外 8 廠產線看板：裁床、縫製、後整即時良率異常與 Ready-to-Sew 4-Gate 燈號',
+              '主管行動端：跨時區核簽異常預警、交期偏差與跨廠產能儀表板'
+            ],
+            tech: 'Microsoft Teams App SDK · Entra ID P2 (100% MFA) · PWA 響應式看板 · iOS/Android 容器化存取',
+            focus: 'RSI 落地重點：零新裝 App 門檻，優先嵌入全集團已日常使用的 Teams 與主管戰情室，確保海外 8 廠現場與總部業務同步採用。'
+          },
+          {
+            id: 'L4',
+            name: 'L4 AI 產品（可重複使用的成衣製造與商務用例範本）',
+            comp: [
+              '品牌 Tech Pack 與 BOM 智能解析：自動比對 Nike / Lululemon / UA 規格變更與用料差異',
+              'Ready-to-Sew 4-Gate 智能稽核助理：上線前自動檢核布料、輔料、樣衣與工藝齊套度',
+              '越／印／柬／中／英多語即時知識庫：SOP、品檢標準與設備保修手冊跨語問答',
+              'D365 F&O 財務與生管異常摘要：每日產出延遲交期、庫存呆滯與關務風險簡報'
+            ],
+            tech: '標準化用例範本庫 · 業務評測基準（Eval Suite）· 角色導向提示詞治理',
+            focus: 'RSI 落地重點：由 IS 團隊與事業單位共創可複製範本，一個工廠驗證成功後 2 週內橫向推廣至其餘海外 7 廠，杜絕單點一次性客製。'
+          },
+          {
+            id: 'L3',
+            name: 'L3 HowardAGent 應用中樞（AI Agent：Agentic RAG＋工作流＋MCP Hub）',
+            comp: [
+              'Agentic RAG 檢索引擎：混合語意向量與結構化查詢，強制回傳原始文件頁碼與版本溯源',
+              '多步驟工作流編排：條件分支、人工核准節點（Human-in-the-Loop）與失敗重試機制',
+              '企業級 MCP Hub：統一註冊 D365 F&O、MES、PLM、QMS 連接器，落實最小權限授權',
+              '記憶與上下文隔離：依廠區、品牌客戶（NDA 隔離牆）與職級嚴格切分檢索權限'
+            ],
+            tech: 'MCP (Model Context Protocol) · Agentic RAG · OAuth2/RBAC 工具權限閘道 · 人工簽核中斷點',
+            focus: 'RSI 落地重點：落實「不同品牌客戶資料互不可見」的邏輯隔離牆，所有對 ERP/MES 寫入動作皆須經人工確認與不可竄改稽核紀錄。'
+          },
+          {
+            id: 'L2',
+            name: 'L2 HowardRoute 企業模型網關（LLM 路由＋DLP 審計＋配額控管＋評估）',
+            comp: [
+              '策略型多模型路由：依 L1–L4 資料分級、任務難度與延遲門檻自動分配雲端或私有模型',
+              '前置語意 DLP 引擎：雙軌攔截 3D 打版圖、報價單、身分個資與金鑰，L4 機密 100% 留地端',
+              '部門級配額與 FinOps 歸戶：IS / ITS / ERP Team / 各廠獨立額度控管與異常流量熔斷',
+              '自動化品質與幻覺評估（Eval）：持續追蹤準確率、延遲 P95 與 Token 成本效率'
+            ],
+            tech: 'HowardRoute Sovereign Gateway · Microsoft Presidio DLP · OpenTelemetry · Redis 限流',
+            focus: 'RSI 落地重點：全集團唯一合法 AI 出口；員工與系統禁止私接外部 AI API，所有 Prompt 與回應皆留存不可竄改審計軌跡以因應品牌資安稽核。'
+          },
+          {
+            id: 'L1',
+            name: 'L1 模型與資料層（雲端 API＋私有 vLLM＋Vector／Lakehouse）',
+            comp: [
+              '雲端商業模型（Enterprise Zero-Retention）：Azure OpenAI / Claude / Gemini 處理 L1–L2 脫敏任務',
+              '私有開源模型叢集（vLLM）：部署於 RSI 內部專區處理 L3–L4 機密打版、報價與財務分析',
+              '企業資料湖倉（RSI Hive Lakehouse）：整合 D365 F&O、MES、PLM、QMS 之黃金資料表（Bronze→Silver→Gold）',
+              '向量與時序知識庫：支援文件語意檢索（pgvector/Qdrant）與 HowardPro 產線預測特徵庫'
+            ],
+            tech: 'vLLM · Azure OpenAI Zero-Retention · Microsoft Fabric / DuckDB · pgvector / Qdrant',
+            focus: 'RSI 落地重點：恪守 D365 Clean Core 原則，AI 與分析一律讀取 RSI Hive Lakehouse 與唯讀副本，絕不直接衝擊核心 ERP 交易效能。'
+          },
+          {
+            id: 'L0',
+            name: 'L0 HowardAIDC 算力與基礎設施（企業總部 GPU＋8 廠邊緣 GX10＋零信任）',
+            comp: [
+              '總部核心推論叢集：承載私有 LLM、模型微調與跨廠大批量批次推論作業',
+              '海外 8 廠邊緣節點（ASUS Ascent GX10）：內建本地 DuckDB 與輕量視覺／語言模型',
+              '48–72 小時斷線自治機制：海外專線中斷時，廠區 MES 看板與品檢 AI 仍持續離線運作並於復線自動回補',
+              '零信任網路微隔離（ZTNA）：Entra ID 裝置合規檢核、私密專線加密與廠區 OT/IT 防火牆隔離'
+            ],
+            tech: 'NVIDIA GPU / ASUS Ascent GX10 · Kubernetes / Docker · DuckDB Edge · ZTNA / IPSec SD-WAN',
+            focus: 'RSI 落地重點：ITS 集中維運與遙測監控，各廠 IT 依標準 SOP 執行一線硬體巡檢，兼顧海外跨國低延遲與高可用營運韌性。'
+          },
+          {
+            id: 'GOV',
+            name: 'GOV 安全・合規・可觀測主軸（貫穿 L0–L5 全部六層）',
+            comp: [
+              '4 級資料分級與 5 階供應鏈防禦（KOI）：防堵惡意 MCP 套件、Shadow AI 與 Prompt Injection',
+              '非人類身分（NHI）生命週期治理：每個 Agent 與 API 金鑰綁定單一負責人、最小權限與自動輪換',
+              '跨國合規與稽核就緒：同步對齊 ISO 27001 / 42001 / 22301、越南 Decree 53、印尼 PDP 與品牌客戶驗廠條款',
+              'SIEM / SOAR 全鏈路可觀測與 PQC 敏捷演進：異常外洩即時告警隔離，並逐步導入後量子加密（ML-KEM / ML-DSA）'
+            ],
+            tech: 'ISO/IEC 42001 · Cortex AIRS / KOI 5-Stage · NHI Vault · SIEM/SOAR · NIST FIPS 203/204 PQC',
+            focus: 'RSI 落地重點：治理不是事後補丁，而是貫穿 L0–L5 的必備主軸，讓高層放心鼓勵全員擁抱 AI 的同時，達成零外洩與 100% 可稽核追溯。'
+          }
+        ];
+
+        function renderRsiLayer(idx) {
+          var laBtns = document.querySelectorAll('#rsiLaBtns .aip-la-btn');
+          var laDet = document.getElementById('rsiLaDet');
+          if (!laDet || !rsiLayers[idx]) return;
+          laBtns.forEach(function (b) {
+            b.classList.toggle('on', Number(b.getAttribute('data-i')) === idx);
+          });
+          var item = rsiLayers[idx];
+          laDet.innerHTML =
+            '<div>' +
+              '<span class="la-tag">' + item.id + ' · RSI GROUP ARCHITECTURE</span>' +
+              '<h4>' + item.name + '</h4>' +
+              '<ul>' + item.comp.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
+            '</div>' +
+            '<div>' +
+              '<div class="aip-la-meta"><strong>🔧 技術選項與關鍵組件：</strong>' + item.tech + '</div>' +
+              '<div class="aip-la-focus">🎯 ' + item.focus + '</div>' +
+            '</div>';
+        }
+
+        document.querySelectorAll('#rsiLaBtns .aip-la-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            renderRsiLayer(Number(btn.getAttribute('data-i')));
+          });
+        });
+        window.selectRsiAiLayer = renderRsiLayer;
+
         renderSim();
         renderTree();
+        renderRsiLayer(2);
       })();
     </script>
 
