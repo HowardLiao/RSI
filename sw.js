@@ -1,5 +1,5 @@
-/* RSI 2027 Project Hive — Offline-Resilient Service Worker (v9.2.0-ai-platform-drawio) */
-const CACHE_NAME = 'rsi-2027-hive-v9-2';
+/* RSI 2027 Project Hive — Offline-Resilient Service Worker (v9.3.0-ai-panorama-deck) */
+const CACHE_NAME = 'rsi-2027-hive-v9-3';
 const PRECACHE_URLS = [
   './',
   './index.html',
