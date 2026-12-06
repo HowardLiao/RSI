@@ -186,6 +186,9 @@
       <button class="tab-btn" onclick="switchDiagram(2)">
         <span>🌐</span> 3. 端到端全景五層架構 (End-to-End)
       </button>
+      <button class="tab-btn" onclick="switchDiagram(3)">
+        <span>🏛️</span> 4. Howard AI Architecture Stack (HAAS)
+      </button>
     </div>
 
     <!-- 外部跳轉與下載 -->
@@ -228,6 +231,13 @@
         title: "端到端生命週期與五層架構全景拓撲 (End-to-End Architecture)",
         file: "enterprise_ai_end_to_end_architecture.drawio",
         rawUrl: "https://raw.githubusercontent.com/HowardLiao/RSI/main/assets/drawio/enterprise_ai_end_to_end_architecture.drawio"
+      },
+      {
+        id: "haas",
+        title: "Howard AI Architecture Stack — Zero-Trust Enterprise Browser & MCP Stack (HAAS)",
+        file: "Howard_AI_Architecture_Stack.drawio",
+        rawUrl: "https://raw.githubusercontent.com/HowardLiao/RSI/main/assets/drawio/Howard_AI_Architecture_Stack.drawio",
+        darkMode: "0"
       }
     ];
 
@@ -274,14 +284,15 @@
 
       // 取得 XML 並組裝 viewer 參數
       const xml = await loadDiagramData(index);
+      const darkParam = diag.darkMode ?? "auto";
       let viewerUrl = "";
       if (xml) {
         const encodedXml = encodeURIComponent(xml);
         // 使用 viewer.diagrams.net Lightbox 參數：自動深色模式、可放大縮小、支援多圖層導航
-        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=auto#R${encodedXml}`;
+        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=${darkParam}#R${encodedXml}`;
       } else {
         // Fallback 直連 GitHub raw 檔
-        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=auto#U${encodeURIComponent(diag.rawUrl)}`;
+        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=${darkParam}#U${encodeURIComponent(diag.rawUrl)}`;
       }
 
       frame.onload = () => {
@@ -291,9 +302,17 @@
       frame.src = viewerUrl;
     }
 
-    // 初始化載入第一張
+    // 初始化載入（支援 ?diagram=haas 或索引參數）
     window.addEventListener("DOMContentLoaded", () => {
-      switchDiagram(0);
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("diagram");
+      let startIdx = 0;
+      if (q) {
+        const byId = DIAGRAMS.findIndex(d => d.id === q);
+        if (byId >= 0) startIdx = byId;
+        else if (!Number.isNaN(Number(q)) && DIAGRAMS[Number(q)]) startIdx = Number(q);
+      }
+      switchDiagram(startIdx);
     });
   </script>
 </body>
