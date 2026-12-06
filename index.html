@@ -2486,12 +2486,29 @@
       html[data-theme="obsidian"] .aip-hub-card ul { color: #CBD5E1; }
       html[data-theme="obsidian"] .aip-hub-rule { background: rgba(234, 88, 12, 0.15); color: #FDBA74; }
 
+      .haas-bp-card {
+        margin-top: 22px;
+        background: var(--card-bg, #ffffff);
+        border: 1px solid rgba(245,158,11,0.42);
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 10px 28px rgba(15,23,42,0.06);
+      }
+      .haas-bp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
       @media (max-width: 960px) {
         .aip-grid-4, .aip-grid-5, .aip-sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .aip-grid-3, .aip-grid-2, .aip-la-lay { grid-template-columns: 1fr; }
       }
-      @media (max-width: 560px) {
-        .aip-shell { padding: 16px; }
+      @media (max-width: 640px) {
+        .container { padding-left: 12px !important; padding-right: 12px !important; }
+        .aip-shell { padding: 12px 10px; border-radius: 14px; }
+        .haas-bp-card { padding: 14px 10px; border-radius: 12px; margin-top: 16px; }
+        .haas-bp-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+        .haas-bp-actions a { justify-content: center; padding: 7px 8px !important; font-size: 0.76rem !important; text-align: center; }
         .aip-grid-4, .aip-grid-5, .aip-sim-out { grid-template-columns: 1fr; }
       }
     </style>
@@ -2820,7 +2837,7 @@
       </div>
 
       <!-- Howard AI Architecture Stack (HAAS) Live Flowing Reference Blueprint -->
-      <div id="haas-architecture-blueprint" style="margin-top:22px; background:var(--card-bg, #ffffff); border:1px solid rgba(245,158,11,0.42); border-radius:16px; padding:22px 24px; box-shadow:0 10px 28px rgba(15,23,42,0.06);">
+      <div id="haas-architecture-blueprint" class="haas-bp-card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
             <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; font-weight:800; letter-spacing:0.6px; color:#b45309; background:rgba(245,158,11,0.14); padding:4px 10px; border-radius:999px; margin-bottom:8px;">HAAS · LIVE FLOWING ZERO-TRUST AI STACK</div>
@@ -2829,7 +2846,7 @@
               以即時動態資料流呈現 <strong>Enterprise Browser</strong>（Prisma Access Browser / Island / Chrome Enterprise）零信任邊界、<strong>RAG &amp; LLM</strong>、<strong>Tools via MCP Browser Sandbox</strong>、<strong>Output DLP</strong> 與右側 <strong>Cross-Cutting Security &amp; Governance</strong> 縱貫防禦軸，可直接切換情境或模擬提示詞注入即時攔截。
             </p>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div class="haas-bp-actions">
             <a href="assets/drawio/haas_live_flow.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:#d97706; color:#FFFFFF; font-size:0.82rem; font-weight:700; text-decoration:none;">⚡ 全螢幕動態版 ↗</a>
             <a href="assets/drawio/drawio_interactive_viewer.html?diagram=haas" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:#2563EB; color:#FFFFFF; font-size:0.82rem; font-weight:700; text-decoration:none;">🔍 Draw.io 動態向量版 ↗</a>
             <a href="assets/drawio/Howard_AI_Architecture_Stack.png" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; border:1px solid rgba(100,116,139,0.35); color:inherit; font-size:0.82rem; font-weight:600; text-decoration:none;">🖼️ 高解析靜態圖</a>
@@ -2837,9 +2854,9 @@
           </div>
         </div>
         <div style="background:#FFFFFF; border:1px solid rgba(148,163,184,0.28); border-radius:12px; overflow:hidden;">
-          <iframe class="haas-live-frame" src="assets/drawio/haas_live_flow.html?embed=1" title="Howard AI Architecture Stack (HAAS) Live Flowing Architecture" loading="lazy" style="width:100%; height:1180px; border:none; display:block; background:#ffffff;"></iframe>
+          <iframe class="haas-live-frame" src="assets/drawio/haas_live_flow.html?embed=1" title="Howard AI Architecture Stack (HAAS) Live Flowing Architecture" loading="lazy" style="width:100%; height:680px; border:none; display:block; background:#ffffff;"></iframe>
         </div>
-        <script>if(!window.__haasResizeBound){window.__haasResizeBound=true;window.addEventListener('message',function(e){if(e.data&&e.data.type==='haas-resize'&&e.data.height){document.querySelectorAll('.haas-live-frame').forEach(function(f){f.style.height=e.data.height+'px';});}});}</script>
+        <script>if(!window.__haasResizeBound){window.__haasResizeBound=true;window.addEventListener('message',function(e){if(e.data&&e.data.type==='haas-resize'&&e.data.height){var h=Math.ceil(Number(e.data.height));if(h>150){document.querySelectorAll('.haas-live-frame').forEach(function(f){if(!e.source||f.contentWindow===e.source)f.style.height=h+'px';});}}});window.addEventListener('resize',function(){document.querySelectorAll('.haas-live-frame').forEach(function(f){try{f.contentWindow&&f.contentWindow.postMessage({type:'haas-request-height'},'*');}catch(err){}});});}</script>
         <div style="margin-top:8px; font-size:0.78rem; opacity:0.7; text-align:right;">💡 可直接點擊上方情境按鈕模擬零信任防護、RAG、MCP 沙箱與提示詞注入攔截，或進入 Draw.io 互動向量版檢視原生連線流動動畫。</div>
       </div>
     </div>

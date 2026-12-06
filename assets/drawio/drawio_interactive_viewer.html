@@ -123,7 +123,7 @@
     .viewer-container {
       flex: 1;
       width: 100%;
-      height: calc(100% - 64px);
+      min-height: 0;
       position: relative;
       background: #111827;
     }
@@ -133,6 +133,25 @@
       border: none;
       display: block;
       background: #111827;
+    }
+    .title-text { min-width: 0; overflow: hidden; }
+    .top-bar { height: auto; min-height: 60px; flex-wrap: wrap; padding: 8px 16px; gap: 10px; }
+    .tab-group { overflow-x: auto; max-width: 100%; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tab-group::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 1080px) {
+      .top-bar { padding: 8px 12px; gap: 8px; }
+      .title-group { flex: 1 1 auto; }
+      .title-text h1 { font-size: 13.5px; }
+      .title-text p { display: none; }
+      .tab-group { order: 3; width: 100%; }
+      .tab-btn { padding: 6px 10px; font-size: 11.5px; }
+      .btn-action { padding: 5px 10px; font-size: 11.5px; white-space: nowrap; }
+    }
+    @media (max-width: 520px) {
+      .title-text h1 { font-size: 12.5px; }
+      .action-group { gap: 6px; }
+      .btn-action { padding: 5px 8px; font-size: 11px; }
     }
     .loading-overlay {
       position: absolute;
@@ -271,6 +290,12 @@
 
       tabs.forEach((tab, i) => {
         tab.classList.toggle("active", i === index);
+        if (i === index) {
+          requestAnimationFrame(() => {
+            const tg = tab.parentElement;
+            if (tg) tg.scrollLeft = Math.max(0, tab.offsetLeft - (tg.clientWidth - tab.offsetWidth) / 2);
+          });
+        }
       });
 
       loader.classList.remove("hidden");

@@ -21,10 +21,12 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+    height: auto;
+    min-height: 0;
   }
   body.embed-mode {
     background: #ffffff;
-    overflow-x: hidden;
+    overflow: hidden;
   }
   .haas-shell {
     max-width: 1120px;
@@ -279,10 +281,14 @@
     .sim-bar, .telemetry-bar { display: none !important; }
   }
   @media (max-width: 680px) {
-    .sim-bar { padding: 8px 10px; }
-    .sim-brand { font-size: 12px; }
-    .sim-btn { font-size: 11px; padding: 4px 8px; }
-    .telemetry-bar { font-size: 11px; padding: 6px 10px; }
+    .sim-bar { padding: 7px 8px; gap: 5px; }
+    .sim-brand { font-size: 11.5px; }
+    .sim-pills { gap: 4px; }
+    .sim-actions { gap: 4px; }
+    .sim-btn { font-size: 10.5px; padding: 3.5px 7px; }
+    .sim-btn.ctrl { padding: 3.5px 7px; }
+    .telemetry-bar { font-size: 11px; padding: 6px 8px; gap: 5px; }
+    .legend-row { gap: 7px; font-size: 10px; }
   }
 </style>
 </head>
@@ -596,12 +602,24 @@
     threat: '🚨 <strong>提示詞注入與機敏外洩攔截模擬</strong>：異常請求於 Enterprise Browser 邊界即時阻斷（不進入任何 LLM / RAG），並經跨層治理軌道寫入 Phoenix / SIEM 稽核警報'
   };
 
+  var lastSentH = 0;
+  var postH = function (force) {
+    if (window.self === window.top) return;
+    var el = card || document.body;
+    var h = Math.ceil(el.getBoundingClientRect().height);
+    if (h > 150 && (force || Math.abs(h - lastSentH) >= 2)) {
+      lastSentH = h;
+      window.parent.postMessage({ type: "haas-resize", height: h }, "*");
+    }
+  };
+
   pills.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var target = btn.getAttribute("data-target");
       card.setAttribute("data-sim", target);
       pills.forEach(function (b) { b.classList.toggle("active", b === btn); });
       if (messages[target]) msgEl.innerHTML = messages[target];
+      requestAnimationFrame(function () { postH(false); });
     });
   });
 
@@ -628,17 +646,20 @@
   });
 
   if (window.self !== window.top) {
-    var postH = function () {
-      var h = Math.ceil(document.documentElement.scrollHeight);
-      if (h > 200) window.parent.postMessage({ type: "haas-resize", height: h }, "*");
-    };
-    window.addEventListener("load", postH);
-    window.addEventListener("resize", postH);
-    if (window.ResizeObserver) {
-      new ResizeObserver(postH).observe(document.body);
+    window.addEventListener("load", function () { postH(true); });
+    window.addEventListener("resize", function () { postH(false); });
+    window.addEventListener("message", function (ev) {
+      if (ev.data && ev.data.type === "haas-request-height") postH(true);
+    });
+    if (window.ResizeObserver && card) {
+      new ResizeObserver(function () { postH(false); }).observe(card);
     }
-    setTimeout(postH, 150);
-    setTimeout(postH, 600);
+    var bgImg = svg.querySelector("image");
+    if (bgImg) bgImg.addEventListener("load", function () { postH(true); });
+    requestAnimationFrame(function () { postH(true); });
+    setTimeout(function () { postH(true); }, 180);
+    setTimeout(function () { postH(true); }, 650);
+    setTimeout(function () { postH(true); }, 1400);
   }
 })();
 </script>
