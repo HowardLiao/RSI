@@ -206,7 +206,7 @@
         <span>🌐</span> 3. 端到端全景五層架構 (End-to-End)
       </button>
       <button class="tab-btn" onclick="switchDiagram(3)">
-        <span>🏛️</span> 4. Howard AI Architecture Stack (HAAS)
+        <span>🏛️</span> 4. RSI AI Architecture Stack (RSIAAS)
       </button>
     </div>
 
@@ -252,10 +252,10 @@
         rawUrl: "https://raw.githubusercontent.com/HowardLiao/RSI/main/assets/drawio/enterprise_ai_end_to_end_architecture.drawio"
       },
       {
-        id: "haas",
-        title: "Howard AI Architecture Stack — Zero-Trust Enterprise Browser & MCP Stack (HAAS)",
-        file: "Howard_AI_Architecture_Stack.drawio",
-        rawUrl: "https://raw.githubusercontent.com/HowardLiao/RSI/main/assets/drawio/Howard_AI_Architecture_Stack.drawio",
+        id: "rsiaas",
+        title: "RSI AI Architecture Stack — Zero-Trust Enterprise Browser & MCP Stack (RSIAAS)",
+        file: "RSI_AI_Architecture_Stack.drawio",
+        rawUrl: "https://raw.githubusercontent.com/HowardLiao/RSI/main/assets/drawio/RSI_AI_Architecture_Stack.drawio",
         darkMode: "0"
       }
     ];
@@ -327,13 +327,14 @@
       frame.src = viewerUrl;
     }
 
-    // 初始化載入（支援 ?diagram=haas 或索引參數）
+    // 初始化載入（支援 ?diagram=rsiaas / haas 或索引參數）
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       const q = params.get("diagram");
       let startIdx = 0;
       if (q) {
-        const byId = DIAGRAMS.findIndex(d => d.id === q);
+        const normalized = q === "haas" ? "rsiaas" : q;
+        const byId = DIAGRAMS.findIndex(d => d.id === normalized);
         if (byId >= 0) startIdx = byId;
         else if (!Number.isNaN(Number(q)) && DIAGRAMS[Number(q)]) startIdx = Number(q);
       }

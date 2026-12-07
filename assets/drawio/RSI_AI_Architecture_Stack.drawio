@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net" modified="2026-12-06T08:30:00.000Z" agent="Howard Agent" version="24.7.17" type="device">
-  <diagram id="haas-arch-stack" name="Howard AI Architecture Stack (HAAS)">
+  <diagram id="rsiaas-arch-stack" name="RSI AI Architecture Stack (RSIAAS)">
     <mxGraphModel dx="1260" dy="1760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="1710" background="#f8fafc" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -11,7 +11,7 @@
         <mxCell id="title_highlight" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#fde68a;strokeColor=none;" vertex="1" parent="1">
           <mxGeometry x="155" y="62" width="910" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c_2" value="HOWARD AI ARCHITECTURE STACK (HAAS)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica Neue,Arial,sans-serif;fontSize=33;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+        <mxCell id="c_2" value="RSI AI ARCHITECTURE STACK (RSIAAS)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica Neue,Arial,sans-serif;fontSize=33;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
           <mxGeometry x="90" y="32" width="1040" height="52" as="geometry" />
         </mxCell>
         <mxCell id="c_3" value="Enterprise AI Reference Architecture  •  Zero-Trust Enterprise Browser  •  Howard Liao Ph.D." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica Neue,Arial,sans-serif;fontSize=13;fontStyle=0;fontColor=#4b5563;" vertex="1" parent="1">
