@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信源全球 RSI Group · 2027 蜂巢計畫 · 企業級 AI 架構與安全防禦流程全景圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0B0F17;
+      --card-bg: #131B26;
+      --card-border: #1E293B;
+      --milan-morandi: #1A2530;
+      --milan-amber: #B45309;
+      --milan-gold: #F59E0B;
+      --milan-amber-glow: rgba(245, 158, 11, 0.15);
+      --threat-orange: #EA580C;
+      --threat-red: #DC2626;
+      --threat-bg: rgba(234, 88, 12, 0.12);
+      --threat-border: #EA580C;
+      --defense-emerald: #10B981;
+      --defense-bg: rgba(16, 185, 129, 0.1);
+      --defense-border: #059669;
+      --tech-cyan: #06B6D4;
+      --tech-violet: #8B5CF6;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-dark: #0F172A;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(180, 83, 9, 0.12) 0%, transparent 50%),
+        linear-gradient(rgba(30, 41, 59, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.2) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 32px 24px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, rgba(26, 37, 48, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 16px;
+      padding: 28px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-left h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-hive {
+      background: var(--milan-amber);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .header-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-sub span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-sub strong {
+      color: var(--milan-gold);
+      font-weight: 600;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: var(--milan-amber);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.4);
+    }
+
+    /* Simulation Control Bar */
+    .sim-bar {
+      background: rgba(19, 27, 38, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sim-scenarios {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sim-pill {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sim-pill:hover {
+      border-color: var(--milan-gold);
+      color: #FFF;
+    }
+
+    .sim-pill.active {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--milan-gold);
+      color: var(--milan-gold);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .sim-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--defense-emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--defense-emerald);
+      box-shadow: 0 0 8px var(--defense-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Main View Container */
+    .view-content {
+      display: none;
+    }
+
+    .view-content.active {
+      display: block;
+    }
+
+    /* 5-Column Architecture Grid */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1100px) {
+      .arch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-pillar {
+      background: linear-gradient(180deg, rgba(26, 37, 48, 0.85) 0%, rgba(19, 27, 38, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arch-pillar:hover {
+      transform: translateY(-4px);
+      border-color: var(--milan-gold);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6), 0 0 15px rgba(245, 158, 11, 0.15);
+    }
+
+    .pillar-icon-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--milan-gold);
+      position: relative;
+    }
+
+    .pillar-tag {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E293B;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 9px;
+      font-family: var(--font-mono);
+      color: #94A3B8;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .pillar-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .pillar-subtitle {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--milan-gold);
+      margin-bottom: 12px;
+    }
+
+    .pillar-rsi-role {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11px;
+      color: #CBD5E1;
+      text-align: left;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--tech-cyan);
+    }
+
+    .pillar-tech {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #94A3B8;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    /* Attack Surface Connector Banner */
+    .threat-banner-container {
+      position: relative;
+      margin: 10px 0 24px;
+    }
+
+    .connector-dots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-bottom: 8px;
+    }
+
+    .connector-point {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .diamond {
+      width: 14px;
+      height: 14px;
+      background: var(--threat-orange);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--threat-orange);
+      border: 2px solid #FFF;
+    }
+
+    .threat-banner {
+      background: linear-gradient(90deg, #9A3412 0%, #C2410C 50%, #EA580C 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Exposed Threats Row */
+    .exposed-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1100px) {
+      .exposed-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .exposed-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exposed-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exposed-header {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FCA5A5;
+      padding-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .threat-badge {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .threat-badge:hover {
+      transform: scale(1.02);
+    }
+
+    .threat-rogue {
+      background: linear-gradient(135deg, #78350F, #451A03);
+      color: #FEF3C7;
+      border-left: 4px solid #F59E0B;
+    }
+
+    .threat-prompt {
+      background: linear-gradient(135deg, #991B1B, #7F1D1D);
+      color: #FEE2E2;
+      border-left: 4px solid #EF4444;
+    }
+
+    .threat-supply {
+      background: linear-gradient(135deg, #581C87, #3B0764);
+      color: #F3E8FF;
+      border-left: 4px solid #A855F7;
+    }
+
+    .threat-llm {
+      background: linear-gradient(135deg, #831843, #701A75);
+      color: #FCE7F3;
+      border-left: 4px solid #EC4899;
+    }
+
+    .threat-desc {
+      font-size: 11px;
+      font-weight: normal;
+      color: rgba(255,255,255,0.8);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* 5-Tier Defense Architecture Box */
+    .defense-section {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 15px 35px -10px rgba(0,0,0,0.5);
+    }
+
+    .defense-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .defense-title-bar h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .defense-standard {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .defense-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1000px) {
+      .defense-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .defense-card {
+      background: rgba(19, 27, 38, 0.95);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .defense-card:hover {
+      border-color: var(--defense-emerald);
+      transform: translateY(-2px);
+    }
+
+    .defense-step {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--defense-emerald);
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .defense-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .defense-detail {
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .defense-team {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      background: rgba(16, 185, 129, 0.15);
+      color: #6EE7B7;
+      padding: 3px 6px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    /* Process Flow View */
+    .flow-card-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      margin-bottom: 32px;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    /* Architecture Matrix Table */
+    .matrix-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .matrix-section h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .matrix-table th {
+      background: #1A2530;
+      color: var(--milan-gold);
+      padding: 12px 14px;
+      font-weight: 700;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+      white-space: nowrap;
+    }
+
+    .matrix-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--card-border);
+      color: #CBD5E1;
+      vertical-align: middle;
+    }
+
+    .matrix-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .matrix-table code {
+      font-family: var(--font-mono);
+      background: rgba(0,0,0,0.4);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #38BDF8;
+      font-size: 11px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--card-border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer a {
+      color: var(--milan-gold);
+      text-decoration: none;
+    }
+
+    /* SVG Flow Animation Classes */
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: flowDash 20s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -1000;
+      }
+    }
+
+    .pulse-threat {
+      animation: threatPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes threatPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.8)); }
+      50% { filter: drop-shadow(0 0 14px rgba(239, 68, 68, 1)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>
+          <span>🐝 信源全球 RSI Group · 2027 蜂巢計畫</span>
+          <span class="badge-hive">Project Hive AI</span>
+        </h1>
+        <div class="header-sub">
+          <span>👑 計劃主持人：<strong>周文津 副總經理</strong></span>
+          <span>🏛️ 執行負責人：<strong>Howard Liao Ph.D.</strong></span>
+          <span>🛡️ 資安防禦體系：<strong>Cortex AES & Check Point 混合縱深架構</strong></span>
+          <span>🏭 海外產區：<strong>越南 (RSA/RSB/TOP)、柬埔寨 (RSG/RSK)、緬甸 (RSV/SY)、總部 RVT</strong></span>
+        </div>
+      </div>
+      <div class="tab-nav">
+        <button type="button" class="tab-btn active" id="tab-btn-arch" onclick="switchView('arch')">
+          <span>🏛️ 全景架構與攻擊構面</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-flow" onclick="switchView('flow')">
+          <span>⚡ 端到端推論與防禦流程</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Simulation & Scenario Controller -->
+    <div class="sim-bar">
+      <div class="sim-scenarios">
+        <span class="sim-label">🎯 模擬場景切換：</span>
+        <button type="button" class="sim-pill active" id="sim-btn-normal" onclick="setScenario('normal')">
+          🟢 正常場景：跨國成衣智能排程與打版推論
+        </button>
+        <button type="button" class="sim-pill" id="sim-btn-prompt" onclick="setScenario('prompt')">
+          🔴 攻擊攔截：惡意提示詞注入與越獄阻斷
+        </button>
+        <button type="button" class="sim-pill" id="sim-btn-rogue" onclick="setScenario('rogue')">
+          🟠 代理防護：流氓代理越權調用 MCP 攔截
+        </button>
+        <button type="button" class="sim-pill" id="sim-btn-edge" onclick="setScenario('edge')">
+          🟣 韌性維持：海外 8 廠邊緣離線光學質檢 PoC
+        </button>
+      </div>
+      <div class="sim-status">
+        <div class="pulse-dot" id="sim-status-dot"></div>
+        <span id="sim-status-text">系統防禦運作正常 · 5階防禦體系在線監控中</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Architecture & Attack Surface (Mirroring Photo with RSI Customization) -->
+    <div id="view-arch" class="view-content active">
+
+      <!-- 5-Column AI Architecture Component Grid -->
+      <div class="arch-grid">
+
+        <!-- Column 1: AI Agent -->
+        <div class="arch-pillar">
+          <div class="pillar-icon-box">
+            <span class="pillar-tag">PILLAR 1</span>
+            <!-- Bot / Agent SVG Icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="11" width="18" height="10" rx="3"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8.01" y2="16"></line>
+              <line x1="16" y1="16" x2="16.01" y2="16"></line>
+              <path d="M9 19h6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">AI 代理</div>
+            <div class="pillar-subtitle">Hive Multi-Agent Layer</div>
+            <div class="pillar-rsi-role">
+              <strong>信源核心落地場景：</strong><br>
+              • 跨廠排程助理 (成衣線能與工時預估)<br>
+              • 裁縫質檢與面料異常分析 Agent<br>
+              • 採購詢報價與供應商比對 Agent
+            </div>
+          </div>
+          <div class="pillar-tech">
+            IS 開發組 · LangGraph / AutoGen
+          </div>
+        </div>
+
+        <!-- Column 2: LLM -->
+        <div class="arch-pillar">
+          <div class="pillar-icon-box">
+            <span class="pillar-tag">PILLAR 2</span>
+            <!-- LLM / Brain SVG Icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M9 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M15 10h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">大語言模型 (LLM)</div>
+            <div class="pillar-subtitle">Hybrid Sovereign Model</div>
+            <div class="pillar-rsi-role">
+              <strong>信源核心落地場景：</strong><br>
+              • 台北總部私有 Sovereign LLM (內部規章)<br>
+              • 企業級受控混合雲 (D365 Copilot)<br>
+              • 多語言合規翻譯 (中/越/柬/緬/英)
+            </div>
+          </div>
+          <div class="pillar-tech">
+            ITS 伺服器組 · vLLM / Azure AI
+          </div>
+        </div>
+
+        <!-- Column 3: RAG Pipeline -->
+        <div class="arch-pillar">
+          <div class="pillar-icon-box">
+            <span class="pillar-tag">PILLAR 3</span>
+            <!-- RAG Pipeline SVG Icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="12" r="3"></circle>
+              <path d="M8.5 7.5L15.5 10.5"></path>
+              <path d="M8.5 16.5L15.5 13.5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">RAG 管道</div>
+            <div class="pillar-subtitle">Garment Knowledge Pipeline</div>
+            <div class="pillar-rsi-role">
+              <strong>信源核心落地場景：</strong><br>
+              • 成衣打版規格書 (Spec Sheets) 向量化<br>
+              • 跨國工單 SOP / 歷年瑕疵圖鑑檢索<br>
+              • BPM 內規與 ISO 四階文件法遵查詢
+            </div>
+          </div>
+          <div class="pillar-tech">
+            IS 自研 API · Milvus / pgvector
+          </div>
+        </div>
+
+        <!-- Column 4: GPU / AI Factory -->
+        <div class="arch-pillar">
+          <div class="pillar-icon-box">
+            <span class="pillar-tag">PILLAR 4</span>
+            <!-- GPU / Chip SVG Icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="8" y="8" width="8" height="8" rx="1"></rect>
+              <line x1="1" y1="9" x2="4" y2="9"></line>
+              <line x1="1" y1="15" x2="4" y2="15"></line>
+              <line x1="20" y1="9" x2="23" y2="9"></line>
+              <line x1="20" y1="15" x2="23" y2="15"></line>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">GPU / AI 工廠</div>
+            <div class="pillar-subtitle">Central & Edge Computing</div>
+            <div class="pillar-rsi-role">
+              <strong>信源核心落地場景：</strong><br>
+              • 台北內湖總部核心 GPU 訓練叢集<br>
+              • 海外 8 廠地端 Edge 視覺推論節點<br>
+              • 裁床瑕疵辨識、自動排版光學計算
+            </div>
+          </div>
+          <div class="pillar-tech">
+            各廠 IT 維運 · NVIDIA Jetson / RTX
+          </div>
+        </div>
+
+        <!-- Column 5: MCP Gateway -->
+        <div class="arch-pillar">
+          <div class="pillar-icon-box">
+            <span class="pillar-tag">PILLAR 5</span>
+            <!-- MCP Gateway SVG Icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+              <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+              <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+              <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+              <path d="M12 13v3"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">MCP 閘道</div>
+            <div class="pillar-subtitle">Enterprise Model Context Protocol</div>
+            <div class="pillar-rsi-role">
+              <strong>信源核心落地場景：</strong><br>
+              • Dynamics 365 ERP 業務工單安全受控介接<br>
+              • IS 自研 MES API / 工廠邊緣端點路由<br>
+              • 地端 AD / Entra ID 身分統一授權
+            </div>
+          </div>
+          <div class="pillar-tech">
+            ERP 組 & IS 組 · FastMCP / API GW
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Connector & Threat Banner (Matching Check Point Presentation) -->
+      <div class="threat-banner-container">
+        <div class="connector-dots">
+          <div class="connector-point"><div class="diamond"></div></div>
+          <div class="connector-point"><div class="diamond"></div></div>
+          <div class="connector-point"><div class="diamond"></div></div>
+          <div class="connector-point"><div class="diamond"></div></div>
+          <div class="connector-point"><div class="diamond"></div></div>
+        </div>
+        <div class="threat-banner">
+          ⚠️ 跨國成衣製造環境之安全漏洞 以及 持續增加的攻擊構面 (ATTACK SURFACES)
+        </div>
+      </div>
+
+      <!-- 5-Column Exposed Threats Grid (Matching Photo Bottom Half) -->
+      <div class="exposed-grid">
+
+        <!-- Column 1 Exposures: AI Agent -->
+        <div class="exposed-col">
+          <div class="exposed-header">▼ 暴露於 (EXPOSED TO)</div>
+          <div class="threat-badge threat-rogue">
+            行為不當的流氓代理
+            <div class="threat-desc">Agent 自主決策偏差，誤修改越南廠排程或越權發出採購單</div>
+          </div>
+          <div class="threat-badge threat-prompt">
+            提示詞攻擊 (Prompt Injection)
+            <div class="threat-desc">惡意輸入竄改 Agent 系統指令，誘使外洩成衣版型與客戶機密</div>
+          </div>
+          <div class="threat-badge threat-supply">
+            供應鏈威脅 (Supply Chain)
+            <div class="threat-desc">第三方 Agent 開源工具包遭植入後門，竊取 ERP 連線憑證</div>
+          </div>
+        </div>
+
+        <!-- Column 2 Exposures: LLM -->
+        <div class="exposed-col">
+          <div class="exposed-header">▼ 暴露於 (EXPOSED TO)</div>
+          <div class="threat-badge threat-llm">
+            LLM 攻擊 (模型越獄/逆向)
+            <div class="threat-desc">對抗性樣本引發模型幻覺，或逆向推導產線專利配方與客製工序</div>
+          </div>
+          <div class="threat-badge threat-prompt">
+            提示詞攻擊 (Jailbreak)
+            <div class="threat-desc">繞過模型內建安全對齊，提取未經授權的高管郵件與財務摘要</div>
+          </div>
+          <div class="threat-badge threat-supply">
+            供應鏈威脅 (Weights Tampering)
+            <div class="threat-desc">開源微調模型權重被植入木馬，於特定字元觸發惡意行為</div>
+          </div>
+        </div>
+
+        <!-- Column 3 Exposures: RAG Pipeline -->
+        <div class="exposed-col">
+          <div class="exposed-header">▼ 暴露於 (EXPOSED TO)</div>
+          <div class="threat-badge threat-prompt">
+            提示詞攻擊 (Indirect Injection)
+            <div class="threat-desc">外部供應商送入之 PDF 規格書夾帶隱藏文字，毒化檢索結果</div>
+          </div>
+          <div class="threat-badge threat-supply">
+            供應鏈威脅 (Vector DB Poisoning)
+            <div class="threat-desc">向量數據庫索引遭竄改，將假工時注入檢索庫，誤導總部排產</div>
+          </div>
+        </div>
+
+        <!-- Column 4 Exposures: GPU / AI Factory -->
+        <div class="exposed-col">
+          <div class="exposed-header">▼ 暴露於 (EXPOSED TO)</div>
+          <div class="threat-badge threat-supply">
+            供應鏈威脅 (CUDA/Container)
+            <div class="threat-desc">PyTorch/CUDA 基礎映象檔漏洞，攻擊者逃逸至海外廠地端網段</div>
+          </div>
+          <div class="threat-badge threat-llm">
+            LLM 算力攻擊 (DDoS/Exhaustion)
+            <div class="threat-desc">惡意巨量推論耗盡 GPU 顯存與算力，造成海外裁床視覺停擺</div>
+          </div>
+        </div>
+
+        <!-- Column 5 Exposures: MCP Gateway -->
+        <div class="exposed-col">
+          <div class="exposed-header">▼ 暴露於 (EXPOSED TO)</div>
+          <div class="threat-badge threat-rogue">
+            行為不當的流氓代理 (Tool Abuse)
+            <div class="threat-desc">未授權調用 D365 ERP 刪除或竄改海外廠實體庫存紀錄</div>
+          </div>
+          <div class="threat-badge threat-supply">
+            供應鏈威脅 (MCP Server Exploit)
+            <div class="threat-desc">第三方 MCP 伺服器存在 SSRF 漏洞，成為向工廠內網滲透的跳板</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Defense Layer: 5-Tier Defense Architecture for RSI -->
+      <div class="defense-section">
+        <div class="defense-title-bar">
+          <h2>
+            <span>🛡️ 信源全球 2027 蜂巢計畫 · 5 階 AI 縱深安全治理防禦體系</span>
+          </h2>
+          <div class="defense-standard">
+            基準規範：Palo Alto Networks Cortex AES (KOI 核心) + Check Point 全面聯防
+          </div>
+        </div>
+
+        <div class="defense-grid">
+
+          <div class="defense-card">
+            <div>
+              <div class="defense-step">階層 1 · 進入點防禦</div>
+              <div class="defense-name">KOI 內嵌安全閘道</div>
+              <div class="defense-detail">
+                在提示詞、文檔或模型權重觸及使用者與伺服器前，進行深度語義解析，阻斷越獄、間接注入與惡意依賴下載。
+              </div>
+            </div>
+            <div class="defense-team">ITS 資安組負責</div>
+          </div>
+
+          <div class="defense-card">
+            <div>
+              <div class="defense-step">階層 2 · 運作期防禦</div>
+              <div class="defense-name">執行階段即時防護</div>
+              <div class="defense-detail">
+                監控 AI Agent 與微服務容器行為，一旦發現流氓代理進行越權系統呼叫或非典型 API 探測，0.1秒內強制阻斷。
+              </div>
+            </div>
+            <div class="defense-team">IS 架構組負責</div>
+          </div>
+
+          <div class="defense-card">
+            <div>
+              <div class="defense-step">階層 3 · 身分通道防禦</div>
+              <div class="defense-name">憑證與管道最小授權</div>
+              <div class="defense-detail">
+                MCP 閘道統一介接 Entra ID 與地端 AD，產線工號實施唯讀與範圍限制，嚴格隔離 ERP 核心寫入權限。
+              </div>
+            </div>
+            <div class="defense-team">ERP 組 & ITS 組負責</div>
+          </div>
+
+          <div class="defense-card">
+            <div>
+              <div class="defense-step">階層 4 · 供應鏈防禦</div>
+              <div class="defense-name">版本更新冷卻緩衝</div>
+              <div class="defense-detail">
+                所有開源模型、向量庫組件與自研 API 在部署至海外 8 廠前，必須經過 CI/CD 冷卻沙箱執行 Hash 與漏洞掃描。
+              </div>
+            </div>
+            <div class="defense-team">IS DevOps 組負責</div>
+          </div>
+
+          <div class="defense-card">
+            <div>
+              <div class="defense-step">階層 5 · 營運韌性防禦</div>
+              <div class="defense-name">持續補救與離線隔離</div>
+              <div class="defense-detail">
+                海外廠邊緣節點若遭受攻擊或外網中斷，自動降級為「地端離線快取模式」，確保海外成衣產線 100% 正常生產運作。
+              </div>
+            </div>
+            <div class="defense-team">各廠 IT 組負責</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Executive Matrix Table -->
+      <div class="matrix-section">
+        <h2>📊 信源全球 2027 蜂巢計畫 · 企業級 AI 系統與權責矩陣表</h2>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>AI 構件層級</th>
+                <th>信源核心系統 / 平台</th>
+                <th>關鍵技術規格</th>
+                <th>核心威脅暴露面</th>
+                <th>資安縱深防禦實施措施</th>
+                <th>權責維運團隊</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. AI 代理層</strong></td>
+                <td>蜂巢跨廠智能排程、裁縫工單質檢 Agent</td>
+                <td><code>LangGraph</code>, <code>Python 3.12</code>, 狀態持久化</td>
+                <td>流氓代理越權調用、Prompt 注入指令竄改</td>
+                <td>執行階段行為護欄、任務多方簽核確認</td>
+                <td><span style="color:#38BDF8;font-weight:700;">IS 應用開發組</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. 大語言模型</strong></td>
+                <td>台北私有推論叢集 + D365 混合雲 Copilot</td>
+                <td><code>vLLM</code>, <code>GGUF</code>, 多語言合規微調</td>
+                <td>對抗性越獄、專利配方逆向、模型權重木馬</td>
+                <td>KOI 輸入輸出過濾、內網實體隔離 (Air-Gapped)</td>
+                <td><span style="color:#F59E0B;font-weight:700;">ITS 基礎架構組</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. RAG 知識管道</strong></td>
+                <td>成衣規格書 Spec Sheets、BPM 規章向量庫</td>
+                <td><code>Milvus</code>, <code>pgvector</code>, <code>Text-Embeddings</code></td>
+                <td>規格書夾帶隱蔽注入、向量索引庫數據投毒</td>
+                <td>文檔上傳沙箱消毒、向量雜湊完整性校驗</td>
+                <td><span style="color:#38BDF8;font-weight:700;">IS 自研 API 組</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. GPU / AI 工廠</strong></td>
+                <td>總部訓練算力 + 海外 8 廠裁床邊緣檢驗節點</td>
+                <td><code>NVIDIA RTX 4090/Jetson</code>, <code>TensorRT</code></td>
+                <td>CUDA 底層漏洞、運算資源耗竭攻擊 (DDoS)</td>
+                <td>容器唯讀根目錄、邊緣節點離線容錯隔離</td>
+                <td><span style="color:#10B981;font-weight:700;">各廠地端 IT 組</span></td>
+              </tr>
+              <tr>
+                <td><strong>5. MCP 企業閘道</strong></td>
+                <td>Dynamics 365 ERP 與自研 MES API 代理</td>
+                <td><code>FastMCP</code>, <code>OpenAPI 3.1</code>, <code>JWT</code></td>
+                <td>流氓工具越權調用 ERP、SSRF 內網滲透</td>
+                <td>階層 3 身分通道限制、動態 Token 最小權限</td>
+                <td><span style="color:#A855F7;font-weight:700;">ERP 組 & IS 組</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: Interactive Flow Diagram -->
+    <div id="view-flow" class="view-content">
+
+      <div class="flow-card-container">
+        <h2 style="font-size:18px;font-weight:800;color:#FFF;margin-bottom:12px;display:flex;align-items:center;gap:10px;">
+          <span>⚡ 信源 2027 蜂巢計畫 · 端到端 AI 推論與防禦資料流向圖</span>
+        </h2>
+        <p style="font-size:13px;color:#94A3B8;margin-bottom:24px;">
+          展示從「海外 8 廠與台北總部使用者輸入」，經由「5 階安全過濾與 MCP 閘道」，到「MES / D365 安全執行」的完整數據封包流動。
+        </p>
+
+        <!-- SVG Flow Diagram -->
+        <div class="svg-wrapper">
+          <svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0F172A;border-radius:12px;border:1px solid #1E293B;">
+            
+            <!-- Grid Pattern -->
+            <defs>
+              <pattern id="flow-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.5"/>
+              </pattern>
+              
+              <!-- Arrow Marker -->
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F59E0B" />
+              </marker>
+
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10B981" />
+              </marker>
+
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#EF4444" />
+              </marker>
+            </defs>
+
+            <rect width="100%" height="100%" fill="url(#flow-grid)" />
+
+            <!-- Flow Connecting Lines -->
+            <path id="path1" d="M 180 200 L 260 200" stroke="#F59E0B" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)" />
+            <path id="path2" d="M 440 200 L 520 200" stroke="#F59E0B" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)" />
+            <path id="path3" d="M 700 200 L 780 200" stroke="#10B981" stroke-width="2.5" class="flow-line" marker-end="url(#arrow-green)" />
+            <path id="path4" d="M 960 200 L 1040 200" stroke="#10B981" stroke-width="2.5" class="flow-line" marker-end="url(#arrow-green)" />
+            
+            <!-- Threat Interception Path -->
+            <path id="threat-path" d="M 350 140 L 350 80 L 460 80" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-red)" />
+
+            <!-- RAG Loop Path -->
+            <path id="rag-path" d="M 610 260 L 610 320 L 730 320" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)" />
+
+            <!-- Node 1: User / Edge Input -->
+            <g transform="translate(30, 140)">
+              <rect width="150" height="120" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2" />
+              <text x="75" y="32" fill="#38BDF8" font-size="12" font-weight="bold" text-anchor="middle" font-family="'JetBrains Mono', monospace">STEP 1: 輸入端</text>
+              <text x="75" y="58" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">產線 / 總部人員</text>
+              <text x="75" y="80" fill="#94A3B8" font-size="11" text-anchor="middle">打版查詢 / 工單提示詞</text>
+              <text x="75" y="98" fill="#94A3B8" font-size="11" text-anchor="middle">海外 8 廠光學影像</text>
+            </g>
+
+            <!-- Node 2: KOI Gateway (Palo Alto / Check Point) -->
+            <g transform="translate(260, 140)" id="node-koi">
+              <rect width="180" height="120" rx="10" fill="#131B26" stroke="#EA580C" stroke-width="2.5" />
+              <text x="90" y="30" fill="#EA580C" font-size="11" font-weight="bold" text-anchor="middle" font-family="'JetBrains Mono', monospace">STEP 2: 進入點閘道</text>
+              <text x="90" y="56" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">KOI 內嵌安全閘道</text>
+              <text x="90" y="80" fill="#CBD5E1" font-size="11" text-anchor="middle">提示詞語意掃描</text>
+              <text x="90" y="98" fill="#CBD5E1" font-size="11" text-anchor="middle">阻斷越獄與間接注入</text>
+            </g>
+
+            <!-- Threat Trap / Log Node -->
+            <g transform="translate(460, 50)">
+              <rect width="140" height="60" rx="6" fill="#450A0A" stroke="#EF4444" stroke-width="1.5" />
+              <text x="70" y="24" fill="#FCA5A5" font-size="10" font-weight="bold" text-anchor="middle">🚨 惡意攻擊隔離區</text>
+              <text x="70" y="44" fill="#F87171" font-size="10" text-anchor="middle">寫入資安 SIEM 審計</text>
+            </g>
+
+            <!-- Node 3: Multi-Agent & Sovereign LLM -->
+            <g transform="translate(520, 130)">
+              <rect width="180" height="140" rx="10" fill="#131B26" stroke="#F59E0B" stroke-width="2" />
+              <text x="90" y="28" fill="#F59E0B" font-size="11" font-weight="bold" text-anchor="middle" font-family="'JetBrains Mono', monospace">STEP 3: 核心推論層</text>
+              <text x="90" y="52" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">蜂巢 Agent & LLM</text>
+              <text x="90" y="74" fill="#CBD5E1" font-size="11" text-anchor="middle">LangGraph 多代理協作</text>
+              <text x="90" y="92" fill="#CBD5E1" font-size="11" text-anchor="middle">台北私有模型推論</text>
+              <rect x="25" y="105" width="130" height="22" rx="4" fill="rgba(16,185,129,0.2)" />
+              <text x="90" y="120" fill="#6EE7B7" font-size="10" font-weight="bold" text-anchor="middle">執行期防護監控中</text>
+            </g>
+
+            <!-- RAG Knowledge Sub-Node -->
+            <g transform="translate(730, 290)">
+              <rect width="150" height="65" rx="6" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.5" />
+              <text x="75" y="24" fill="#C4B5FD" font-size="11" font-weight="bold" text-anchor="middle">成衣向量知識庫 (RAG)</text>
+              <text x="75" y="44" fill="#A78BFA" font-size="10" text-anchor="middle">Spec Sheet / 工時標準</text>
+            </g>
+
+            <!-- Node 4: MCP Gateway & Entra ID Auth -->
+            <g transform="translate(780, 140)">
+              <rect width="180" height="120" rx="10" fill="#131B26" stroke="#10B981" stroke-width="2.5" />
+              <text x="90" y="30" fill="#10B981" font-size="11" font-weight="bold" text-anchor="middle" font-family="'JetBrains Mono', monospace">STEP 4: 整合閘道</text>
+              <text x="90" y="56" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">MCP 企業安全閘道</text>
+              <text x="90" y="80" fill="#CBD5E1" font-size="11" text-anchor="middle">Entra ID / 地端 AD 身分</text>
+              <text x="90" y="98" fill="#CBD5E1" font-size="11" text-anchor="middle">工具呼叫白名單授權</text>
+            </g>
+
+            <!-- Node 5: Enterprise Core (D365 & MES) -->
+            <g transform="translate(1040, 130)">
+              <rect width="200" height="140" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2" />
+              <text x="100" y="28" fill="#38BDF8" font-size="11" font-weight="bold" text-anchor="middle" font-family="'JetBrains Mono', monospace">STEP 5: 核心業務落地</text>
+              <text x="100" y="52" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">實體生產與業務執行</text>
+              <text x="100" y="74" fill="#CBD5E1" font-size="11" text-anchor="middle">• Dynamics 365 ERP 工單</text>
+              <text x="100" y="92" fill="#CBD5E1" font-size="11" text-anchor="middle">• 自研 MES 製造執行系統</text>
+              <text x="100" y="110" fill="#CBD5E1" font-size="11" text-anchor="middle">• 越南/柬埔寨各廠實體裁床</text>
+              <text x="100" y="128" fill="#34D399" font-size="10" font-weight="bold" text-anchor="middle">✅ 審計 Log 100% 完整存證</text>
+            </g>
+
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <strong>信源企業股份有限公司 (RSI Group) · 2027 蜂巢計畫</strong> · 技術文件規範編號：RSI-2027-HIVE-AI-SEC-01
+      </div>
+      <div>
+        標準架構制定：<a href="https://howardliao.github.io/RSI/" target="_blank">Howard Liao Ph.D.</a> · 核定：周文津 副總經理
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Tab switching
+    function switchView(viewName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view-content').forEach(c => c.classList.remove('active'));
+
+      if (viewName === 'arch') {
+        document.getElementById('tab-btn-arch').classList.add('active');
+        document.getElementById('view-arch').classList.add('active');
+      } else {
+        document.getElementById('tab-btn-flow').classList.add('active');
+        document.getElementById('view-flow').classList.add('active');
+      }
+    }
+
+    // Scenario Simulator
+    function setScenario(scen) {
+      document.querySelectorAll('.sim-pill').forEach(p => p.classList.remove('active'));
+      const statusText = document.getElementById('sim-status-text');
+      const statusDot = document.getElementById('sim-status-dot');
+
+      if (scen === 'normal') {
+        document.getElementById('sim-btn-normal').classList.add('active');
+        statusText.textContent = '系統防禦運作正常 · 5階防禦體系在線監控中';
+        statusText.style.color = 'var(--defense-emerald)';
+        statusDot.style.background = 'var(--defense-emerald)';
+        statusDot.style.boxShadow = '0 0 8px var(--defense-emerald)';
+      } else if (scen === 'prompt') {
+        document.getElementById('sim-btn-prompt').classList.add('active');
+        statusText.textContent = '🚨 偵測到惡意提示詞注入 (Prompt Injection)！KOI 安全閘道於階層 1 即時阻斷並隔離';
+        statusText.style.color = 'var(--threat-red)';
+        statusDot.style.background = 'var(--threat-red)';
+        statusDot.style.boxShadow = '0 0 12px var(--threat-red)';
+      } else if (scen === 'rogue') {
+        document.getElementById('sim-btn-rogue').classList.add('active');
+        statusText.textContent = '⚠️ 偵測到流氓代理 (Rogue Agent) 異常調用 ERP 工具！MCP 閘道身分校驗失敗，已拒絕存取';
+        statusText.style.color = 'var(--threat-orange)';
+        statusDot.style.background = 'var(--threat-orange)';
+        statusDot.style.boxShadow = '0 0 10px var(--threat-orange)';
+      } else if (scen === 'edge') {
+        document.getElementById('sim-btn-edge').classList.add('active');
+        statusText.textContent = '🟣 海外廠外網中斷 · 觸發階層 5 營運韌性防禦：越南/柬埔寨廠切換至地端離線視覺質檢模式';
+        statusText.style.color = '#A855F7';
+        statusDot.style.background = '#A855F7';
+        statusDot.style.boxShadow = '0 0 10px #A855F7';
+      }
+    }
+  </script>
+</body>
+</html>
